@@ -2,6 +2,8 @@
 
 [English](02-cx-failure-patterns.md) | [Tiếng Việt](02-cx-failure-patterns.vi.md)
 
+**Điều hướng:** [Vì sao CX Dẫn dắt UI/UX](01-why-cx-drives-uiux.vi.md) · [Khung Phương pháp 5 Tầng](../framework/cx-to-ui-framework.vi.md) · [Live Demo](https://jangtrinh.github.io/cx-driven-design/) · [README](../README.vi.md)
+
 Qua các ngành dịch vụ ăn uống, khách sạn, hàng không, y tế và sự kiện trực tiếp, sự cố trải nghiệm trên giao diện thường bắt nguồn từ sáu phản mẫu kiến trúc lặp đi lặp lại. Mỗi phản mẫu đều đẩy rủi ro bất định vật lý về phía khách hàng trong khi bề mặt giao diện trông vẫn gọn gàng.
 
 ---
@@ -77,3 +79,7 @@ Qua các ngành dịch vụ ăn uống, khách sạn, hàng không, y tế và s
 **Cách khắc phục xác định:**
 - Biên dịch mọi trạng thái không gian và nhân trắc thành **Biên bản Bàn giao Vận hành (Operations Handoff Brief)** ngay trong dữ liệu xác nhận.
 - Trong SORA Rooftop, `hostSpecEl` xuất ra chỉ dẫn phần cứng và vị trí rõ ràng: ví dụ `Host Prep Brief: Arrange 4 chairs (150×85 cm). Guest 1 (Wide clearance: 79cm / 58cm legroom); Guest 3 (Wide clearance: 73cm / 55cm legroom).`
+
+---
+
+**Tiếp theo:** [Khung Phương pháp 5 Tầng](../framework/cx-to-ui-framework.vi.md) · [Ma trận Quyết định](../framework/decision-matrix.md) · [Live Demo](https://jangtrinh.github.io/cx-driven-design/) · [English](02-cx-failure-patterns.md)

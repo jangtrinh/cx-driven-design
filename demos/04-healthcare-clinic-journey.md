@@ -1,5 +1,7 @@
 # Blueprint 04: Healthcare Clinic Arrival-to-Exam Journey
 
+[README](../README.md) | [5-Layer Framework](../framework/cx-to-ui-framework.md) | [Workflow](../workflows/cx-discovery-to-prototype.md) | [Live SORA Demo](https://jangtrinh.github.io/cx-driven-design/)
+
 This specification applies the 5-Layer [CX-to-UI Framework](../framework/cx-to-ui-framework.md) to outpatient clinic scheduling, solving the physical and sensory barriers between parking arrival and the exam table.
 
 ---
@@ -47,3 +49,7 @@ At confirmation, transmit actionable clinical logistics to front-desk and nursin
 ```text
 Intake Prep Brief: Suite 104 (Step-free, 32 m from Drop-off). Pre-stage hydraulic low exam table + 150 cm left-side wheelchair transfer space; route directly past main waiting to Quiet Bay; 1 caregiver chair in suite.
 ```
+
+---
+
+**Demos:** [01 SORA Rooftop](01-fnb-sora-rooftop.md) · [02 Hotel](02-hotel-room-preview.md) · [03 Aviation](03-aviation-seat-experience.md) · [04 Healthcare](04-healthcare-clinic-journey.md) · [05 Theater](05-theater-and-events.md)

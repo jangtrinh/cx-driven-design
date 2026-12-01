@@ -50,13 +50,18 @@ Read the full specification in [`framework/cx-to-ui-framework.md`](framework/cx-
 | [`workflows/cx-discovery-to-prototype.md`](workflows/cx-discovery-to-prototype.md) | 6-phase workflow traced from field friction through SORA v1 to v5 ([Tiếng Việt](workflows/cx-discovery-to-prototype.vi.md)) |
 | [`skills/cx-driven-ui/SKILL.md`](skills/cx-driven-ui/SKILL.md) | Portable AI coding agent skill with hard architectural and visual-proof rules |
 | [`skills/cx-driven-ui/references/cx-anxiety-checklist.md`](skills/cx-driven-ui/references/cx-anxiety-checklist.md) | 20-point pre-build CX audit across arrival, sensory, body fit, group, and handoff |
-| [`skills/cx-driven-ui/references/industry-blueprints.md`](skills/cx-driven-ui/references/industry-blueprints.md) | Cross-industry mapping of all 5 layers across 5 physical-service verticals |
+| [`skills/cx-driven-ui/references/industry-blueprints.md`](skills/cx-driven-ui/references/industry-blueprints.md) | Cross-industry mapping of all 5 layers across 6 physical-service verticals |
 | [`demos/01-fnb-sora-rooftop.md`](demos/01-fnb-sora-rooftop.md) | Engineering case study of [`docs/index.html`](docs/index.html) (SORA Rooftop v5) |
 | [`demos/02-hotel-room-preview.md`](demos/02-hotel-room-preview.md) | Blueprint for hotel room solar exposure, dB heatmaps, and desk/bed ergonomics |
 | [`demos/03-aviation-seat-experience.md`](demos/03-aviation-seat-experience.md) | Blueprint for flight seat knee clearance, window alignment, glare, and galley noise |
 | [`demos/04-healthcare-clinic-journey.md`](demos/04-healthcare-clinic-journey.md) | Blueprint for clinic parking-to-exam accessibility, sensory wait load, and intake prep |
 | [`demos/05-theater-and-events.md`](demos/05-theater-and-events.md) | Blueprint for stage sightline cones, acoustic dispersion, and accessible companion seating |
+| [`demos/06-heritage-train-hue-danang.md`](demos/06-heritage-train-hue-danang.md) | Community case study by Tùng Đường for the Hue–Da Nang Heritage Train: travel direction, Sea/Mountain sides, 1-tap reverse-seat fix, and 3D "Ngồi thử" preview |
 | [`docs/`](docs/index.html) | Self-contained live HTML prototype, Hairline SVG kernel, and verified screenshots |
+
+### Community Demo: Hue–Da Nang Heritage Train (Tùng Đường)
+
+Inspired by the theater-seat CX teardown in [`demos/05-theater-and-events.md`](demos/05-theater-and-events.md) and built from real booking frustration, Tùng Đường created an interactive booking prototype for the Hue–Da Nang Heritage Train solving fixed opposing-half carriage seating with live travel-direction arrows, Sea vs. Mountain side labels, instant reverse-seat warnings with a 1-tap forward switch, and a 3D **"Ngồi thử" (Try Sitting)** carriage camera. Read the full breakdown in [`demos/06-heritage-train-hue-danang.md`](demos/06-heritage-train-hue-danang.md) or [watch the demo reel](https://www.facebook.com/reel/1417221887150284).
 
 ---
 

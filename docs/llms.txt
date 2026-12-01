@@ -9,6 +9,7 @@ CX-Driven Design replaces abstract reservation codes (`Table 14`, `Seat 22A`) wi
 - [SORA Rooftop Live Prototype](https://jangtrinh.github.io/cx-driven-design/): Interactive Hairline isometric floorplan (19 tables across 5 zones), Table Seats ergonomic studio (`150-205 cm`, `45-150 kg`, wheelchair bay), 5-time Living Horizon relighting (`08:30`, `12:30`, `17:30`, `19:30`, `21:00`), and Host Prep Brief confirmation.
 - [CX-Driven Design Framework Showcase](https://jangtrinh.github.io/cx-driven-design/framework.html): Bilingual (`EN` / `VI`) methodology guide detailing the 4 failure gaps, 5-layer framework, 6-phase workflow, verified states, and agent skill quickstart.
 - [GitHub Repository](https://github.com/jangtrinh/cx-driven-design): Source code, knowledge base, workflow playbooks, and installable skill.
+- [README (Vietnamese)](https://github.com/jangtrinh/cx-driven-design/blob/main/README.vi.md): Full Vietnamese methodology overview, prototype summary, and installation guide.
 
 ## 5-Layer Framework
 
@@ -29,15 +30,21 @@ CX-Driven Design replaces abstract reservation codes (`Table 14`, `Seat 22A`) wi
 
 ## Knowledge & Agent Skill
 
-- [Framework Docs](https://github.com/jangtrinh/cx-driven-design/tree/main/framework): Core principles contrasting component-first UI with CX-first spatial interfaces.
-- [Knowledge Corpus](https://github.com/jangtrinh/cx-driven-design/tree/main/knowledge): Ergonomic heuristics, sensory cues, and failure-gap patterns.
-- [Workflows](https://github.com/jangtrinh/cx-driven-design/tree/main/workflows): Step-by-step execution checklists for teams and coding agents.
-- [Agent Skill (`skills/cx-driven-ui`)](https://github.com/jangtrinh/cx-driven-design/tree/main/skills/cx-driven-ui): Installable skill instructing coding agents to audit buyer anxiety and emit verifiable spatial UI.
+- [Why CX Drives UI/UX](https://github.com/jangtrinh/cx-driven-design/blob/main/knowledge/01-why-cx-drives-uiux.md): Core rationale explaining why physical and emotional buyer anxieties precede component libraries.
+- [Six CX Failure Patterns](https://github.com/jangtrinh/cx-driven-design/blob/main/knowledge/02-cx-failure-patterns.md): Recurring booking failure modes across F&B, hospitality, aviation, healthcare, and live venues.
+- [5-Layer CX-to-UI Framework](https://github.com/jangtrinh/cx-driven-design/blob/main/framework/cx-to-ui-framework.md): Ordered architectural specification translating physical friction into UI contracts.
+- [Spatial UI Decision Matrix (EN / VI)](https://github.com/jangtrinh/cx-driven-design/blob/main/framework/decision-matrix.md): Bilingual decision rubric comparing spatial/sensory UI against standard form booking.
+- [6-Phase Discovery-to-Prototype Workflow](https://github.com/jangtrinh/cx-driven-design/blob/main/workflows/cx-discovery-to-prototype.md): Step-by-step execution playbook from field audit to verified prototype.
+- [Agent Skill Specification (`SKILL.md`)](https://github.com/jangtrinh/cx-driven-design/blob/main/skills/cx-driven-ui/SKILL.md): Installable coding-agent skill instructing AI assistants to audit buyer anxiety and emit verifiable spatial UI.
+- [20-Point Pre-Build CX Anxiety Checklist](https://github.com/jangtrinh/cx-driven-design/blob/main/skills/cx-driven-ui/references/cx-anxiety-checklist.md): Pre-build audit checklist covering arrival, sensory, ergonomic, and handoff uncertainty.
+- [Cross-Industry Blueprints Matrix](https://github.com/jangtrinh/cx-driven-design/blob/main/skills/cx-driven-ui/references/industry-blueprints.md): 5-layer mapping across F&B, hospitality, aviation, healthcare, live events, and rail.
 
 ## Industry Demos & Blueprints
 
 - [F&B · SORA Rooftop Dining (Live)](https://jangtrinh.github.io/cx-driven-design/): Live 5-zone rooftop restaurant booking prototype.
-- [Hospitality · Hotel Room Preview](https://github.com/jangtrinh/cx-driven-design/blob/main/demos/hotel-room-preview/README.md): Sunlight orientation by check-in hour, balcony sightline, street noise floor, and crib clearance.
-- [Aviation · Seat Experience](https://github.com/jangtrinh/cx-driven-design/blob/main/demos/aviation-seat-experience/README.md): Passenger-calibrated knee pitch, window alignment, bulkhead legroom, and galley proximity.
-- [Healthcare · Clinic Journey](https://github.com/jangtrinh/cx-driven-design/blob/main/demos/healthcare-clinic-journey/README.md): Parking-to-suite wayfinding, mobility-aid corridor clearance, quiet recovery bays, and intake brief.
-- [Theater & Events · Sightline](https://github.com/jangtrinh/cx-driven-design/blob/main/demos/theater-events-sightline/README.md): True stage frustum from exact row and seat, overhang obstruction checks, and companion accessibility bays.
+- [Case Study 01 · SORA Rooftop Architecture](https://github.com/jangtrinh/cx-driven-design/blob/main/demos/01-fnb-sora-rooftop.md): Reference prototype walkthrough covering Hairline geometry, ergonomic clash detection, and Host Prep Brief output.
+- [Hospitality · Hotel Room Preview](https://github.com/jangtrinh/cx-driven-design/blob/main/demos/02-hotel-room-preview.md): Sunlight orientation by check-in hour, balcony sightline, street noise floor, and crib clearance.
+- [Aviation · Seat Experience](https://github.com/jangtrinh/cx-driven-design/blob/main/demos/03-aviation-seat-experience.md): Passenger-calibrated knee pitch, window alignment, bulkhead legroom, and galley proximity.
+- [Healthcare · Clinic Journey](https://github.com/jangtrinh/cx-driven-design/blob/main/demos/04-healthcare-clinic-journey.md): Parking-to-suite wayfinding, mobility-aid corridor clearance, quiet recovery bays, and intake brief.
+- [Theater & Events · Sightline](https://github.com/jangtrinh/cx-driven-design/blob/main/demos/05-theater-and-events.md): True stage frustum from exact row and seat, overhang obstruction checks, and companion accessibility bays.
+- [Rail · Hue–Da Nang Heritage Train (Community Demo by Tùng Đường)](https://github.com/jangtrinh/cx-driven-design/blob/main/demos/06-heritage-train-hue-danang.md): Travel-direction indicator, per-seat forward/reverse glyphs, Sea vs. Mountain side labels, instant reverse-seat warning with 1-tap forward switch, and 3D "Ngồi thử" carriage preview ([Demo Reel](https://www.facebook.com/reel/1417221887150284)).

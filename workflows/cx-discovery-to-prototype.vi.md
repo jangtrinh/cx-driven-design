@@ -2,6 +2,8 @@
 
 [English](cx-discovery-to-prototype.md) | [Tiếng Việt](cx-discovery-to-prototype.vi.md)
 
+**Điều hướng:** [README](../README.vi.md) · [Khung Phương pháp 5 Tầng](../framework/cx-to-ui-framework.vi.md) · [Ma trận Quyết định](../framework/decision-matrix.md) · [Live SORA Demo](https://jangtrinh.github.io/cx-driven-design/)
+
 Quy trình này ghi lại chính xác lộ trình kỹ thuật đã chuyển hóa bài toán đặt bàn trừu tượng ban đầu (phân tích Inspora) qua năm vòng lặp (`v1` đến `v5`) thành [prototype tham chiếu SORA Rooftop](../docs/index.html).
 
 ---
@@ -26,8 +28,8 @@ Quy trình này ghi lại chính xác lộ trình kỹ thuật đã chuyển hó
 **Đầu ra:** Ma trận ảnh Living Horizon và siêu dữ liệu âm thanh/tầm nhìn.
 
 1. Loại bỏ băng chuyền ảnh marketing tách rời. Neo một lớp chân trời sống (`.horizon-layer`) thường trực ngay phía trên mặt bằng.
-2. Gắn năm khung giờ ngoại cảnh (`08:30`, `12:30`, `17:30`, `19:30`, `21:00`) với năm ảnh đường chân trời đúng ánh sáng (`skyline-morning.jpg` đến `skyline-night.jpg`).
-3. Gắn các phân khu hướng nội thất với góc nhìn thật (`kitchen-pass.jpg`, `interior-main-dining.jpg`, `interior-lounge.jpg`) và ẩn khung kính ngoại cảnh khi khu vực không nhìn ra ngoài.
+2. Gắn năm khung giờ ngoại cảnh (`08:30`, `12:30`, `17:30`, `19:30`, `21:00`) với năm ảnh đường chân trời đúng ánh sáng ([skyline-morning.jpg](../docs/assets/skyline-morning.jpg) đến [skyline-night.jpg](../docs/assets/skyline-night.jpg)).
+3. Gắn các phân khu hướng nội thất với góc nhìn thật ([kitchen-pass.jpg](../docs/assets/kitchen-pass.jpg), [interior-main-dining.jpg](../docs/assets/interior-main-dining.jpg), [interior-lounge.jpg](../docs/assets/interior-lounge.jpg)) và ẩn khung kính ngoại cảnh khi khu vực không nhìn ra ngoài.
 4. Gắn nhãn độ ồn đo được (`Quiet · 50 dB` đến `Lively · 68 dB`) cho từng phân khu.
 
 ---
@@ -57,22 +59,22 @@ Quy trình này ghi lại chính xác lộ trình kỹ thuật đã chuyển hó
 
 ## Pha 5 — Chụp Bằng chứng Hình ảnh Thực tế
 
-**Đầu vào:** Bản chạy cục bộ của `docs/index.html`.  
-**Đầu ra:** Bộ ảnh chụp kiểm chứng các trạng thái trọng yếu (`docs/assets/preview-*.png`).
+**Đầu vào:** Bản chạy cục bộ của [docs/index.html](../docs/index.html) ([Live Demo](https://jangtrinh.github.io/cx-driven-design/)).  
+**Đầu ra:** Bộ ảnh chụp kiểm chứng các trạng thái trọng yếu ([preview-hall.png](../docs/assets/preview-hall.png), [preview-seats-clash.png](../docs/assets/preview-seats-clash.png), [preview-seats-round.png](../docs/assets/preview-seats-round.png), [preview-lounge.png](../docs/assets/preview-lounge.png)).
 
 1. Không bao giờ chỉ dựa vào đọc mã nguồn. Render trang thật trên trình duyệt qua từng kịch bản chính:
-   - `preview-hall.png`: Chế độ `Hall` mặc định với 19 bàn, mốc `ENTRANCE`/`WC`, Living Horizon và thanh đáy sạch không nhãn thừa.
-   - `preview-seats-clash.png`: `?mode=arrange&preset=broad4` chứng minh phát hiện đỏ `Booth clash` tại `M1` và nút sửa `Move to open ends`.
-   - `preview-seats-round.png`: Bàn tròn `W4` chứng minh thứ tự lớp Z sạch sẽ (`topoSortSolids`) và không hiện nhãn thừa khi đạt chuẩn.
-   - `preview-lounge.png`: `?table=L1&mode=preview` chứng minh đổi góc nhìn nội thất (`interior-lounge.jpg`), chip `52 dB` và mini-HUD.
+   - [preview-hall.png](../docs/assets/preview-hall.png): Chế độ `Hall` mặc định với 19 bàn, mốc `ENTRANCE`/`WC`, Living Horizon và thanh đáy sạch không nhãn thừa.
+   - [preview-seats-clash.png](../docs/assets/preview-seats-clash.png): `?mode=arrange&preset=broad4` chứng minh phát hiện đỏ `Booth clash` tại `M1` và nút sửa `Move to open ends`.
+   - [preview-seats-round.png](../docs/assets/preview-seats-round.png): Bàn tròn `W4` chứng minh thứ tự lớp Z sạch sẽ (`topoSortSolids`) và không hiện nhãn thừa khi đạt chuẩn.
+   - [preview-lounge.png](../docs/assets/preview-lounge.png): `?table=L1&mode=preview` chứng minh đổi góc nhìn nội thất ([interior-lounge.jpg](../docs/assets/interior-lounge.jpg)), chip `52 dB` và mini-HUD.
 2. Kiểm tra hiển thị di động (`390 × 844`), không có lỗi console và kiểm tra `Host Prep Brief` trong `confirm-dialog`.
 
 ---
 
 ## Pha 6 — Đóng gói & Xuất bản
 
-**Đầu vào:** `docs/index.html`, `docs/assets/*` và tài liệu khung phương pháp đã kiểm chứng.  
-**Đầu ra:** Bản triển khai tĩnh (`docs/`) và bộ skill di động `cx-driven-ui`.
+**Đầu vào:** [docs/index.html](../docs/index.html), [docs/framework.html](../docs/framework.html), tài nguyên ảnh/kernel ([docs/assets/hairline-kernel.js](../docs/assets/hairline-kernel.js), [preview-hall.png](../docs/assets/preview-hall.png)) và [Khung Phương pháp 5 Tầng](../framework/cx-to-ui-framework.vi.md).  
+**Đầu ra:** Bản triển khai tĩnh ([docs/index.html](../docs/index.html)) và bộ skill di động [cx-driven-ui](../skills/cx-driven-ui/SKILL.md).
 
 1. Giữ `docs/` chạy tĩnh không phụ thuộc bundler (`.nojekyll`, đường dẫn tương đối `assets/*`) để GitHub Pages hiển thị giống hệt máy cục bộ.
-2. Đóng gói các quy tắc kỹ thuật tái sử dụng vào [`skills/cx-driven-ui/SKILL.md`](../skills/cx-driven-ui/SKILL.md) cùng bộ bằng chứng trực quan.
+2. Đóng gói các quy tắc kỹ thuật tái sử dụng vào [skills/cx-driven-ui/SKILL.md](../skills/cx-driven-ui/SKILL.md) cùng bộ bằng chứng trực quan, [Live SORA Demo](https://jangtrinh.github.io/cx-driven-design/) và [Nghiên cứu điển hình 01](../demos/01-fnb-sora-rooftop.md).

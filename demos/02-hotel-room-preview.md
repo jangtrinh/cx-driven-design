@@ -1,5 +1,7 @@
 # Blueprint 02: Hotel Room & Sensory Preview
 
+[README](../README.md) | [5-Layer Framework](../framework/cx-to-ui-framework.md) | [Workflow](../workflows/cx-discovery-to-prototype.md) | [Live SORA Demo](https://jangtrinh.github.io/cx-driven-design/)
+
 This specification translates the 5-Layer [CX-to-UI Framework](../framework/cx-to-ui-framework.md) from rooftop dining to multi-night hotel room selection.
 
 ---
@@ -47,3 +49,7 @@ At confirmation, emit structured setup instructions:
 ```text
 Housekeeping Prep Brief: Room 1208 (Quiet Courtyard · 34 dB). Open-foot King setup (no footboard); clear 150 cm turning radius on window side; pre-stage desk lamp & ergonomic task chair.
 ```
+
+---
+
+**Demos:** [01 SORA Rooftop](01-fnb-sora-rooftop.md) · [02 Hotel](02-hotel-room-preview.md) · [03 Aviation](03-aviation-seat-experience.md) · [04 Healthcare](04-healthcare-clinic-journey.md) · [05 Theater](05-theater-and-events.md)

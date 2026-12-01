@@ -2,6 +2,8 @@
 
 [English](02-cx-failure-patterns.md) | [Tiếng Việt](02-cx-failure-patterns.vi.md)
 
+**Navigation:** [Why CX Drives UI/UX](01-why-cx-drives-uiux.md) · [5-Layer Framework](../framework/cx-to-ui-framework.md) · [Live Demo](https://jangtrinh.github.io/cx-driven-design/) · [README](../README.md)
+
 Across hospitality, aviation, healthcare, and live venues, UI breakdowns trace back to six recurring architectural anti-patterns. Each pattern shifts physical uncertainty onto the customer while presenting a superficially tidy screen.
 
 ---
@@ -77,3 +79,7 @@ Across hospitality, aviation, healthcare, and live venues, UI breakdowns trace b
 **Deterministic Remedy:**
 - Compile every spatial and ergonomic state variable into a deterministic **Operations Handoff Brief** inside the confirmation payload.
 - In SORA Rooftop, `hostSpecEl` outputs exact hardware and placement instructions: e.g., `Host Prep Brief: Arrange 4 chairs (150×85 cm). Guest 1 (Wide clearance: 79cm / 58cm legroom); Guest 3 (Wide clearance: 73cm / 55cm legroom).`
+
+---
+
+**Next:** [5-Layer Framework](../framework/cx-to-ui-framework.md) · [Decision Matrix](../framework/decision-matrix.md) · [Live Demo](https://jangtrinh.github.io/cx-driven-design/) · [Tiếng Việt](02-cx-failure-patterns.vi.md)

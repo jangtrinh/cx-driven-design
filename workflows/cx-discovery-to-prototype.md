@@ -2,6 +2,8 @@
 
 [English](cx-discovery-to-prototype.md) | [Tiếng Việt](cx-discovery-to-prototype.vi.md)
 
+**Navigation:** [README](../README.md) · [5-Layer Framework](../framework/cx-to-ui-framework.md) · [Decision Matrix](../framework/decision-matrix.md) · [Live SORA Demo](https://jangtrinh.github.io/cx-driven-design/)
+
 This workflow traces the exact engineering path used to evolve an initial abstract restaurant booking concept (Inspora analysis) through five iterations (`v1` to `v5`) into the live [SORA Rooftop reference prototype](../docs/index.html).
 
 ---
@@ -26,8 +28,8 @@ This workflow traces the exact engineering path used to evolve an initial abstra
 **Output:** Living Horizon asset matrix and acoustic/view metadata.
 
 1. Reject stacked marketing carousels. Anchor one persistent visual horizon (`.horizon-layer`) directly above the floorplan stage.
-2. Pair every exterior time slot (`08:30`, `12:30`, `17:30`, `19:30`, `21:00`) with time-accurate skyline assets (`skyline-morning.jpg` through `skyline-night.jpg`).
-3. Pair inward-facing zones with authentic interior views (`kitchen-pass.jpg`, `interior-main-dining.jpg`, `interior-lounge.jpg`) and hide glass mullions when the selected zone has no exterior glass.
+2. Pair every exterior time slot (`08:30`, `12:30`, `17:30`, `19:30`, `21:00`) with time-accurate skyline assets ([skyline-morning.jpg](../docs/assets/skyline-morning.jpg) through [skyline-night.jpg](../docs/assets/skyline-night.jpg)).
+3. Pair inward-facing zones with authentic interior views ([kitchen-pass.jpg](../docs/assets/kitchen-pass.jpg), [interior-main-dining.jpg](../docs/assets/interior-main-dining.jpg), [interior-lounge.jpg](../docs/assets/interior-lounge.jpg)) and hide glass mullions when the selected zone has no exterior glass.
 4. Attach measurable acoustic tags (`Quiet · 50 dB` to `Lively · 68 dB`) to every zone record.
 
 ---
@@ -57,22 +59,22 @@ This workflow traces the exact engineering path used to evolve an initial abstra
 
 ## Phase 5 — Capture Real Visual Proof
 
-**Input:** Running local build of `docs/index.html`.  
-**Output:** Verified screenshots across critical states (`docs/assets/preview-*.png`).
+**Input:** Running local build of [docs/index.html](../docs/index.html) ([Live Demo](https://jangtrinh.github.io/cx-driven-design/)).  
+**Output:** Verified screenshots across critical states ([preview-hall.png](../docs/assets/preview-hall.png), [preview-seats-clash.png](../docs/assets/preview-seats-clash.png), [preview-seats-round.png](../docs/assets/preview-seats-round.png), [preview-lounge.png](../docs/assets/preview-lounge.png)).
 
 1. Never rely on code inspection or unit assertions alone. Render the live page in a real browser across every key state:
-   - `preview-hall.png`: Default `Hall` view showing 19-table floorplan, `ENTRANCE`/`WC` landmarks, Living Horizon, and clean dock without filler badges.
-   - `preview-seats-clash.png`: `?mode=arrange&preset=broad4` proving red `Booth clash` detection on `M1` and visible `Move to open ends` smart-fix button.
-   - `preview-seats-round.png`: Round table `W4` proving clean radial Z-ordering (`topoSortSolids`) and zero warning badges when comfortable.
-   - `preview-lounge.png`: `?table=L1&mode=preview` proving interior POV swap (`interior-lounge.jpg`), `52 dB` sensory chip, and compact mini-HUD.
+   - [preview-hall.png](../docs/assets/preview-hall.png): Default `Hall` view showing 19-table floorplan, `ENTRANCE`/`WC` landmarks, Living Horizon, and clean dock without filler badges.
+   - [preview-seats-clash.png](../docs/assets/preview-seats-clash.png): `?mode=arrange&preset=broad4` proving red `Booth clash` detection on `M1` and visible `Move to open ends` smart-fix button.
+   - [preview-seats-round.png](../docs/assets/preview-seats-round.png): Round table `W4` proving clean radial Z-ordering (`topoSortSolids`) and zero warning badges when comfortable.
+   - [preview-lounge.png](../docs/assets/preview-lounge.png): `?table=L1&mode=preview` proving interior POV swap ([interior-lounge.jpg](../docs/assets/interior-lounge.jpg)), `52 dB` sensory chip, and compact mini-HUD.
 2. Verify mobile responsiveness (`390 × 844`), zero console errors, and readable `Host Prep Brief` output in `confirm-dialog`.
 
 ---
 
 ## Phase 6 — Package & Ship Showcase
 
-**Input:** Verified `docs/index.html`, `docs/assets/*`, and framework documentation.  
-**Output:** Self-contained static deployment (`docs/`) and portable `cx-driven-ui` skill.
+**Input:** Verified [docs/index.html](../docs/index.html), [docs/framework.html](../docs/framework.html), media assets ([docs/assets/hairline-kernel.js](../docs/assets/hairline-kernel.js), [preview-hall.png](../docs/assets/preview-hall.png)), and [5-Layer Framework](../framework/cx-to-ui-framework.md).  
+**Output:** Self-contained static deployment ([docs/index.html](../docs/index.html)) and portable [cx-driven-ui](../skills/cx-driven-ui/SKILL.md) skill.
 
 1. Keep `docs/` free of bundler traps (`.nojekyll`, relative `assets/*` paths) so GitHub Pages serves identically to local `http.server`.
-2. Sync reusable engineering rules into [`skills/cx-driven-ui/SKILL.md`](../skills/cx-driven-ui/SKILL.md) and publish walkthrough artifacts alongside the live URL.
+2. Sync reusable engineering rules into [skills/cx-driven-ui/SKILL.md](../skills/cx-driven-ui/SKILL.md) and publish walkthrough artifacts alongside the [Live SORA Demo](https://jangtrinh.github.io/cx-driven-design/) and [Case Study 01](../demos/01-fnb-sora-rooftop.md).

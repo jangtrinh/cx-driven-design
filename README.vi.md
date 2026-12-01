@@ -50,13 +50,18 @@ Xem đặc tả đầy đủ tại [`framework/cx-to-ui-framework.vi.md`](framew
 | [`workflows/cx-discovery-to-prototype.vi.md`](workflows/cx-discovery-to-prototype.vi.md) | Quy trình 6 pha từ phân tích thực địa đến SORA v1–v5 ([English](workflows/cx-discovery-to-prototype.md)) |
 | [`skills/cx-driven-ui/SKILL.md`](skills/cx-driven-ui/SKILL.md) | Agent Skill di động chứa các quy tắc kiến trúc và bắt buộc chụp ảnh kiểm chứng |
 | [`skills/cx-driven-ui/references/cx-anxiety-checklist.md`](skills/cx-driven-ui/references/cx-anxiety-checklist.md) | Danh mục kiểm toán 20 điểm trước khi lập trình |
-| [`skills/cx-driven-ui/references/industry-blueprints.md`](skills/cx-driven-ui/references/industry-blueprints.md) | Ma trận đối chiếu 5 tầng trên 5 ngành dịch vụ vật lý |
+| [`skills/cx-driven-ui/references/industry-blueprints.md`](skills/cx-driven-ui/references/industry-blueprints.md) | Ma trận đối chiếu 5 tầng trên 6 ngành dịch vụ vật lý |
 | [`demos/01-fnb-sora-rooftop.md`](demos/01-fnb-sora-rooftop.md) | Phân tích kỹ thuật chi tiết bản live [`docs/index.html`](docs/index.html) (SORA Rooftop v5) |
 | [`demos/02-hotel-room-preview.md`](demos/02-hotel-room-preview.md) | Bản thiết kế đặt phòng khách sạn: hướng nắng theo giờ, bản đồ ồn, công thái học bàn/giường |
 | [`demos/03-aviation-seat-experience.md`](demos/03-aviation-seat-experience.md) | Bản thiết kế chọn ghế máy bay: khoảng gối/vai, lệch cửa sổ thân tàu, chói nắng, ồn bếp |
 | [`demos/04-healthcare-clinic-journey.md`](demos/04-healthcare-clinic-journey.md) | Bản thiết kế hành trình phòng khám: tiếp cận từ bãi xe, tải cảm giác phòng chờ, phiếu chuẩn bị |
 | [`demos/05-theater-and-events.md`](demos/05-theater-and-events.md) | Bản thiết kế rạp hát & sự kiện: nón tầm nhìn sân khấu, vùng âm học, kiểm tra người cao ngồi trước |
+| [`demos/06-heritage-train-hue-danang.md`](demos/06-heritage-train-hue-danang.md) | Tàu Di sản Huế – Đà Nẵng — Case của Tùng Đường: hướng tàu chạy, phía Biển/Núi, cảnh báo ngồi ngược kèm đổi ghế 1 chạm và góc nhìn 3D "Ngồi thử" |
 | [`docs/`](docs/index.html) | Mã nguồn HTML tự chạy, Hairline SVG kernel và bộ ảnh chụp kiểm chứng thực tế |
+
+### Prototype Cộng đồng: Tàu Di sản Huế – Đà Nẵng (Case của Tùng Đường)
+
+Lấy cảm hứng từ phân tích CX chọn ghế rạp hát tại [`demos/05-theater-and-events.md`](demos/05-theater-and-events.md) và xuất phát từ chính nỗi ức chế khi tự đặt vé tàu, **Tùng Đường** đã xây dựng prototype đặt vé cho **Tàu Di sản Huế – Đà Nẵng** nhằm giải quyết bài toán ghế cố định quay ngược chiều trên toa tàu: hiển thị mũi tên hướng tàu chạy và chiều từng ghế, gắn nhãn **Bên Biển / Bên Núi** trực tiếp trên sơ đồ, cảnh báo ngay khi bấm nhầm ghế ngược kèm nút đổi ghế xuôi 1 chạm, và chế độ **"Ngồi thử" 3D** bay camera vào đúng chỗ ngồi. Xem phân tích chi tiết tại [`demos/06-heritage-train-hue-danang.md`](demos/06-heritage-train-hue-danang.md) hoặc [xem video demo](https://www.facebook.com/reel/1417221887150284).
 
 ---
 

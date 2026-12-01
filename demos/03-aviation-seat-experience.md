@@ -1,5 +1,7 @@
 # Blueprint 03: Aviation Seat & Cabin Clearance Experience
 
+[README](../README.md) | [5-Layer Framework](../framework/cx-to-ui-framework.md) | [Workflow](../workflows/cx-discovery-to-prototype.md) | [Live SORA Demo](https://jangtrinh.github.io/cx-driven-design/)
+
 This specification applies the 5-Layer [CX-to-UI Framework](../framework/cx-to-ui-framework.md) to commercial aircraft seat selection, replacing flat 2D square grids (`14A`–`38F`) with real ergonomic and sensory verification.
 
 ---
@@ -50,3 +52,7 @@ At confirmation, generate exact boarding and cabin prep metadata:
 ```text
 Cabin & Gate Brief: Seat 12C (Movable aisle armrest, 78 cm pitch). Pre-board aisle wheelchair transfer required; IFE box absent under 12B/12C for carry-on stowage.
 ```
+
+---
+
+**Demos:** [01 SORA Rooftop](01-fnb-sora-rooftop.md) · [02 Hotel](02-hotel-room-preview.md) · [03 Aviation](03-aviation-seat-experience.md) · [04 Healthcare](04-healthcare-clinic-journey.md) · [05 Theater](05-theater-and-events.md)

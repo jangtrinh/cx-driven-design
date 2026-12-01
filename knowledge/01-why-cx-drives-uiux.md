@@ -2,6 +2,8 @@
 
 [English](01-why-cx-drives-uiux.md) | [Tiếng Việt](01-why-cx-drives-uiux.vi.md)
 
+**Navigation:** [Six CX Failure Patterns](02-cx-failure-patterns.md) · [5-Layer Framework](../framework/cx-to-ui-framework.md) · [Live Demo](https://jangtrinh.github.io/cx-driven-design/) · [README](../README.md)
+
 Design systems excel at visual consistency: spacing tokens, accessible contrast ratios, crisp focus rings, and predictable button states. Yet clean component libraries routinely ship booking, seating, and spatial selection interfaces that fail the moment a customer steps through the physical door.
 
 The failure is rarely visual polish. It is architectural blindness to the physical reality the interface claims to represent.
@@ -65,3 +67,7 @@ CX-Driven Design closes the loop: the exact spatial state manipulated by the gue
 ## Summary Principle
 
 > A clean component library solves **pixel hygiene**. CX-Driven UI/UX architecture solves **physical certainty**: proving what the guest will see and hear, letting them test whether their party physically fits, and handing the exact setup to operations before anyone arrives.
+
+---
+
+**Next:** [Six CX Failure Patterns](02-cx-failure-patterns.md) · [5-Layer Framework](../framework/cx-to-ui-framework.md) · [Live Demo](https://jangtrinh.github.io/cx-driven-design/) · [Tiếng Việt](01-why-cx-drives-uiux.vi.md)

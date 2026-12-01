@@ -2,6 +2,8 @@
 
 [English](01-why-cx-drives-uiux.md) | [Tiếng Việt](01-why-cx-drives-uiux.vi.md)
 
+**Điều hướng:** [Sáu Phản mẫu Thất bại CX](02-cx-failure-patterns.vi.md) · [Khung Phương pháp 5 Tầng](../framework/cx-to-ui-framework.vi.md) · [Live Demo](https://jangtrinh.github.io/cx-driven-design/) · [README](../README.vi.md)
+
 Các hệ thống thiết kế hiện đại làm rất tốt việc chuẩn hóa giao diện: tỷ lệ khoảng cách, độ tương phản màu sắc, vòng focus và trạng thái nút bấm. Tuy nhiên, rất nhiều ứng dụng đặt chỗ dùng bộ component sạch đẹp vẫn thất bại ngay khoảnh khắc khách hàng bước qua cánh cửa điểm dịch vụ.
 
 Nguyên nhân hiếm khi nằm ở độ tinh xảo của pixel. Vấn đề nằm ở sự mù mờ về kiến trúc đối với thực tế vật lý mà giao diện đang đại diện.
@@ -65,3 +67,7 @@ CX-Driven Design khép kín vòng lặp: toàn bộ trạng thái không gian kh
 ## Nguyên lý Cốt lõi
 
 > Thư viện component chuẩn giải quyết **vệ sinh điểm ảnh**. Kiến trúc UI/UX dẫn dắt bởi CX giải quyết **sự chắc chắn vật lý**: chứng minh khách sẽ thấy và nghe gì, cho phép kiểm thử sự vừa vặn của cả nhóm và bàn giao chính xác cấu hình cho đội vận hành trước giờ đón khách.
+
+---
+
+**Tiếp theo:** [Sáu Phản mẫu Thất bại CX](02-cx-failure-patterns.vi.md) · [Khung Phương pháp 5 Tầng](../framework/cx-to-ui-framework.vi.md) · [Live Demo](https://jangtrinh.github.io/cx-driven-design/) · [English](01-why-cx-drives-uiux.md)

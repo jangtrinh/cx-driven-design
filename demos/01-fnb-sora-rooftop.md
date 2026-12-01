@@ -1,7 +1,9 @@
 # Case Study 01: SORA Rooftop (Live Reference Prototype)
 
+[README](../README.md) | [5-Layer Framework](../framework/cx-to-ui-framework.md) | [Workflow](../workflows/cx-discovery-to-prototype.md) | [Live SORA Demo](https://jangtrinh.github.io/cx-driven-design/)
+
 **Live Prototype:** [https://jangtrinh.github.io/cx-driven-design/](https://jangtrinh.github.io/cx-driven-design/)  
-**Source Implementation:** [`docs/index.html`](../docs/index.html) + [`docs/assets/hairline-kernel.js`](../docs/assets/hairline-kernel.js)
+**Source Implementation:** [docs/index.html](../docs/index.html) + [docs/assets/hairline-kernel.js](../docs/assets/hairline-kernel.js)
 
 SORA Rooftop v5 is the flagship implementation of the 5-Layer CX-to-UI Framework. It models a 28th-floor restaurant (`Fri 18 Dec · Floor 28`) across 19 physical tables, 5 distinct sensory zones, 5 lighting hours, and per-guest anthropometric seating rules.
 
@@ -21,7 +23,7 @@ SORA Rooftop v5 is the flagship implementation of the 5-Layer CX-to-UI Framework
 
 ## 2. Spatial & Zone Architecture (19 Tables, 5 Zones)
 
-Defined in `ZONES` and `TABLES` inside [`docs/index.html`](../docs/index.html):
+Defined in `ZONES` and `TABLES` inside [docs/index.html](../docs/index.html):
 
 | Zone | Table IDs | Acoustic & Sensory Tag | Deposit Rate | True Horizon Asset |
 | --- | --- | --- | --- | --- |
@@ -41,7 +43,7 @@ Defined in `ZONES` and `TABLES` inside [`docs/index.html`](../docs/index.html):
 
 ## 3. 3D AABB Topological Depth Sort (`topoSortSolids`)
 
-In early isometric builds, sorting solids by bounding-box center caused nearer table tops or chairs to draw behind farther pedestals or round tables. `topoSortSolids(items)` in [`docs/index.html`](../docs/index.html) resolves this deterministically:
+In early isometric builds, sorting solids by bounding-box center caused nearer table tops or chairs to draw behind farther pedestals or round tables. `topoSortSolids(items)` in [docs/index.html](../docs/index.html) resolves this deterministically:
 
 1. Every extruded solid pushes `{ box: [x0, y0, z0, x1, y1, z1], roundTop?, draw }`.
 2. Pairwise relation `rel(A, B)` checks strict Z separation first (`A.box[5] <= B.box[2] + 0.05`), handles round tabletops against adjacent solids (`roundTop`), and falls back to 3D axis separation (`boxBehind(a, b)`).
@@ -77,3 +79,7 @@ This closes Layer 5 without relying on truncated free-text reservation notes.
 | Ergonomic Clash | `?mode=arrange&preset=broad4` (`M1` booth clash + `Move to open ends`) | [`docs/assets/preview-seats-clash.png`](../docs/assets/preview-seats-clash.png) |
 | Round Table | `W4` (`120 × 120 cm`) radial fit + clean `topoSortSolids` rendering | [`docs/assets/preview-seats-round.png`](../docs/assets/preview-seats-round.png) |
 | Interior POV | `?table=L1&mode=preview` Wine Lounge `52 dB` + mini-HUD | [`docs/assets/preview-lounge.png`](../docs/assets/preview-lounge.png) |
+
+---
+
+**Demos:** [01 SORA Rooftop](01-fnb-sora-rooftop.md) · [02 Hotel](02-hotel-room-preview.md) · [03 Aviation](03-aviation-seat-experience.md) · [04 Healthcare](04-healthcare-clinic-journey.md) · [05 Theater](05-theater-and-events.md)

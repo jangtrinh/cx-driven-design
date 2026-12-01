@@ -1,5 +1,7 @@
 # Blueprint 05: Live Theater, Concert & Event Seating
 
+[README](../README.md) | [5-Layer Framework](../framework/cx-to-ui-framework.md) | [Workflow](../workflows/cx-discovery-to-prototype.md) | [Live SORA Demo](https://jangtrinh.github.io/cx-driven-design/)
+
 This specification applies the 5-Layer [CX-to-UI Framework](../framework/cx-to-ui-framework.md) to performing arts venues, stadiums, and lecture halls, replacing flat dot-matrix seat charts with real 3D sightlines, acoustic cones, and ergonomic neighbor checks.
 
 ---
@@ -51,3 +53,7 @@ At confirmation, emit structured venue-operations instructions:
 ```text
 Usher Prep Brief: Orchestra Row G, Seats 14-15 (Step-free Concourse Entry B, 22 m to Accessible WC). Unlock transfer aisle armrest on G14; stage booster cushion on G15; wheelchair stowage at Concourse Bay 2.
 ```
+
+---
+
+**Demos:** [01 SORA Rooftop](01-fnb-sora-rooftop.md) · [02 Hotel](02-hotel-room-preview.md) · [03 Aviation](03-aviation-seat-experience.md) · [04 Healthcare](04-healthcare-clinic-journey.md) · [05 Theater](05-theater-and-events.md)

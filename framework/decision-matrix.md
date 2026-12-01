@@ -2,6 +2,8 @@
 
 [English](#english-matrix) | [Tiếng Việt](#ma-trận-quyết-định-tiếng-việt)
 
+**Navigation:** [5-Layer Framework (EN)](cx-to-ui-framework.md) · [Tiếng Việt](cx-to-ui-framework.vi.md) · [Live Demo](https://jangtrinh.github.io/cx-driven-design/) · [README](../README.md)
+
 ---
 
 ## English Matrix
@@ -24,7 +26,7 @@ Not every transaction warrants an isometric Hairline stage or a Living Horizon p
 | **0–2** | **Plain Form + Time Slot Picker** | Minimal text inputs + clear confirmation | Haircut slot, quick parcel drop-off, generic car wash |
 | **3–4** | **Zone-Aware Form + Sensory Tags** | Layer 1 + Layer 2 chips (`dB`, light, distance to exit/WC) | Coworking quiet-zone desk, standard outpatient clinic intake |
 | **5–6** | **2D/Isometric Map + Horizon Preview** | Layers 1, 2, 3, and 5 (Living Horizon + Command Dock + Ops Brief) | Boutique hotel room selector, theater sightline seat map |
-| **7–8** | **Full 5-Layer Spatial & Ergonomic Studio** | All 5 Layers including anthropometric collision checks | SORA Rooftop (`docs/index.html`), long-haul aircraft cabin, accessible venue seating |
+| **7–8** | **Full 5-Layer Spatial & Ergonomic Studio** | All 5 Layers including anthropometric collision checks | SORA Rooftop ([docs/index.html](../docs/index.html) · [Live Demo](https://jangtrinh.github.io/cx-driven-design/)), long-haul aircraft cabin, accessible venue seating |
 
 ### 3. Anti-Overengineering Rule
 
@@ -52,7 +54,7 @@ Không phải giao dịch nào cũng cần sân khấu isometric Hairline hay kh
 | **0–2** | **Biểu mẫu Phẳng + Chọn Giờ** | Nhập liệu gọn + xác nhận rõ ràng | Đặt lịch cắt tóc, gửi bưu kiện, rửa xe |
 | **3–4** | **Biểu mẫu theo Khu vực + Thẻ Cảm quan** | Tầng 1 + Tầng 2 (nhãn `dB`, ánh sáng, khoảng cách tới WC/lối ra) | Bàn khu yên tĩnh coworking, tiếp nhận phòng khám ngoại trú thường |
 | **5–6** | **Bản đồ Isometric + Khung nhìn Thực tế** | Tầng 1, 2, 3 và 5 (Living Horizon + Bottom Dock + Ops Brief) | Chọn phòng khách sạn, chọn ghế rạp hát theo nón tầm nhìn |
-| **7–8** | **Studio Không gian & Công thái học Đủ 5 Tầng** | Toàn bộ 5 Tầng kèm kiểm tra va chạm nhân trắc học | SORA Rooftop (`docs/index.html`), ghế máy bay đường dài, chỗ ngồi tiếp cận sự kiện |
+| **7–8** | **Studio Không gian & Công thái học Đủ 5 Tầng** | Toàn bộ 5 Tầng kèm kiểm tra va chạm nhân trắc học | SORA Rooftop ([docs/index.html](../docs/index.html) · [Live Demo](https://jangtrinh.github.io/cx-driven-design/)), ghế máy bay đường dài, chỗ ngồi tiếp cận sự kiện |
 
 ### 3. Quy tắc Chống Phức tạp hóa Thừa
 
