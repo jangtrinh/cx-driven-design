@@ -7,7 +7,7 @@ CX-Driven Design replaces abstract reservation codes (`Table 14`, `Seat 22A`) wi
 ## Live Surfaces
 
 - [SORA Rooftop Live Prototype](https://jangtrinh.github.io/cx-driven-design/): Interactive Hairline isometric floorplan (19 tables across 5 zones), Table Seats ergonomic studio (`150-205 cm`, `45-150 kg`, wheelchair bay), 5-time Living Horizon relighting (`08:30`, `12:30`, `17:30`, `19:30`, `21:00`), and Host Prep Brief confirmation.
-- [CX-Driven Design Framework Showcase](https://jangtrinh.github.io/cx-driven-design/framework.html): Bilingual (`EN` / `VI`) methodology guide detailing the 4 failure gaps, 5-layer framework, 6-phase workflow, verified states, and agent skill quickstart.
+- [CX-Driven Design Framework Showcase](https://jangtrinh.github.io/cx-driven-design/framework.html): Bilingual (`EN` / `VI`) methodology guide detailing the 7 first principles, 5 framing questions, 4 failure gaps, 5-layer framework, 6-phase workflow, 4 technical specifications, verified states, and agent skill quickstart.
 - [GitHub Repository](https://github.com/jangtrinh/cx-driven-design): Source code, knowledge base, workflow playbooks, and installable skill.
 - [README (Vietnamese)](https://github.com/jangtrinh/cx-driven-design/blob/main/README.vi.md): Full Vietnamese methodology overview, prototype summary, and installation guide.
 
@@ -30,6 +30,8 @@ CX-Driven Design replaces abstract reservation codes (`Table 14`, `Seat 22A`) wi
 
 ## Knowledge & Agent Skill
 
+- [First Principles & Way of Thinking (EN)](https://github.com/jangtrinh/cx-driven-design/blob/main/knowledge/00-first-principles.md): The 7 First Principles and 5-Question Mental Model grounding physical-service UI design.
+- [First Principles & Way of Thinking (VI)](https://github.com/jangtrinh/cx-driven-design/blob/main/knowledge/00-first-principles.vi.md): Vietnamese edition of the 7 First Principles and 5-Question Mental Model.
 - [Why CX Drives UI/UX](https://github.com/jangtrinh/cx-driven-design/blob/main/knowledge/01-why-cx-drives-uiux.md): Core rationale explaining why physical and emotional buyer anxieties precede component libraries.
 - [Six CX Failure Patterns](https://github.com/jangtrinh/cx-driven-design/blob/main/knowledge/02-cx-failure-patterns.md): Recurring booking failure modes across F&B, hospitality, aviation, healthcare, and live venues.
 - [5-Layer CX-to-UI Framework](https://github.com/jangtrinh/cx-driven-design/blob/main/framework/cx-to-ui-framework.md): Ordered architectural specification translating physical friction into UI contracts.
@@ -38,6 +40,13 @@ CX-Driven Design replaces abstract reservation codes (`Table 14`, `Seat 22A`) wi
 - [Agent Skill Specification (`SKILL.md`)](https://github.com/jangtrinh/cx-driven-design/blob/main/skills/cx-driven-ui/SKILL.md): Installable coding-agent skill instructing AI assistants to audit buyer anxiety and emit verifiable spatial UI.
 - [20-Point Pre-Build CX Anxiety Checklist](https://github.com/jangtrinh/cx-driven-design/blob/main/skills/cx-driven-ui/references/cx-anxiety-checklist.md): Pre-build audit checklist covering arrival, sensory, ergonomic, and handoff uncertainty.
 - [Cross-Industry Blueprints Matrix](https://github.com/jangtrinh/cx-driven-design/blob/main/skills/cx-driven-ui/references/industry-blueprints.md): 5-layer mapping across F&B, hospitality, aviation, healthcare, live events, and rail.
+
+## Technical Specifications
+
+- [01 · Spatial Data Schema](https://github.com/jangtrinh/cx-driven-design/blob/main/specs/01-spatial-data-schema.md): Normative TypeScript and JSON schema for zones, tables, lighting horizons, anthropometric guests, and operations handoff briefs.
+- [02 · Ergonomic & Constraint Engine](https://github.com/jangtrinh/cx-driven-design/blob/main/specs/02-ergonomic-and-constraint-engine.md): Normative anthropometric clearance equations, booth clash detection, radial chord math, and table-merge geometry.
+- [03 · Interaction, Horizon & 3D IA](https://github.com/jangtrinh/cx-driven-design/blob/main/specs/03-interaction-and-ia-spec.md): Normative layout shell, Living Horizon geometry, Single Bottom Command Dock, `topoSortSolids` 3D depth sorting, and pointer hit-testing.
+- [04 · Verification & QA Gates](https://github.com/jangtrinh/cx-driven-design/blob/main/specs/04-verification-and-qa-spec.md): Normative release checks covering inline JS syntax, emoji scan, `ui gate`, `slop-detect`, `probe-render`, link audits, and 5-state visual proofs.
 
 ## Industry Demos & Blueprints
 

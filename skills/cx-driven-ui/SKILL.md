@@ -7,7 +7,7 @@ description: Design and build spatial, booking, seating, room-selection, or phys
 
 Use this skill whenever building or refactoring a reservation, seating, room, cabin, clinic-intake, or venue selection interface where physical geometry, time-of-day lighting, acoustics, or human body variance affect customer satisfaction.
 
-Before writing code, run the 20-point pre-build audit in [`references/cx-anxiety-checklist.md`](references/cx-anxiety-checklist.md) and consult [`references/industry-blueprints.md`](references/industry-blueprints.md) for domain-specific parameters.
+Before writing code, ground your decisions in [`../../knowledge/00-first-principles.md`](../../knowledge/00-first-principles.md), run the 20-point pre-build audit in [`references/cx-anxiety-checklist.md`](references/cx-anxiety-checklist.md), and consult [`references/industry-blueprints.md`](references/industry-blueprints.md) for domain-specific parameters. Enforce the normative engineering contracts across [`../../specs/01-spatial-data-schema.md`](../../specs/01-spatial-data-schema.md), [`../../specs/02-ergonomic-and-constraint-engine.md`](../../specs/02-ergonomic-and-constraint-engine.md), [`../../specs/03-interaction-and-ia-spec.md`](../../specs/03-interaction-and-ia-spec.md), and [`../../specs/04-verification-and-qa-spec.md`](../../specs/04-verification-and-qa-spec.md).
 
 ---
 

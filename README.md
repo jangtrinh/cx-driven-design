@@ -5,7 +5,7 @@
 **Live Reference Prototype:** [SORA Rooftop Spatial & Ergonomic Booking](https://jangtrinh.github.io/cx-driven-design/)  
 **Companion Playbook:** [CX-Driven Design Framework](https://jangtrinh.github.io/cx-driven-design/framework.html)
 
-CX-Driven Design is an engineering methodology and open-source knowledge base for translating physical Customer Experience (CX) friction into deterministic UI architecture. Instead of treating booking and spatial selection interfaces as abstract CRUD forms wrapped in a clean component library, this framework derives every viewport, interaction, geometric constraint, and confirmation artifact from the physical anxieties a real guest experiences before, during, and after arrival.
+CX-Driven Design is an engineering methodology and open-source knowledge base for translating physical Customer Experience (CX) friction into deterministic UI architecture. Instead of treating booking and spatial selection interfaces as abstract CRUD forms wrapped in a clean component library, this framework derives every viewport, interaction, geometric constraint, and confirmation artifact from the physical anxieties a real guest experiences before, during, and after arrival. Grounded in [First Principles & Way of Thinking](knowledge/00-first-principles.md) ([Tiếng Việt](knowledge/00-first-principles.vi.md)), it pairs a 5-layer architecture with normative spatial, ergonomic, interaction, and QA specifications.
 
 ---
 
@@ -43,10 +43,15 @@ Read the full specification in [`framework/cx-to-ui-framework.md`](framework/cx-
 
 | Path | Purpose |
 | --- | --- |
+| [`knowledge/00-first-principles.md`](knowledge/00-first-principles.md) | 7 First Principles and 5-Question Mental Model for physical-service UIs ([Tiếng Việt](knowledge/00-first-principles.vi.md)) |
 | [`knowledge/01-why-cx-drives-uiux.md`](knowledge/01-why-cx-drives-uiux.md) | Why clean component libraries fail physical-service users ([Tiếng Việt](knowledge/01-why-cx-drives-uiux.vi.md)) |
 | [`knowledge/02-cx-failure-patterns.md`](knowledge/02-cx-failure-patterns.md) | 6 recurring CX anti-patterns and their deterministic UI remedies ([Tiếng Việt](knowledge/02-cx-failure-patterns.vi.md)) |
 | [`framework/cx-to-ui-framework.md`](framework/cx-to-ui-framework.md) | Full 5-layer architecture contracts and verification rules ([Tiếng Việt](framework/cx-to-ui-framework.vi.md)) |
 | [`framework/decision-matrix.md`](framework/decision-matrix.md) | Bilingual matrix for choosing Spatial/Sensory UI vs. standard form flows |
+| [`specs/01-spatial-data-schema.md`](specs/01-spatial-data-schema.md) | Normative TypeScript/JSON schema for zones, tables, lighting, and handoff briefs |
+| [`specs/02-ergonomic-and-constraint-engine.md`](specs/02-ergonomic-and-constraint-engine.md) | Normative anthropometric math, clearance rules, clash detection, and table-merge geometry |
+| [`specs/03-interaction-and-ia-spec.md`](specs/03-interaction-and-ia-spec.md) | Normative IA shell, Living Horizon, Bottom Command Dock, `topoSortSolids`, and pointer hit-testing |
+| [`specs/04-verification-and-qa-spec.md`](specs/04-verification-and-qa-spec.md) | Normative deterministic QA gates, layout probes, link checks, and 5-state visual proof matrix |
 | [`workflows/cx-discovery-to-prototype.md`](workflows/cx-discovery-to-prototype.md) | 6-phase workflow traced from field friction through SORA v1 to v5 ([Tiếng Việt](workflows/cx-discovery-to-prototype.vi.md)) |
 | [`skills/cx-driven-ui/SKILL.md`](skills/cx-driven-ui/SKILL.md) | Portable AI coding agent skill with hard architectural and visual-proof rules |
 | [`skills/cx-driven-ui/references/cx-anxiety-checklist.md`](skills/cx-driven-ui/references/cx-anxiety-checklist.md) | 20-point pre-build CX audit across arrival, sensory, body fit, group, and handoff |

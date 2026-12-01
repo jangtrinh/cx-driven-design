@@ -5,7 +5,7 @@
 **Prototype Tham chiếu Trực tiếp:** [SORA Rooftop — Đặt bàn, Chỗ ngồi & Khung cảnh](https://jangtrinh.github.io/cx-driven-design/)  
 **Tài liệu Thực hành Đồng hành:** [Khung Phương pháp CX-Driven Design](https://jangtrinh.github.io/cx-driven-design/framework.html)
 
-CX-Driven Design là phương pháp luận kỹ thuật và kho tri thức mã nguồn mở giúp chuyển hóa các điểm nghẽn Trải nghiệm Khách hàng (CX) trong thế giới vật lý thành kiến trúc giao diện (UI) có tính xác định. Thay vì thiết kế giao diện đặt chỗ như một biểu mẫu CRUD khô khan bọc trong bộ thư viện component đẹp mắt, khung phương pháp này suy xuất mọi khung nhìn, thao tác trực tiếp, ràng buộc hình học và biên bản bàn giao vận hành từ chính những lo âu thực tế mà khách hàng gặp phải trước, trong và sau khi đến điểm dịch vụ.
+CX-Driven Design là phương pháp luận kỹ thuật và kho tri thức mã nguồn mở giúp chuyển hóa các điểm nghẽn Trải nghiệm Khách hàng (CX) trong thế giới vật lý thành kiến trúc giao diện (UI) có tính xác định. Thay vì thiết kế giao diện đặt chỗ như một biểu mẫu CRUD khô khan bọc trong bộ thư viện component đẹp mắt, khung phương pháp này suy xuất mọi khung nhìn, thao tác trực tiếp, ràng buộc hình học và biên bản bàn giao vận hành từ chính những lo âu thực tế mà khách hàng gặp phải trước, trong và sau khi đến điểm dịch vụ. Đặt nền tảng trên [Nguyên lý Gốc & Tư duy Thực hành](knowledge/00-first-principles.vi.md) ([English](knowledge/00-first-principles.md)), phương pháp này kết hợp kiến trúc 5 tầng với bộ đặc tả chuẩn về dữ liệu không gian, công thái học, tương tác và kiểm thử QA.
 
 ---
 
@@ -43,10 +43,15 @@ Xem đặc tả đầy đủ tại [`framework/cx-to-ui-framework.vi.md`](framew
 
 | Đường dẫn | Mục đích |
 | --- | --- |
+| [`knowledge/00-first-principles.vi.md`](knowledge/00-first-principles.vi.md) | 7 Nguyên lý Gốc và Mô hình Tư duy 5 Câu hỏi cho giao diện dịch vụ vật lý ([English](knowledge/00-first-principles.md)) |
 | [`knowledge/01-why-cx-drives-uiux.vi.md`](knowledge/01-why-cx-drives-uiux.vi.md) | Vì sao thư viện component chuẩn vẫn thất bại trước bài toán CX vật lý ([English](knowledge/01-why-cx-drives-uiux.md)) |
 | [`knowledge/02-cx-failure-patterns.vi.md`](knowledge/02-cx-failure-patterns.vi.md) | 6 phản mẫu CX phổ biến và cách khắc phục mang tính xác định ([English](knowledge/02-cx-failure-patterns.md)) |
 | [`framework/cx-to-ui-framework.vi.md`](framework/cx-to-ui-framework.vi.md) | Đặc tả 5 tầng CX-to-UI kèm hợp đồng thiết kế và kiểm thử ([English](framework/cx-to-ui-framework.md)) |
 | [`framework/decision-matrix.md`](framework/decision-matrix.md) | Ma trận song ngữ quyết định khi nào cần UI Không gian/Cảm quan hay biểu mẫu thường |
+| [`specs/01-spatial-data-schema.md`](specs/01-spatial-data-schema.md) | Đặc tả chuẩn cấu trúc dữ liệu không gian TypeScript/JSON cho khu vực, bàn, ánh sáng và bàn giao |
+| [`specs/02-ergonomic-and-constraint-engine.md`](specs/02-ergonomic-and-constraint-engine.md) | Đặc tả chuẩn công thức nhân trắc học, khoảng trống, phát hiện xung đột và ghép bàn |
+| [`specs/03-interaction-and-ia-spec.md`](specs/03-interaction-and-ia-spec.md) | Đặc tả chuẩn kiến trúc thông tin (IA), Living Horizon, Bottom Command Dock, `topoSortSolids` và hit-testing |
+| [`specs/04-verification-and-qa-spec.md`](specs/04-verification-and-qa-spec.md) | Đặc tả chuẩn cổng kiểm thử QA, đo bố cục, kiểm tra liên kết và ma trận ảnh chụp 5 trạng thái |
 | [`workflows/cx-discovery-to-prototype.vi.md`](workflows/cx-discovery-to-prototype.vi.md) | Quy trình 6 pha từ phân tích thực địa đến SORA v1–v5 ([English](workflows/cx-discovery-to-prototype.md)) |
 | [`skills/cx-driven-ui/SKILL.md`](skills/cx-driven-ui/SKILL.md) | Agent Skill di động chứa các quy tắc kiến trúc và bắt buộc chụp ảnh kiểm chứng |
 | [`skills/cx-driven-ui/references/cx-anxiety-checklist.md`](skills/cx-driven-ui/references/cx-anxiety-checklist.md) | Danh mục kiểm toán 20 điểm trước khi lập trình |

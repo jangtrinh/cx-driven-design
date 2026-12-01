@@ -524,9 +524,13 @@
       margin-top: 48px;
     }
 
+    .subblock-title + .doc-link-row {
+      margin-top: 0;
+    }
+
     .doc-pill {
       min-height: 44px;
-      padding: 0 16px;
+      padding: 8px 16px;
       border-radius: var(--r-pill);
       background: var(--surface);
       border: 1px solid var(--hairline);
@@ -837,6 +841,7 @@
       </a>
 
       <div class="nav-links">
+        <a href="#first-principles" class="nav-link" data-i18n="navPrinciples">Principles</a>
         <a href="#why-cx" class="nav-link" data-i18n="navWhy">Why CX</a>
         <a href="#framework" class="nav-link" data-i18n="navFramework">Framework</a>
         <a href="#demos" class="nav-link" data-i18n="navDemos">Demos</a>
@@ -874,6 +879,96 @@
           <span class="badge muted" data-i18n="videoMeta">Floor 28 · 19 Tables · 5 Zones</span>
         </figcaption>
       </figure>
+    </section>
+
+    <section id="first-principles" class="section">
+      <h2 data-i18n="fpTitle">First Principles &amp; Way of Thinking</h2>
+      <p class="section-intro" data-i18n="fpIntro">Seven non-negotiable axioms derived from real physical booking failures, plus five framing questions to run before designing any screen.</p>
+
+      <ol class="layer-list">
+        <li class="layer-item">
+          <span class="layer-tag" data-i18n="p1Tag">P1</span>
+          <div class="layer-body">
+            <h3 data-i18n="p1Title">Reality Precedes Interface</h3>
+            <p data-i18n="p1Desc">Bind real view crops, acoustic decibel expectations, and time-of-day lighting directly to each physical unit instead of treating context as generic marketing photos.</p>
+          </div>
+        </li>
+        <li class="layer-item">
+          <span class="layer-tag" data-i18n="p2Tag">P2</span>
+          <div class="layer-body">
+            <h3 data-i18n="p2Title">Irreversibility Dictates Proof Depth</h3>
+            <p data-i18n="p2Desc">Match pre-booking sensory and geometric proof depth to how costly, embarrassing, or impossible it is to switch seats or leave after arrival.</p>
+          </div>
+        </li>
+        <li class="layer-item">
+          <span class="layer-tag" data-i18n="p3Tag">P3</span>
+          <div class="layer-body">
+            <h3 data-i18n="p3Title">No Average Human Exists</h3>
+            <p data-i18n="p3Desc">Model body variance, mobility hardware, and party overflow explicitly in centimeters through quick presets and custom dimensions rather than assuming a 170 cm default.</p>
+          </div>
+        </li>
+        <li class="layer-item">
+          <span class="layer-tag" data-i18n="p4Tag">P4</span>
+          <div class="layer-body">
+            <h3 data-i18n="p4Title">Show Physics, Not Labels</h3>
+            <p data-i18n="p4Desc">Replace opaque inventory codes like Table 14 or Seat 18 with self-evident physical cues: travel vectors, facing arrows, clearances, and decibel zones.</p>
+          </div>
+        </li>
+        <li class="layer-item">
+          <span class="layer-tag" data-i18n="p5Tag">P5</span>
+          <div class="layer-body">
+            <h3 data-i18n="p5Title">One Surface of Truth</h3>
+            <p data-i18n="p5Desc">Keep eyes and pointers anchored on the spatial canvas by consolidating controls in a single bottom dock and letting guests manipulate tables and seats directly.</p>
+          </div>
+        </li>
+        <li class="layer-item">
+          <span class="layer-tag" data-i18n="p6Tag">P6</span>
+          <div class="layer-body">
+            <h3 data-i18n="p6Title">Silence When Safe, Precision When Blocked</h3>
+            <p data-i18n="p6Desc">Suppress filler green badges when every physical constraint passes cleanly; alert only on real clashes and pair every alert with a deterministic one-tap fix.</p>
+          </div>
+        </li>
+        <li class="layer-item">
+          <span class="layer-tag" data-i18n="p7Tag">P7</span>
+          <div class="layer-body">
+            <h3 data-i18n="p7Title">No Digital Promise Without Ops Handoff</h3>
+            <p data-i18n="p7Desc">Compile every guest-verified layout, merge, orientation, and clearance decision into a structured staff prep brief rather than burying requests in free-text notes.</p>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="subblock-title" data-i18n="wotHeading">Way of Thinking: 5 Questions Before Coding</h3>
+      <ol class="phase-grid">
+        <li class="phase-item">
+          <span class="badge" data-i18n="q1Tag">Q1</span>
+          <h3 data-i18n="q1Title">Post-Arrival Regret</h3>
+          <p data-i18n="q1Desc">Trace the physical visit from curb to departure to spot where guests wish they had booked differently.</p>
+        </li>
+        <li class="phase-item">
+          <span class="badge" data-i18n="q2Tag">Q2</span>
+          <h3 data-i18n="q2Title">Flattened Physical Variables</h3>
+          <p data-i18n="q2Desc">Uncover the time, direction, centimeter envelope, acoustic dB, and landmark context hidden behind every ID.</p>
+        </li>
+        <li class="phase-item">
+          <span class="badge" data-i18n="q3Tag">Q3</span>
+          <h3 data-i18n="q3Title">3-Second Moment of Truth</h3>
+          <p data-i18n="q3Desc">Design one primary visual proof on the main canvas that settles the biggest anxiety without extra modals.</p>
+        </li>
+        <li class="phase-item">
+          <span class="badge" data-i18n="q4Tag">Q4</span>
+          <h3 data-i18n="q4Title">Extreme Edge Stress-Test</h3>
+          <p data-i18n="q4Desc">Test 192 cm frames, 86 cm wheelchair bays, 7-guest overflows, reverse seats, and 21:00 night lighting.</p>
+        </li>
+        <li class="phase-item">
+          <span class="badge" data-i18n="q5Tag">Q5</span>
+          <h3 data-i18n="q5Title">Physical Ops Contract</h3>
+          <p data-i18n="q5Desc">Verify confirmation emits exact hardware dimensions, merges, chair counts, and clearances to on-site staff.</p>
+        </li>
+      </ol>
+
+      <div class="doc-link-row">
+        <a id="doc-first-principles" href="https://github.com/jangtrinh/cx-driven-design/blob/main/knowledge/00-first-principles.md" target="_blank" rel="noopener noreferrer" class="doc-pill" data-i18n="docFirstPrinciples">Read: First Principles &amp; Way of Thinking</a>
+      </div>
     </section>
 
     <section id="why-cx" class="section">
@@ -1000,6 +1095,14 @@
         <a id="doc-framework" href="https://github.com/jangtrinh/cx-driven-design/blob/main/framework/cx-to-ui-framework.md" target="_blank" rel="noopener noreferrer" class="doc-pill" data-i18n="docFramework">5-Layer Framework Spec</a>
         <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/framework/decision-matrix.md" target="_blank" rel="noopener noreferrer" class="doc-pill" data-i18n="docMatrix">Decision Matrix (EN / VI)</a>
         <a id="doc-workflow" href="https://github.com/jangtrinh/cx-driven-design/blob/main/workflows/cx-discovery-to-prototype.md" target="_blank" rel="noopener noreferrer" class="doc-pill" data-i18n="docWorkflow">6-Phase Workflow</a>
+      </div>
+
+      <h3 class="subblock-title" data-i18n="specsHeading">Technical Specifications</h3>
+      <div class="doc-link-row">
+        <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/specs/01-spatial-data-schema.md" target="_blank" rel="noopener noreferrer" class="doc-pill" data-i18n="spec1">01 · Spatial Data Schema</a>
+        <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/specs/02-ergonomic-and-constraint-engine.md" target="_blank" rel="noopener noreferrer" class="doc-pill" data-i18n="spec2">02 · Ergonomic Constraint Engine</a>
+        <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/specs/03-interaction-and-ia-spec.md" target="_blank" rel="noopener noreferrer" class="doc-pill" data-i18n="spec3">03 · Interaction, Horizon &amp; 3D IA</a>
+        <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/specs/04-verification-and-qa-spec.md" target="_blank" rel="noopener noreferrer" class="doc-pill" data-i18n="spec4">04 · Verification &amp; QA Gates</a>
       </div>
 
       <h3 class="subblock-title" data-i18n="galleryHeading">Verified SORA Rooftop States</h3>
@@ -1198,6 +1301,7 @@ ls skills/cx-driven-ui</code></pre>
         en: {
           title: "CX-Driven Design — Methodology & Spatial UI Framework",
           skip: "Skip to content",
+          navPrinciples: "Principles",
           navWhy: "Why CX",
           navFramework: "Framework",
           navDemos: "Demos",
@@ -1210,6 +1314,46 @@ ls skills/cx-driven-ui</code></pre>
           heroSecondaryCta: "Read Documentation",
           videoCaption: "SORA Rooftop end-to-end flow: isometric hall wayfinding, on-object ergonomic clash resolution, and 5-time Living Horizon relighting.",
           videoMeta: "Floor 28 · 19 Tables · 5 Zones",
+          fpTitle: "First Principles & Way of Thinking",
+          fpIntro: "Seven non-negotiable axioms derived from real physical booking failures, plus five framing questions to run before designing any screen.",
+          p1Tag: "P1",
+          p1Title: "Reality Precedes Interface",
+          p1Desc: "Bind real view crops, acoustic decibel expectations, and time-of-day lighting directly to each physical unit instead of treating context as generic marketing photos.",
+          p2Tag: "P2",
+          p2Title: "Irreversibility Dictates Proof Depth",
+          p2Desc: "Match pre-booking sensory and geometric proof depth to how costly, embarrassing, or impossible it is to switch seats or leave after arrival.",
+          p3Tag: "P3",
+          p3Title: "No Average Human Exists",
+          p3Desc: "Model body variance, mobility hardware, and party overflow explicitly in centimeters through quick presets and custom dimensions rather than assuming a 170 cm default.",
+          p4Tag: "P4",
+          p4Title: "Show Physics, Not Labels",
+          p4Desc: "Replace opaque inventory codes like Table 14 or Seat 18 with self-evident physical cues: travel vectors, facing arrows, clearances, and decibel zones.",
+          p5Tag: "P5",
+          p5Title: "One Surface of Truth",
+          p5Desc: "Keep eyes and pointers anchored on the spatial canvas by consolidating controls in a single bottom dock and letting guests manipulate tables and seats directly.",
+          p6Tag: "P6",
+          p6Title: "Silence When Safe, Precision When Blocked",
+          p6Desc: "Suppress filler green badges when every physical constraint passes cleanly; alert only on real clashes and pair every alert with a deterministic one-tap fix.",
+          p7Tag: "P7",
+          p7Title: "No Digital Promise Without Ops Handoff",
+          p7Desc: "Compile every guest-verified layout, merge, orientation, and clearance decision into a structured staff prep brief rather than burying requests in free-text notes.",
+          wotHeading: "Way of Thinking: 5 Questions Before Coding",
+          q1Tag: "Q1",
+          q1Title: "Post-Arrival Regret",
+          q1Desc: "Trace the physical visit from curb to departure to spot where guests wish they had booked differently.",
+          q2Tag: "Q2",
+          q2Title: "Flattened Physical Variables",
+          q2Desc: "Uncover the time, direction, centimeter envelope, acoustic dB, and landmark context hidden behind every ID.",
+          q3Tag: "Q3",
+          q3Title: "3-Second Moment of Truth",
+          q3Desc: "Design one primary visual proof on the main canvas that settles the biggest anxiety without extra modals.",
+          q4Tag: "Q4",
+          q4Title: "Extreme Edge Stress-Test",
+          q4Desc: "Test 192 cm frames, 86 cm wheelchair bays, 7-guest overflows, reverse seats, and 21:00 night lighting.",
+          q5Tag: "Q5",
+          q5Title: "Physical Ops Contract",
+          q5Desc: "Verify confirmation emits exact hardware dimensions, merges, chair counts, and clearances to on-site staff.",
+          docFirstPrinciples: "Read: First Principles & Way of Thinking",
           whyTitle: "Why CX precedes UI/UX: Four failure gaps",
           whyIntro: "Design tokens and card grids organize screen hierarchy, yet guests abandon checkout when they cannot verify view angles, body comfort, or arrival certainty.",
           colGap: "Customer Failure Gap",
@@ -1272,6 +1416,11 @@ ls skills/cx-driven-ui</code></pre>
           docFramework: "5-Layer Framework Spec",
           docMatrix: "Decision Matrix (EN / VI)",
           docWorkflow: "6-Phase Workflow",
+          specsHeading: "Technical Specifications",
+          spec1: "01 · Spatial Data Schema",
+          spec2: "02 · Ergonomic Constraint Engine",
+          spec3: "03 · Interaction, Horizon & 3D IA",
+          spec4: "04 · Verification & QA Gates",
           galleryHeading: "Verified SORA Rooftop States",
           gal1Tag: "Hall View · 19:30 Twilight",
           gal1Desc: "Living Horizon at 19:30 Twilight paired with 19 tables across Skyline Window, Main Dining, Chef Pass, Wine Lounge, and Terrace.",
@@ -1330,6 +1479,7 @@ ls skills/cx-driven-ui</code></pre>
         vi: {
           title: "CX-Driven Design — Phương Pháp & Hệ Thống Giao Diện Không Gian",
           skip: "Chuyển tới nội dung chính",
+          navPrinciples: "Nguyên lý",
           navWhy: "Vì sao chọn CX",
           navFramework: "Khung 5 lớp",
           navDemos: "Bản mẫu",
@@ -1342,6 +1492,46 @@ ls skills/cx-driven-ui</code></pre>
           heroSecondaryCta: "Đọc Tài Liệu",
           videoCaption: "Luồng SORA Rooftop hoàn chỉnh: định hướng mặt bằng isometric, phát hiện kẹt chân theo vóc dáng và đổi ánh sáng 5 khung giờ.",
           videoMeta: "Tầng 28 · 19 Bàn · 5 Khu vực",
+          fpTitle: "Nguyên Lý Gốc & Tư Duy Thực Hành",
+          fpIntro: "Bảy tiên đề bất biến rút ra từ các lỗi đặt chỗ thực tế, cùng năm câu hỏi định khung cần trả lời trước khi thiết kế bất kỳ màn hình nào.",
+          p1Tag: "P1",
+          p1Title: "Thực Tế Đi Trước Giao Diện",
+          p1Desc: "Gắn trực tiếp góc nhìn thật, mức độ ồn dB và ánh sáng theo từng giờ vào đúng vị trí ngồi hoặc phòng đặt chỗ thay vì dùng ảnh quảng cáo chung.",
+          p2Tag: "P2",
+          p2Title: "Độ Bất Khả Nghịch Quyết Định Chiều Sâu Kiểm Chứng",
+          p2Desc: "Chỗ càng khó đổi hoặc không thể rời đi sau khi tới nơi thì bằng chứng cảm quan và hình học trước khi đặt càng phải chi tiết và sát thực tế.",
+          p3Tag: "P3",
+          p3Title: "Không Tồn Tại Con Người Trung Bình",
+          p3Desc: "Mô hình hóa vóc dáng đa dạng, xe lăn và nhóm vượt sức chứa bằng kích thước centimet cụ thể qua cấu hình nhanh thay vì mặc định một cơ thể trung bình.",
+          p4Tag: "P4",
+          p4Title: "Hiển Thị Vật Lý, Không Hiển Thị Nhãn Mù",
+          p4Desc: "Thay mã định danh vô hồn như Bàn 14 hay Ghế 18 bằng tín hiệu vật lý tự giải thích: mũi tên hướng di chuyển, chiều ghế, khoảng trống cm và vùng độ ồn.",
+          p5Tag: "P5",
+          p5Title: "Một Bề Mặt Chân Lý Duy Nhất",
+          p5Desc: "Giữ ánh mắt và thao tác tập trung trên mặt bằng không gian với một thanh điều khiển đáy duy nhất cùng tương tác chạm trực tiếp lên bàn và ghế.",
+          p6Tag: "P6",
+          p6Title: "Im Lặng Khi An Toàn, Chính Xác Khi Tắc Nghẽn",
+          p6Desc: "Ẩn hoàn toàn nhãn trạng thái thừa khi mọi ràng buộc đạt chuẩn; chỉ cảnh báo đúng lúc có xung đột thật và luôn kèm nút xử lý một chạm tất định.",
+          p7Tag: "P7",
+          p7Title: "Lời Hứa Số Phải Có Hợp Đồng Vận Hành",
+          p7Desc: "Biên dịch mọi bố trí bàn ghép, chiều ghế và khoảng hở khách đã chọn thành phiếu chuẩn bị chuẩn xác cho đội ngũ vận hành thay vì chôn trong ô ghi chú.",
+          wotHeading: "Tư Duy Thực Hành: 5 Câu Hỏi Trước Khi Lập Trình",
+          q1Tag: "Q1",
+          q1Title: "Nỗi Hối Tiếc Sau Khi Tới",
+          q1Desc: "Lần theo hành trình thực tế từ cửa vào tới lúc về để tìm khoảnh khắc khách ước mình đã chọn chỗ khác.",
+          q2Tag: "Q2",
+          q2Title: "Biến Số Vật Lý Bị Che Khuất",
+          q2Desc: "Bóc tách thời gian, phương hướng, kích thước cm, độ ồn dB và mốc định vị đang bị nén thành mã ID phẳng.",
+          q3Tag: "Q3",
+          q3Title: "Khoảnh Khắc Chân Lý 3 Giây",
+          q3Desc: "Tạo một bằng chứng thị giác trung tâm ngay trên màn hình chính để giải tỏa nỗi lo lớn nhất không cần bật popup.",
+          q4Tag: "Q4",
+          q4Title: "Kiểm Thử Biên Cực Đoan",
+          q4Desc: "Ép trạng thái qua người cao 192 cm, xe lăn 86 cm, nhóm 7 khách, ghế ngược chiều và ánh sáng 21:00 đêm.",
+          q5Tag: "Q5",
+          q5Title: "Hợp Đồng Vận Hành Tại Điểm",
+          q5Desc: "Kiểm chứng lệnh xác nhận gửi đủ kích thước bàn, mã ghép, số ghế và khoảng tiếp cận cho nhân viên hiện trường.",
+          docFirstPrinciples: "Đọc: Nguyên lý Gốc & Tư duy Thực hành",
           whyTitle: "Vì sao CX đi trước UI/UX: Bốn khoảng trống thường gặp",
           whyIntro: "Hệ thống token và lưới thẻ giúp bố cục màn hình gọn gàng, nhưng khách vẫn chần chừ thanh toán nếu không kiểm chứng được tầm nhìn, độ thoải mái hay lúc nhận bàn.",
           colGap: "Khoảng Trống Trải Nghiệm",
@@ -1404,6 +1594,11 @@ ls skills/cx-driven-ui</code></pre>
           docFramework: "Đặc tả Khung 5 tầng",
           docMatrix: "Ma trận quyết định (EN / VI)",
           docWorkflow: "Quy trình 6 pha",
+          specsHeading: "Bộ Đặc Tả Kỹ Thuật Chuẩn",
+          spec1: "01 · Cấu Trúc Dữ Liệu Không Gian",
+          spec2: "02 · Động Cơ Ràng Buộc Công Thái Học",
+          spec3: "03 · Tương Tác, Horizon & IA 3D",
+          spec4: "04 · Cổng Kiểm Thử & QA",
           galleryHeading: "Trạng Thái Đã Kiểm Chứng Tại SORA Rooftop",
           gal1Tag: "Toàn Cảnh Sảnh · 19:30 Chạng vạng",
           gal1Desc: "Khung trời Living Horizon lúc 19:30 Chạng vạng kết hợp 19 bàn thuộc 5 khu: Cửa sổ, Sảnh chính, Bếp mở, Hầm rượu và Sân vườn.",
@@ -1464,6 +1659,7 @@ ls skills/cx-driven-ui</code></pre>
       const LOCALE_HREFS = {
         en: {
           "hero-readme-cta": "https://github.com/jangtrinh/cx-driven-design#readme",
+          "doc-first-principles": "https://github.com/jangtrinh/cx-driven-design/blob/main/knowledge/00-first-principles.md",
           "doc-why-cx": "https://github.com/jangtrinh/cx-driven-design/blob/main/knowledge/01-why-cx-drives-uiux.md",
           "doc-patterns": "https://github.com/jangtrinh/cx-driven-design/blob/main/knowledge/02-cx-failure-patterns.md",
           "doc-framework": "https://github.com/jangtrinh/cx-driven-design/blob/main/framework/cx-to-ui-framework.md",
@@ -1471,6 +1667,7 @@ ls skills/cx-driven-ui</code></pre>
         },
         vi: {
           "hero-readme-cta": "https://github.com/jangtrinh/cx-driven-design/blob/main/README.vi.md",
+          "doc-first-principles": "https://github.com/jangtrinh/cx-driven-design/blob/main/knowledge/00-first-principles.vi.md",
           "doc-why-cx": "https://github.com/jangtrinh/cx-driven-design/blob/main/knowledge/01-why-cx-drives-uiux.vi.md",
           "doc-patterns": "https://github.com/jangtrinh/cx-driven-design/blob/main/knowledge/02-cx-failure-patterns.vi.md",
           "doc-framework": "https://github.com/jangtrinh/cx-driven-design/blob/main/framework/cx-to-ui-framework.vi.md",
