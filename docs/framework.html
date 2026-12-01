@@ -68,7 +68,7 @@
             "name": "How do coding agents apply the skills/cx-driven-ui skill?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "After cloning the repository, point your coding agent to skills/cx-driven-ui/SKILL.md before generating booking or configurator interfaces. The skill guides the agent through the 5-layer audit, requires real physical dimensions and constraint checks in code, and produces an actionable operations handoff brief at confirmation."
+              "text": "After cloning the repository, point your coding agent to skills/cx-driven-ui/SKILL.md. In Brainstorm Mode, it diagnoses customer anxieties across 4 archetypes and proposes a 3-tier solution matrix for any product flow (SaaS, Fintech, E-commerce, Logistics, Healthcare, Travel, or F&B). In Build Mode, it enforces 5 Universal CX Invariants and loads contextual Pattern Packs on demand."
             }
           }
         ]
@@ -656,13 +656,8 @@
     }
 
     .skill-block .badge,
-    .skill-block .code-box,
-    .skill-block .doc-link-row {
+    .skill-block .code-box {
       flex: 1 0 100%;
-    }
-
-    .skill-block .doc-link-row {
-      margin-top: 8px;
     }
 
     .code-box {
@@ -1229,28 +1224,35 @@
 
     <section id="agent-skill" class="section">
       <h2 data-i18n="skillTitle">Installable Agent Skill &amp; Quickstart</h2>
-      <p class="section-intro" data-i18n="skillIntro">The repository ships skills/cx-driven-ui so AI coding assistants audit buyer anxieties, model physical geometry, and generate verifiable spatial prototypes instead of generic forms.</p>
+      <p class="section-intro" data-i18n="skillIntro">The repository ships skills/cx-driven-ui as a domain-agnostic 2-Mode core skill: Mode 1 guides interactive CX brainstorming across any industry (SaaS, Fintech, E-commerce, Logistics, Healthcare, Travel, F&amp;B) via 4 Anxiety Archetypes and a 3-Tier Solution Matrix; Mode 2 enforces 5 Universal CX Invariants and loads domain Pattern Packs on demand.</p>
 
       <div class="skill-grid">
         <div class="skill-block">
-          <span class="badge" data-i18n="skillCloneLabel">1 · Clone &amp; Inspect Skill</span>
+          <span class="badge" data-i18n="skillCloneLabel">1 · Clone &amp; Install Skill</span>
           <pre class="code-box"><code id="cli-snippet">git clone https://github.com/jangtrinh/cx-driven-design.git
 cd cx-driven-design
-ls skills/cx-driven-ui</code></pre>
-          <button type="button" class="btn-primary" id="copy-cli-btn" data-i18n="copyBtn">Copy clone commands</button>
+cp -R skills/cx-driven-ui .agents/skills/cx-driven-ui</code></pre>
+          <button type="button" class="btn-primary" id="copy-cli-btn" data-i18n="copyBtn">Copy install commands</button>
           <a href="https://github.com/jangtrinh/cx-driven-design/tree/main/skills/cx-driven-ui" class="btn-secondary" target="_blank" rel="noopener noreferrer" data-i18n="skillBrowseBtn">Inspect skill folder</a>
-          <div class="doc-link-row">
-            <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/skills/cx-driven-ui/SKILL.md" target="_blank" rel="noopener noreferrer" class="doc-pill">SKILL.md</a>
-            <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/skills/cx-driven-ui/references/cx-anxiety-checklist.md" target="_blank" rel="noopener noreferrer" class="doc-pill" data-i18n="docChecklist">20-Point Anxiety Checklist</a>
-            <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/skills/cx-driven-ui/references/industry-blueprints.md" target="_blank" rel="noopener noreferrer" class="doc-pill" data-i18n="docBlueprints">Industry Blueprints Matrix</a>
-          </div>
           <p class="sr-only" id="copy-status" aria-live="polite"></p>
         </div>
 
         <div class="skill-block">
-          <span class="badge" data-i18n="skillPromptLabel">2 · Agent Invocation Prompt</span>
-          <pre class="code-box"><code data-i18n="skillPromptText">Read skills/cx-driven-ui/SKILL.md and audit our booking flow across the 5 CX layers. Replace abstract seat codes with spatial wayfinding, real dimension checks, time-of-day proof, and an operations handoff brief.</code></pre>
+          <span class="badge" data-i18n="skillPromptLabel">2 · Brainstorm Mode Prompt</span>
+          <pre class="code-box"><code data-i18n="skillPromptText">Use skills/cx-driven-ui/SKILL.md in Brainstorm Mode to diagnose customer anxieties in our [checkout / onboarding / booking] flow across the 4 archetypes and propose a 3-tier CX-driven solution matrix before coding.</code></pre>
         </div>
+      </div>
+
+      <h3 class="subblock-title" data-i18n="skillDocsHeading">2-Mode Core Skill, Brainstorm Protocol &amp; Pattern Packs</h3>
+      <div class="doc-link-row">
+        <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/skills/cx-driven-ui/SKILL.md" target="_blank" rel="noopener noreferrer" class="doc-pill" data-i18n="docSkillCore">SKILL.md (2-Mode Core)</a>
+        <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/skills/cx-driven-ui/references/brainstorm-protocol.md" target="_blank" rel="noopener noreferrer" class="doc-pill" data-i18n="docBrainstorm">Brainstorm Protocol</a>
+        <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/skills/cx-driven-ui/references/patterns/spatial-and-booking.md" target="_blank" rel="noopener noreferrer" class="doc-pill" data-i18n="docPackSpatial">Spatial &amp; Booking Pack</a>
+        <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/skills/cx-driven-ui/references/patterns/financial-and-risk.md" target="_blank" rel="noopener noreferrer" class="doc-pill" data-i18n="docPackFinancial">Financial &amp; Risk Pack</a>
+        <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/skills/cx-driven-ui/references/patterns/temporal-and-service.md" target="_blank" rel="noopener noreferrer" class="doc-pill" data-i18n="docPackTemporal">Temporal &amp; Service Pack</a>
+        <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/skills/cx-driven-ui/references/patterns/ecommerce-and-config.md" target="_blank" rel="noopener noreferrer" class="doc-pill" data-i18n="docPackEcommerce">E-commerce &amp; Config Pack</a>
+        <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/skills/cx-driven-ui/references/cx-anxiety-checklist.md" target="_blank" rel="noopener noreferrer" class="doc-pill" data-i18n="docChecklist">20-Point Anxiety Checklist</a>
+        <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/skills/cx-driven-ui/references/industry-blueprints.md" target="_blank" rel="noopener noreferrer" class="doc-pill" data-i18n="docBlueprints">Industry Blueprints Matrix</a>
       </div>
 
       <h3 class="subblock-title" data-i18n="faqHeading">Frequently Asked Questions</h3>
@@ -1276,7 +1278,7 @@ ls skills/cx-driven-ui</code></pre>
             <span data-i18n="faq3Q">How do coding agents apply the skills/cx-driven-ui skill?</span>
             <svg class="faq-chevron" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 6.75L9 11.25L13.5 6.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </summary>
-          <p class="faq-answer" data-i18n="faq3A">After cloning the repository, point your coding agent to skills/cx-driven-ui/SKILL.md before generating booking or configurator interfaces. The skill guides the agent through the 5-layer audit, requires real physical dimensions and constraint checks in code, and produces an actionable operations handoff brief at confirmation.</p>
+          <p class="faq-answer" data-i18n="faq3A">After cloning the repository, point your coding agent to skills/cx-driven-ui/SKILL.md. In Brainstorm Mode, it diagnoses customer anxieties across 4 archetypes and proposes a 3-tier solution matrix for any product flow (SaaS, Fintech, E-commerce, Logistics, Healthcare, Travel, or F&amp;B). In Build Mode, it enforces 5 Universal CX Invariants and loads contextual Pattern Packs on demand.</p>
         </details>
       </div>
     </section>
@@ -1457,22 +1459,29 @@ ls skills/cx-driven-ui</code></pre>
           bp4Title: "Theater & Events Sightline",
           bp4Desc: "Render true stage perspective from the exact row and seat, flag balcony overhangs, check companion wheelchair bays, and trace exit times.",
           skillTitle: "Installable Agent Skill & Quickstart",
-          skillIntro: "The repository ships skills/cx-driven-ui so AI coding assistants audit buyer anxieties, model physical geometry, and generate verifiable spatial prototypes instead of generic forms.",
-          skillCloneLabel: "1 · Clone & Inspect Skill",
-          copyBtn: "Copy clone commands",
-          copiedLabel: "Copied clone commands",
+          skillIntro: "The repository ships skills/cx-driven-ui as a domain-agnostic 2-Mode core skill: Mode 1 guides interactive CX brainstorming across any industry (SaaS, Fintech, E-commerce, Logistics, Healthcare, Travel, F&B) via 4 Anxiety Archetypes and a 3-Tier Solution Matrix; Mode 2 enforces 5 Universal CX Invariants and loads domain Pattern Packs on demand.",
+          skillCloneLabel: "1 · Clone & Install Skill",
+          copyBtn: "Copy install commands",
+          copiedLabel: "Copied install commands",
           skillBrowseBtn: "Inspect skill folder",
+          skillDocsHeading: "2-Mode Core Skill, Brainstorm Protocol & Pattern Packs",
+          docSkillCore: "SKILL.md (2-Mode Core)",
+          docBrainstorm: "Brainstorm Protocol",
+          docPackSpatial: "Spatial & Booking Pack",
+          docPackFinancial: "Financial & Risk Pack",
+          docPackTemporal: "Temporal & Service Pack",
+          docPackEcommerce: "E-commerce & Config Pack",
           docChecklist: "20-Point Anxiety Checklist",
           docBlueprints: "Industry Blueprints Matrix",
-          skillPromptLabel: "2 · Agent Invocation Prompt",
-          skillPromptText: "Read skills/cx-driven-ui/SKILL.md and audit our booking flow across the 5 CX layers. Replace abstract seat codes with spatial wayfinding, real dimension checks, time-of-day proof, and an operations handoff brief.",
+          skillPromptLabel: "2 · Brainstorm Mode Prompt",
+          skillPromptText: "Use skills/cx-driven-ui/SKILL.md in Brainstorm Mode to diagnose customer anxieties in our [checkout / onboarding / booking] flow across the 4 archetypes and propose a 3-tier CX-driven solution matrix before coding.",
           faqHeading: "Frequently Asked Questions",
           faq1Q: "How is CX-Driven Design different from standard UI/UX component design?",
           faq1A: "Standard UI/UX often starts from visual layout templates, token palettes, and abstract form inputs such as table numbers or seat dropdowns. CX-Driven Design starts by auditing the buyer’s physical and emotional anxieties, including legroom clearance, sunset glare, ambient noise, and arrival uncertainty, then encodes spatial proof and staff handoff directly into the interface.",
           faq2Q: "Can CX-Driven Spatial UI ship without WebGL or heavy 3D game engines?",
           faq2A: "Yes. The SORA Rooftop reference prototype ships as a self-contained HTML application combining vector Hairline isometric floorplans with calibrated real photographs across five times of day. Separating crisp interactive geometry from photographic horizon proof keeps load times low and interactions responsive across mobile and desktop screens.",
           faq3Q: "How do coding agents apply the skills/cx-driven-ui skill?",
-          faq3A: "After cloning the repository, point your coding agent to skills/cx-driven-ui/SKILL.md before generating booking or configurator interfaces. The skill guides the agent through the 5-layer audit, requires real physical dimensions and constraint checks in code, and produces an actionable operations handoff brief at confirmation.",
+          faq3A: "After cloning the repository, point your coding agent to skills/cx-driven-ui/SKILL.md. In Brainstorm Mode, it diagnoses customer anxieties across 4 archetypes and proposes a 3-tier solution matrix for any product flow (SaaS, Fintech, E-commerce, Logistics, Healthcare, Travel, or F&B). In Build Mode, it enforces 5 Universal CX Invariants and loads contextual Pattern Packs on demand.",
           footerMeta: "CX-Driven Design · MIT License",
           footerDemo: "SORA Rooftop Demo"
         },
@@ -1635,22 +1644,29 @@ ls skills/cx-driven-ui</code></pre>
           bp4Title: "Theater & Events Sightline",
           bp4Desc: "Hiển thị góc nhìn sân khấu thật từ đúng hàng và số ghế, cảnh báo mái ban công che tầm nhìn và lối thoát hiểm gần nhất.",
           skillTitle: "Cài Đặt Agent Skill & Khởi Chạy Nhanh",
-          skillIntro: "Kho mã nguồn đi kèm thư mục skills/cx-driven-ui giúp các agent AI kiểm toán nỗi lo người mua, mô hình hóa kích thước thật và tạo giao diện không gian kiểm chứng được.",
-          skillCloneLabel: "1 · Tải Mã Nguồn & Kiểm Tra Skill",
-          copyBtn: "Sao chép lệnh tải",
-          copiedLabel: "Đã sao chép lệnh tải",
+          skillIntro: "Kho mã nguồn đi kèm kỹ năng lõi đa ngành 2 chế độ skills/cx-driven-ui: Chế độ 1 (Brainstorm) dẫn dắt tư duy CX tương tác cho mọi lĩnh vực (SaaS, Fintech, Thương mại điện tử, Logistics, Y tế, Du lịch, F&B) qua 4 Nhóm Nỗi Lo và Ma trận Giải pháp 3 Tầng; Chế độ 2 (Build) thực thi 5 Bất biến CX Phổ quát và nạp Gói Mẫu Ngữ cảnh theo đúng bài toán.",
+          skillCloneLabel: "1 · Tải Mã Nguồn & Cài Đặt Skill",
+          copyBtn: "Sao chép lệnh cài",
+          copiedLabel: "Đã sao chép lệnh cài",
           skillBrowseBtn: "Xem thư mục skill",
+          skillDocsHeading: "Skill Lõi 2 Chế Độ, Quy Trình Brainstorm & Các Gói Mẫu",
+          docSkillCore: "SKILL.md (Lõi 2 Chế độ)",
+          docBrainstorm: "Quy trình Brainstorm",
+          docPackSpatial: "Gói Không gian & Đặt chỗ",
+          docPackFinancial: "Gói Tài chính & Rủi ro",
+          docPackTemporal: "Gói Thời gian & Dịch vụ",
+          docPackEcommerce: "Gói TMĐT & Cấu hình",
           docChecklist: "Checklist 20 điểm lo âu",
           docBlueprints: "Ma trận bản thiết kế ngành",
-          skillPromptLabel: "2 · Câu Lệnh Gọi Kỹ Năng",
-          skillPromptText: "Read skills/cx-driven-ui/SKILL.md and audit our booking flow across the 5 CX layers. Replace abstract seat codes with spatial wayfinding, real dimension checks, time-of-day proof, and an operations handoff brief.",
+          skillPromptLabel: "2 · Câu Lệnh Gọi Brainstorm Mode",
+          skillPromptText: "Dùng skills/cx-driven-ui/SKILL.md ở Brainstorm Mode để chẩn đoán nỗi lo khách hàng trong luồng [thanh toán / onboarding / đặt chỗ] theo 4 nhóm nỗi lo và đề xuất ma trận giải pháp CX 3 tầng trước khi viết code.",
           faqHeading: "Câu Hỏi Thường Gặp",
           faq1Q: "CX-Driven Design khác gì so với thiết kế UI/UX theo thư viện component?",
           faq1A: "UI/UX thông thường hay bắt đầu từ bố cục mẫu, bảng màu token và ô chọn trừu tượng như mã bàn hay danh sách số ghế. CX-Driven Design bắt đầu từ việc rà soát các nỗi lo thể chất và cảm xúc của khách hàng như độ chật đầu gối, nắng gắt hoàng hôn, độ ồn hay sự bỡ ngỡ lúc tới nơi, rồi mã hóa bằng chứng không gian và phiếu bàn giao trực tiếp vào giao diện.",
           faq2Q: "Giao diện không gian CX-Driven có cần WebGL hay game engine 3D nặng không?",
           faq2A: "Không. Nguyên mẫu SORA Rooftop chạy trong một tệp HTML tự chứa duy nhất, kết hợp mặt bằng vector Hairline isometric với ảnh thật hiệu chỉnh theo năm khung giờ trong ngày. Tách riêng hình học tương tác sắc nét khỏi lớp ảnh bối cảnh giúp trang tải nhanh và phản hồi mượt trên cả điện thoại lẫn máy tính.",
           faq3Q: "Các agent lập trình AI sử dụng skill skills/cx-driven-ui như thế nào?",
-          faq3A: "Sau khi clone kho mã nguồn, bạn chỉ cần trỏ agent tới tệp skills/cx-driven-ui/SKILL.md trước khi xây dựng luồng đặt chỗ hoặc cấu hình. Kỹ năng sẽ dẫn agent đi qua kiểm toán 5 lớp, buộc tính toán kích thước thật theo centimet, tạo nút sửa xung đột một chạm và xuất phiếu bàn giao cho đội vận hành.",
+          faq3A: "Sau khi clone kho mã nguồn, trỏ agent tới skills/cx-driven-ui/SKILL.md. Ở Brainstorm Mode, kỹ năng sẽ chẩn đoán nỗi lo khách hàng qua 4 nhóm nỗi lo và đề xuất ma trận giải pháp 3 tầng cho bất kỳ luồng sản phẩm nào (SaaS, Fintech, Thương mại điện tử, Logistics, Y tế, Du lịch hoặc F&B). Ở Build Mode, kỹ năng thực thi 5 Bất biến CX Phổ quát và nạp đúng Gói Mẫu Ngữ cảnh khi cần.",
           footerMeta: "CX-Driven Design · Giấy phép MIT",
           footerDemo: "Demo SORA Rooftop"
         }

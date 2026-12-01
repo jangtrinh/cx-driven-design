@@ -53,9 +53,14 @@ Xem đặc tả đầy đủ tại [`framework/cx-to-ui-framework.vi.md`](framew
 | [`specs/03-interaction-and-ia-spec.md`](specs/03-interaction-and-ia-spec.md) | Đặc tả chuẩn kiến trúc thông tin (IA), Living Horizon, Bottom Command Dock, `topoSortSolids` và hit-testing |
 | [`specs/04-verification-and-qa-spec.md`](specs/04-verification-and-qa-spec.md) | Đặc tả chuẩn cổng kiểm thử QA, đo bố cục, kiểm tra liên kết và ma trận ảnh chụp 5 trạng thái |
 | [`workflows/cx-discovery-to-prototype.vi.md`](workflows/cx-discovery-to-prototype.vi.md) | Quy trình 6 pha từ phân tích thực địa đến SORA v1–v5 ([English](workflows/cx-discovery-to-prototype.md)) |
-| [`skills/cx-driven-ui/SKILL.md`](skills/cx-driven-ui/SKILL.md) | Agent Skill di động chứa các quy tắc kiến trúc và bắt buộc chụp ảnh kiểm chứng |
-| [`skills/cx-driven-ui/references/cx-anxiety-checklist.md`](skills/cx-driven-ui/references/cx-anxiety-checklist.md) | Danh mục kiểm toán 20 điểm trước khi lập trình |
-| [`skills/cx-driven-ui/references/industry-blueprints.md`](skills/cx-driven-ui/references/industry-blueprints.md) | Ma trận đối chiếu 5 tầng trên 6 ngành dịch vụ vật lý |
+| [`skills/cx-driven-ui/SKILL.md`](skills/cx-driven-ui/SKILL.md) | Skill Lõi đa ngành 2 chế độ (`Brainstorm Mode` + `Build Mode` với 5 Bất biến CX Phổ quát và bắt buộc chụp ảnh kiểm chứng) |
+| [`skills/cx-driven-ui/references/brainstorm-protocol.md`](skills/cx-driven-ui/references/brainstorm-protocol.md) | Quy trình Brainstorm ở Chế độ 1 cho mọi ngành: chẩn đoán qua 4 Nhóm Nỗi Lo và đề xuất Ma trận Giải pháp 3 Tầng |
+| [`skills/cx-driven-ui/references/patterns/spatial-and-booking.md`](skills/cx-driven-ui/references/patterns/spatial-and-booking.md) | Gói Mẫu Ngữ cảnh cho Living Horizon, 3D AABB `topoSortSolids`, công thái học và đặt chỗ không gian |
+| [`skills/cx-driven-ui/references/patterns/financial-and-risk.md`](skills/cx-driven-ui/references/patterns/financial-and-risk.md) | Gói Mẫu Ngữ cảnh cho Fintech, thanh toán, hợp đồng, khóa an toàn giao dịch khó đảo ngược và biên nhận minh bạch |
+| [`skills/cx-driven-ui/references/patterns/temporal-and-service.md`](skills/cx-driven-ui/references/patterns/temporal-and-service.md) | Gói Mẫu Ngữ cảnh cho y tế, logistics, dòng thời gian SLA, tải chờ và phiếu chuẩn bị dịch vụ |
+| [`skills/cx-driven-ui/references/patterns/ecommerce-and-config.md`](skills/cx-driven-ui/references/patterns/ecommerce-and-config.md) | Gói Mẫu Ngữ cảnh cho cấu hình sản phẩm, kiểm tra tương thích, đối chiếu biến thể và quy cách hoàn tất đơn |
+| [`skills/cx-driven-ui/references/cx-anxiety-checklist.md`](skills/cx-driven-ui/references/cx-anxiety-checklist.md) | Danh mục kiểm toán CX phổ quát 20 điểm trước khi lập trình: kỳ vọng, vừa vặn, thời gian, rủi ro tài chính/nhận thức và bàn giao |
+| [`skills/cx-driven-ui/references/industry-blueprints.md`](skills/cx-driven-ui/references/industry-blueprints.md) | Ma trận ánh xạ đa ngành sang các Gói Mẫu Ngữ cảnh (Fintech, SaaS, TMĐT, Logistics, Y tế và 6 ngành dịch vụ vật lý) |
 | [`demos/01-fnb-sora-rooftop.md`](demos/01-fnb-sora-rooftop.md) | Phân tích kỹ thuật chi tiết bản live [`docs/index.html`](docs/index.html) (SORA Rooftop v5) |
 | [`demos/02-hotel-room-preview.md`](demos/02-hotel-room-preview.md) | Bản thiết kế đặt phòng khách sạn: hướng nắng theo giờ, bản đồ ồn, công thái học bàn/giường |
 | [`demos/03-aviation-seat-experience.md`](demos/03-aviation-seat-experience.md) | Bản thiết kế chọn ghế máy bay: khoảng gối/vai, lệch cửa sổ thân tàu, chói nắng, ồn bếp |
@@ -84,7 +89,7 @@ python3 -m http.server 4173 --directory docs
 
 Mở `http://localhost:4173`. Có thể kiểm tra nhanh các trạng thái qua tham số URL như `?mode=arrange&preset=broad4`, `?mode=arrange&preset=overflow7`, `?table=L1&mode=preview`, hoặc `?static=1`.
 
-### 2. Cài đặt Agent Skill di động
+### 2. Cài đặt Agent Skill Lõi 2 Chế Độ
 
 Sao chép `skills/cx-driven-ui` vào thư mục skills của agent trong dự án (ví dụ `.agents/skills/`):
 
@@ -93,7 +98,20 @@ mkdir -p .agents/skills
 cp -R skills/cx-driven-ui .agents/skills/cx-driven-ui
 ```
 
-Khi agent nạp [`skills/cx-driven-ui/SKILL.md`](skills/cx-driven-ui/SKILL.md), mọi giao diện sinh ra sẽ tuân thủ khung Living Horizon, Bottom Command Dock duy nhất, sắp xếp chiều sâu 3D AABB `topoSortSolids`, ẩn nhãn khi không có lỗi, một font chữ thống nhất, đầu ra bàn giao vận hành và bắt buộc chụp ảnh kiểm chứng.
+[`skills/cx-driven-ui/SKILL.md`](skills/cx-driven-ui/SKILL.md) hoạt động như một **Skill Lõi đa ngành 2 chế độ**:
+
+- **Chế độ 1 — Brainstorm Mode** ([`brainstorm-protocol.md`](skills/cx-driven-ui/references/brainstorm-protocol.md)): Dẫn dắt khám phá CX tương tác cho mọi lĩnh vực (SaaS, Fintech, Thương mại điện tử, Logistics, Y tế, Du lịch, F&B) bằng cách phân loại điểm nghẽn theo **4 Nhóm Nỗi Lo**, chấm mức độ khó đảo ngược và đề xuất **Ma trận Giải pháp CX 3 Tầng** trước khi lập trình.
+- **Chế độ 2 — Build Mode** ([`SKILL.md`](skills/cx-driven-ui/SKILL.md)): Thực thi **5 Bất biến CX Phổ quát** (ẩn cảnh báo khi đạt chuẩn, Một Bề Mặt Chân Lý Duy Nhất, kiểm tra ràng buộc thực tế, một font chữ thống nhất, đầu ra bàn giao vận hành kèm bắt buộc chụp ảnh kiểm chứng) và nạp đúng **Gói Mẫu Ngữ cảnh** theo nhu cầu bài toán:
+  - [`patterns/spatial-and-booking.md`](skills/cx-driven-ui/references/patterns/spatial-and-booking.md) — Living Horizon, sắp thứ tự chiều sâu 3D AABB `topoSortSolids`, công thái học và đặt chỗ không gian.
+  - [`patterns/financial-and-risk.md`](skills/cx-driven-ui/references/patterns/financial-and-risk.md) — Fintech, thanh toán, đối soát phí/rủi ro khó đảo ngược và biên nhận cam kết rõ ràng.
+  - [`patterns/temporal-and-service.md`](skills/cx-driven-ui/references/patterns/temporal-and-service.md) — Logistics, y tế, mốc thời gian SLA, giảm tải chờ đợi và phiếu chuẩn bị đón tiếp.
+  - [`patterns/ecommerce-and-config.md`](skills/cx-driven-ui/references/patterns/ecommerce-and-config.md) — Trình cấu hình sản phẩm, kiểm tra độ vừa/tương thích, đối chiếu biến thể và thông số đóng gói giao nhận.
+
+**Câu lệnh mẫu gọi Brainstorm Mode:**
+
+```text
+Use skills/cx-driven-ui/SKILL.md in Brainstorm Mode to diagnose customer anxieties in our [checkout / onboarding / booking] flow across the 4 archetypes and propose a 3-tier CX-driven solution matrix before coding.
+```
 
 ---
 

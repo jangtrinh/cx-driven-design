@@ -53,9 +53,14 @@ Read the full specification in [`framework/cx-to-ui-framework.md`](framework/cx-
 | [`specs/03-interaction-and-ia-spec.md`](specs/03-interaction-and-ia-spec.md) | Normative IA shell, Living Horizon, Bottom Command Dock, `topoSortSolids`, and pointer hit-testing |
 | [`specs/04-verification-and-qa-spec.md`](specs/04-verification-and-qa-spec.md) | Normative deterministic QA gates, layout probes, link checks, and 5-state visual proof matrix |
 | [`workflows/cx-discovery-to-prototype.md`](workflows/cx-discovery-to-prototype.md) | 6-phase workflow traced from field friction through SORA v1 to v5 ([Tiếng Việt](workflows/cx-discovery-to-prototype.vi.md)) |
-| [`skills/cx-driven-ui/SKILL.md`](skills/cx-driven-ui/SKILL.md) | Portable AI coding agent skill with hard architectural and visual-proof rules |
-| [`skills/cx-driven-ui/references/cx-anxiety-checklist.md`](skills/cx-driven-ui/references/cx-anxiety-checklist.md) | 20-point pre-build CX audit across arrival, sensory, body fit, group, and handoff |
-| [`skills/cx-driven-ui/references/industry-blueprints.md`](skills/cx-driven-ui/references/industry-blueprints.md) | Cross-industry mapping of all 5 layers across 6 physical-service verticals |
+| [`skills/cx-driven-ui/SKILL.md`](skills/cx-driven-ui/SKILL.md) | Domain-agnostic 2-Mode Core Skill (`Brainstorm Mode` + `Build Mode` with 5 Universal CX Invariants and visual-proof gate) |
+| [`skills/cx-driven-ui/references/brainstorm-protocol.md`](skills/cx-driven-ui/references/brainstorm-protocol.md) | Mode 1 interactive CX brainstorm protocol across any industry: 4 Anxiety Archetypes and 3-Tier Solution Matrix |
+| [`skills/cx-driven-ui/references/patterns/spatial-and-booking.md`](skills/cx-driven-ui/references/patterns/spatial-and-booking.md) | Pattern Pack for Living Horizon, 3D AABB `topoSortSolids`, anthropometric fit, and seating/room booking |
+| [`skills/cx-driven-ui/references/patterns/financial-and-risk.md`](skills/cx-driven-ui/references/patterns/financial-and-risk.md) | Pattern Pack for Fintech, checkout, billing, irreversible commitment guards, and transparent receipts |
+| [`skills/cx-driven-ui/references/patterns/temporal-and-service.md`](skills/cx-driven-ui/references/patterns/temporal-and-service.md) | Pattern Pack for healthcare, logistics, SLA timelines, wait-load cues, and arrival prep briefs |
+| [`skills/cx-driven-ui/references/patterns/ecommerce-and-config.md`](skills/cx-driven-ui/references/patterns/ecommerce-and-config.md) | Pattern Pack for custom configurators, compatibility checks, variant trade-off proof, and fulfillment specs |
+| [`skills/cx-driven-ui/references/cx-anxiety-checklist.md`](skills/cx-driven-ui/references/cx-anxiety-checklist.md) | Universal 20-point pre-build CX audit across expectation, physical fit, temporal honesty, financial/cognitive risk, and handoff |
+| [`skills/cx-driven-ui/references/industry-blueprints.md`](skills/cx-driven-ui/references/industry-blueprints.md) | Universal domain-to-Pattern-Pack matrix mapping Fintech, SaaS, E-commerce, Logistics, Healthcare, and 6 physical-service verticals |
 | [`demos/01-fnb-sora-rooftop.md`](demos/01-fnb-sora-rooftop.md) | Engineering case study of [`docs/index.html`](docs/index.html) (SORA Rooftop v5) |
 | [`demos/02-hotel-room-preview.md`](demos/02-hotel-room-preview.md) | Blueprint for hotel room solar exposure, dB heatmaps, and desk/bed ergonomics |
 | [`demos/03-aviation-seat-experience.md`](demos/03-aviation-seat-experience.md) | Blueprint for flight seat knee clearance, window alignment, glare, and galley noise |
@@ -84,7 +89,7 @@ python3 -m http.server 4173 --directory docs
 
 Open `http://localhost:4173` in a browser. Supported inspection query parameters include `?mode=arrange&preset=broad4`, `?mode=arrange&preset=overflow7`, `?table=L1&mode=preview`, and `?static=1`.
 
-### 2. Install the Portable Agent Skill
+### 2. Install the Portable 2-Mode Agent Skill
 
 Copy `skills/cx-driven-ui` into your agent runtime's skills directory (for example, `.agents/skills/` inside a project or your global skill catalog):
 
@@ -93,7 +98,20 @@ mkdir -p .agents/skills
 cp -R skills/cx-driven-ui .agents/skills/cx-driven-ui
 ```
 
-Agents loading [`skills/cx-driven-ui/SKILL.md`](skills/cx-driven-ui/SKILL.md) automatically enforce Living Horizon framing, Single Bottom Command Dock consolidation, 3D AABB `topoSortSolids` depth ordering, silent-when-clean warning discipline, single-font typography, operational handoff generation, and mandatory screenshot verification.
+[`skills/cx-driven-ui/SKILL.md`](skills/cx-driven-ui/SKILL.md) operates as a **domain-agnostic 2-Mode Core Skill**:
+
+- **Mode 1 — Brainstorm Mode** ([`brainstorm-protocol.md`](skills/cx-driven-ui/references/brainstorm-protocol.md)): Guides interactive CX discovery across any domain (SaaS, Fintech, E-commerce, Logistics, Healthcare, Travel, F&B) by mapping friction across **4 Anxiety Archetypes**, scoring irreversibility, and proposing a **3-Tier CX-Driven Solution Matrix** before coding.
+- **Mode 2 — Build Mode** ([`SKILL.md`](skills/cx-driven-ui/SKILL.md)): Enforces **5 Universal CX Invariants** (Silent-When-Clean warning discipline, One Surface of Truth, real constraint checks, single consistent font family, deterministic operations handoff + mandatory screenshot verification) and loads only the matching **Contextual Pattern Packs** on demand:
+  - [`patterns/spatial-and-booking.md`](skills/cx-driven-ui/references/patterns/spatial-and-booking.md) — Living Horizon, 3D AABB `topoSortSolids`, anthropometric clearance, and venue/transit seating.
+  - [`patterns/financial-and-risk.md`](skills/cx-driven-ui/references/patterns/financial-and-risk.md) — Fintech, checkout, billing, irreversible commitment guards, and fee/settlement proof.
+  - [`patterns/temporal-and-service.md`](skills/cx-driven-ui/references/patterns/temporal-and-service.md) — Logistics, healthcare, SLA timelines, wait-load uncertainty, and intake prep briefs.
+  - [`patterns/ecommerce-and-config.md`](skills/cx-driven-ui/references/patterns/ecommerce-and-config.md) — Product configurators, fit/compatibility guards, variant trade-off previews, and assembly/fulfillment specs.
+
+**Example Brainstorm Mode Prompt:**
+
+```text
+Use skills/cx-driven-ui/SKILL.md in Brainstorm Mode to diagnose customer anxieties in our [checkout / onboarding / booking] flow across the 4 archetypes and propose a 3-tier CX-driven solution matrix before coding.
+```
 
 ---
 
