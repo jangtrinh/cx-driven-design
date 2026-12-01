@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CX-Driven Design methodology, 5-layer spatial UI framework, 6-phase workflow, SORA Rooftop reference prototype, and installable agent skill." />
+  <link rel="canonical" href="https://jangtrinh.github.io/cx-driven-design/framework.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="CX-Driven Design — Design from Customer Anxiety, Not Component Libraries" />
+  <meta property="og:description" content="Replace abstract booking codes with spatial wayfinding, 5-time Living Horizon relighting, ergonomic body-fit verification, and structured host handoff briefs." />
+  <meta property="og:url" content="https://jangtrinh.github.io/cx-driven-design/framework.html" />
+  <meta property="og:image" content="https://jangtrinh.github.io/cx-driven-design/assets/preview-hall.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>CX-Driven Design — Methodology &amp; Spatial UI Framework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%230a0a0d' stroke='%23e8b86d' stroke-width='2'/></svg>" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "CX-Driven Design: Design from customer anxiety, not component libraries",
+        "description": "A 5-layer methodology and 6-phase workflow for building spatial booking interfaces that verify physical ergonomics, real lighting across time, and staff handoff briefs.",
+        "url": "https://jangtrinh.github.io/cx-driven-design/framework.html",
+        "image": "https://jangtrinh.github.io/cx-driven-design/assets/preview-hall.png",
+        "datePublished": "2026-12-01",
+        "dateModified": "2026-12-01",
+        "inLanguage": ["en", "vi"],
+        "author": {
+          "@type": "Person",
+          "name": "Jang Trinh",
+          "url": "https://github.com/jangtrinh"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "CX-Driven Design",
+          "url": "https://github.com/jangtrinh/cx-driven-design"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://jangtrinh.github.io/cx-driven-design/framework.html"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is CX-Driven Design different from standard UI/UX component design?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard UI/UX often starts from visual layout templates, token palettes, and abstract form inputs such as table numbers or seat dropdowns. CX-Driven Design starts by auditing the buyer’s physical and emotional anxieties, including legroom clearance, sunset glare, ambient noise, and arrival uncertainty, then encodes spatial proof and staff handoff directly into the interface."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can CX-Driven Spatial UI ship without WebGL or heavy 3D game engines?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The SORA Rooftop reference prototype ships as a self-contained HTML application combining vector Hairline isometric floorplans with calibrated real photographs across five times of day. Separating crisp interactive geometry from photographic horizon proof keeps load times low and interactions responsive across mobile and desktop screens."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do coding agents apply the skills/cx-driven-ui skill?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "After cloning the repository, point your coding agent to skills/cx-driven-ui/SKILL.md before generating booking or configurator interfaces. The skill guides the agent through the 5-layer audit, requires real physical dimensions and constraint checks in code, and produces an actionable operations handoff brief at confirmation."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0a0a0d;
+      --surface: #14141a;
+      --surface-elevated: rgba(20, 20, 26, 0.9);
+      --ink: #f2f2f5;
+      --ink-muted: #a8a8b3;
+      --accent: #e8b86d;
+      --accent-soft: rgba(232, 184, 109, 0.14);
+      --good: #6ee7b7;
+      --bad: #fca5a5;
+      --hairline: rgba(242, 242, 245, 0.12);
+      --hairline-strong: rgba(242, 242, 245, 0.24);
+      --shadow-float: 0 16px 36px rgba(6, 8, 16, 0.44);
+      --r-sm: 10px;
+      --r-lg: 20px;
+      --r-pill: 9999px;
+      --fs-sm: 14px;
+      --fs-base: 16px;
+      --fs-lg: 24px;
+      --fs-xl: 36px;
+      --font: "Be Vietnam Pro", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    svg text { font-family: var(--font); }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: var(--fs-base);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      accent-color: var(--accent);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: var(--fs-base);
+      line-height: 1.6;
+      min-height: 100dvh;
+    }
+
+    ::selection { background: rgba(232, 184, 109, 0.28); color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    a { color: inherit; text-decoration: none; }
+    button {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: var(--fs-base);
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      clip-path: inset(50%);
+      overflow: hidden;
+      white-space: nowrap;
+      z-index: 40;
+    }
+
+    .skip-link:focus {
+      clip-path: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 18px;
+      border-radius: var(--r-pill);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+    }
+
+    .sr-only {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* Sticky Top Navigation */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface-elevated);
+      border-bottom: 1px solid var(--hairline);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .nav-inner {
+      width: min(1160px, calc(100% - 32px));
+      margin-inline: auto;
+      min-height: 68px;
+      padding: 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .wordmark {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: var(--fs-base);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .wordmark-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--r-pill);
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--r-pill);
+      display: inline-flex;
+      align-items: center;
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: color 160ms ease, background-color 160ms ease;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+      border-radius: var(--r-pill);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: var(--r-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: var(--fs-base);
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 160ms ease;
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: var(--r-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+      font-size: var(--fs-base);
+      font-weight: 600;
+      white-space: nowrap;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    /* Main Container & Section Flow */
+    .main-shell {
+      width: min(1160px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    .meta-label {
+      display: inline-block;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      line-height: 1.4;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge.muted {
+      color: var(--ink-muted);
+    }
+
+    h1 {
+      font-size: var(--fs-xl);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--ink);
+      max-width: 22ch;
+    }
+
+    h2 {
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: var(--fs-base);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    p { color: var(--ink-muted); }
+
+    .hero {
+      padding: 64px 0 72px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-lede {
+      max-width: 64ch;
+      color: var(--ink-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .showcase-figure {
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      box-shadow: 0 0 0 1px var(--hairline), var(--shadow-float);
+      overflow: hidden;
+    }
+
+    .showcase-video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      background: var(--bg);
+    }
+
+    .figure-caption {
+      padding: 16px 22px;
+      border-top: 1px solid var(--hairline);
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section-intro {
+      margin-top: 10px;
+      margin-bottom: 36px;
+      max-width: 66ch;
+    }
+
+    /* 4 Failure Gaps Register (Flat Comparison Rows, Zero Nested Cards) */
+    .gap-header {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 24px;
+      padding: 14px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .gap-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 8px 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--hairline);
+      align-items: start;
+    }
+
+    .gap-row .badge {
+      grid-column: 1;
+    }
+
+    .gap-row h3 {
+      grid-column: 1;
+    }
+
+    .gap-col-bad {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      color: var(--ink-muted);
+    }
+
+    .gap-col-good {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+      color: var(--ink);
+    }
+
+    .col-heading-bad {
+      color: var(--bad);
+    }
+
+    .col-heading-good {
+      color: var(--good);
+    }
+
+    /* 5-Layer Framework & 6-Phase Workflow */
+    .layer-list {
+      list-style: none;
+      border-top: 1px solid var(--hairline);
+      margin-bottom: 48px;
+    }
+
+    .layer-item {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 16px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--hairline);
+      align-items: baseline;
+    }
+
+    .layer-tag {
+      font-size: var(--fs-base);
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .layer-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .subblock-title {
+      margin-bottom: 18px;
+    }
+
+    .phase-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px 28px;
+      padding: 24px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 48px;
+    }
+
+    .phase-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* 2x2 Screenshot Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: var(--bg);
+    }
+
+    .gallery-caption {
+      padding: 18px 20px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Reference & Blueprints */
+    .demo-featured {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px 24px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .demo-featured .badge,
+    .demo-featured h3,
+    .demo-featured p {
+      grid-column: 1;
+      max-width: 62ch;
+    }
+
+    .demo-featured .btn-primary {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      justify-self: end;
+    }
+
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .blueprint-card {
+      min-height: 44px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .blueprint-cta {
+      margin-top: auto;
+      padding-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Skill Quickstart */
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 52px;
+    }
+
+    .skill-block {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .skill-block .badge,
+    .skill-block .code-box {
+      flex: 1 0 100%;
+    }
+
+    .code-box {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-sm);
+      padding: 18px 20px;
+      overflow-x: auto;
+      color: var(--ink);
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .skill-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* AEO FAQ Accordion */
+    .faq-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-sm);
+      padding: 6px 22px;
+    }
+
+    .faq-summary {
+      min-height: 44px;
+      padding: 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      list-style: none;
+      font-weight: 600;
+      color: var(--ink);
+      transition: color 160ms ease;
+    }
+
+    .faq-summary::-webkit-details-marker { display: none; }
+
+    .faq-chevron {
+      flex-shrink: 0;
+      color: var(--accent);
+      transition: transform 180ms ease;
+    }
+
+    .faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      padding: 0 0 16px;
+      max-width: 74ch;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      width: min(1160px, calc(100% - 32px));
+      margin-inline: auto;
+      padding: 36px 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      min-height: 44px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      font-size: var(--fs-sm);
+      color: var(--ink-muted);
+      border-radius: var(--r-pill);
+      transition: color 160ms ease;
+    }
+
+    @media (hover: hover) {
+      .nav-link:hover { color: var(--ink); background: rgba(242, 242, 245, 0.08); }
+      .lang-btn:hover { color: var(--ink); border-color: var(--hairline-strong); }
+      .lang-btn[aria-pressed="true"]:hover { color: var(--bg); background: var(--accent); }
+      .btn-primary:hover { background: #e2e2e8; }
+      .btn-secondary:hover { border-color: var(--hairline-strong); background: rgba(242, 242, 245, 0.06); }
+      .blueprint-card:hover { border-color: var(--accent); background: rgba(232, 184, 109, 0.04); }
+      .faq-summary:hover { color: var(--accent); }
+      .footer-link:hover { color: var(--ink); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .site-nav {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: var(--surface);
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      .gap-row, .gallery-card, .demo-featured, .blueprint-card, .code-box, .faq-item {
+        border-color: var(--hairline-strong);
+      }
+      .showcase-figure {
+        box-shadow: 0 0 0 1px var(--hairline-strong), var(--shadow-float);
+      }
+      p, .nav-link, .footer-link, .badge.muted { color: var(--ink); }
+    }
+
+    @media (max-width: 860px) {
+      .gap-header { display: none; }
+      .gap-row, .demo-featured, .phase-grid, .gallery-grid, .blueprint-grid, .skill-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .gap-col-bad, .gap-col-good, .demo-featured .btn-primary {
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: start;
+      }
+      .layer-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .site-nav { position: static; }
+      h1 { font-size: var(--fs-lg); }
+      .hero { padding: 36px 0 48px; }
+      .section { padding: 48px 0; }
+      .nav-inner { gap: 10px; }
+      .nav-links { width: 100%; order: 3; }
+      .nav-actions { width: 100%; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skip">Skip to content</a>
+
+  <nav class="site-nav" aria-label="Primary">
+    <div class="nav-inner">
+      <a href="#main-content" class="wordmark">
+        <span class="wordmark-dot" aria-hidden="true"></span>
+        <span>CX-DRIVEN DESIGN</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#why-cx" class="nav-link" data-i18n="navWhy">Why CX</a>
+        <a href="#framework" class="nav-link" data-i18n="navFramework">Framework</a>
+        <a href="#demos" class="nav-link" data-i18n="navDemos">Demos</a>
+        <a href="#agent-skill" class="nav-link" data-i18n="navSkill">Agent Skill</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" id="lang-en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" id="lang-vi" aria-pressed="false">VI</button>
+        </div>
+        <a href="./" class="btn-primary" data-i18n="navCta">Launch Live Demo</a>
+        <a href="https://github.com/jangtrinh/cx-driven-design" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="main-shell">
+    <section class="hero">
+      <span class="meta-label" data-i18n="heroEyebrow">Methodology · Live System</span>
+      <h1 data-i18n="heroTitle">Design from customer anxiety, not component libraries</h1>
+      <p class="hero-lede" data-i18n="heroLede">Visually polished booking interfaces still lose conversion when they ask guests to pick abstract codes like Table 14 while hiding physical comfort, real lighting across hours, and spatial context. CX-Driven Design resolves buyer hesitation with live horizon proof, ergonomic constraints, and operations handoff.</p>
+      <div class="hero-actions">
+        <a href="./" class="btn-primary">
+          <span data-i18n="heroPrimaryCta">Launch SORA Rooftop Demo</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://github.com/jangtrinh/cx-driven-design#readme" class="btn-secondary" target="_blank" rel="noopener noreferrer" data-i18n="heroSecondaryCta">Read Documentation</a>
+      </div>
+
+      <figure class="showcase-figure">
+        <video class="showcase-video" controls muted playsinline preload="metadata" width="1440" height="900" poster="assets/preview-hall.png" src="assets/sora-rooftop-showcase.mp4"></video>
+        <figcaption class="figure-caption">
+          <span data-i18n="videoCaption">SORA Rooftop end-to-end flow: isometric hall wayfinding, on-object ergonomic clash resolution, and 5-time Living Horizon relighting.</span>
+          <span class="badge muted" data-i18n="videoMeta">Floor 28 · 19 Tables · 5 Zones</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="why-cx" class="section">
+      <h2 data-i18n="whyTitle">Why CX precedes UI/UX: Four failure gaps</h2>
+      <p class="section-intro" data-i18n="whyIntro">Design tokens and card grids organize screen hierarchy, yet guests abandon checkout when they cannot verify view angles, body comfort, or arrival certainty.</p>
+
+      <div class="gap-header" aria-hidden="true">
+        <span class="badge muted" data-i18n="colGap">Customer Failure Gap</span>
+        <span class="badge col-heading-bad" data-i18n="colConventional">Conventional Abstract UI</span>
+        <span class="badge col-heading-good" data-i18n="colCx">CX-Driven Spatial UI</span>
+      </div>
+
+      <article class="gap-row">
+        <span class="badge" data-i18n="gap1Num">Gap 1 · Expectation Gap</span>
+        <h3 data-i18n="gap1Title">Living Horizon &amp; 5-Time Relighting</h3>
+        <p class="gap-col-bad" data-i18n="gap1Bad">One static daylight stock photo represents every booking slot, masking sunset glare or night visibility.</p>
+        <p class="gap-col-good" data-i18n="gap1Good">Switch between 08:30 Morning, 12:30 Noon, 17:30 Sunset, 19:30 Twilight, and 21:00 Night directly above the active floorplan.</p>
+      </article>
+
+      <article class="gap-row">
+        <span class="badge" data-i18n="gap2Num">Gap 2 · Spatial Anxiety</span>
+        <h3 data-i18n="gap2Title">Architectural Wayfinding &amp; Sightline</h3>
+        <p class="gap-col-bad" data-i18n="gap2Bad">Flat dropdowns like Table 14 conceal entrance drafts, kitchen noise, restroom paths, and column sightlines.</p>
+        <p class="gap-col-good" data-i18n="gap2Good">Hairline isometric architecture labels entrance, host stand, acoustic dB zone, and lets guests pan real seat perspective.</p>
+      </article>
+
+      <article class="gap-row">
+        <span class="badge" data-i18n="gap3Num">Gap 3 · Ergonomic Blindness</span>
+        <h3 data-i18n="gap3Title">Direct Body-Space Comfort Check</h3>
+        <p class="gap-col-bad" data-i18n="gap3Bad">Seat counts treat every body equally, leading to cramped banquettes, tight shoulders, or missing wheelchair clearance.</p>
+        <p class="gap-col-good" data-i18n="gap3Good">Real body dimensions flag booth legroom clashes immediately and offer one-click smart fixes like Move to open ends or Merge M1 + M2.</p>
+      </article>
+
+      <article class="gap-row">
+        <span class="badge" data-i18n="gap4Num">Gap 4 · Operational Amnesia</span>
+        <h3 data-i18n="gap4Title">Host Prep Brief</h3>
+        <p class="gap-col-bad" data-i18n="gap4Bad">Guest setup requests disappear into unstructured comment boxes that floor teams rarely read ahead of arrival.</p>
+        <p class="gap-col-good" data-i18n="gap4Good">Confirmation generates an exact Host Prep Brief detailing chair count, table footprint in centimeters, merge state, and guest clearance.</p>
+      </article>
+    </section>
+
+    <section id="framework" class="section">
+      <h2 data-i18n="fwTitle">The 5-Layer Framework &amp; 6-Phase Workflow</h2>
+      <p class="section-intro" data-i18n="fwIntro">Each layer translates human hesitation into verifiable interface physics before a single visual token is styled.</p>
+
+      <ol class="layer-list">
+        <li class="layer-item">
+          <span class="layer-tag" data-i18n="layer1Num">Layer 1</span>
+          <div class="layer-body">
+            <h3 data-i18n="layer1Title">1. Anxiety &amp; Expectation Audit</h3>
+            <p data-i18n="layer1Desc">Catalog every silent fear before checkout: obstructed view, tight legroom, excessive noise, awkward seating splits, or host surprises.</p>
+          </div>
+        </li>
+        <li class="layer-item">
+          <span class="layer-tag" data-i18n="layer2Num">Layer 2</span>
+          <div class="layer-body">
+            <h3 data-i18n="layer2Title">2. Sensory &amp; Temporal Proof</h3>
+            <p data-i18n="layer2Desc">Pair the booking surface with authentic seat-height photography, decibel expectations, and time-of-day relighting from morning to night.</p>
+          </div>
+        </li>
+        <li class="layer-item">
+          <span class="layer-tag" data-i18n="layer3Num">Layer 3</span>
+          <div class="layer-body">
+            <h3 data-i18n="layer3Title">3. Direct On-Object Manipulation</h3>
+            <p data-i18n="layer3Desc">Let guests click tables, move guests across floor circles, add chairs, or merge adjacent tables directly on the spatial plan.</p>
+          </div>
+        </li>
+        <li class="layer-item">
+          <span class="layer-tag" data-i18n="layer4Num">Layer 4</span>
+          <div class="layer-body">
+            <h3 data-i18n="layer4Title">4. Physical &amp; Ergonomic Constraints</h3>
+            <p data-i18n="layer4Desc">Compute shoulder span, booth knee depth, radial chord width, and wheelchair bay clearance in centimeters with instant remediation.</p>
+          </div>
+        </li>
+        <li class="layer-item">
+          <span class="layer-tag" data-i18n="layer5Num">Layer 5</span>
+          <div class="layer-body">
+            <h3 data-i18n="layer5Title">5. Operations Handoff Brief</h3>
+            <p data-i18n="layer5Desc">Emit a deterministic preparation spec for staff so the arranged chairs, table dimensions, and aisle seats match the digital commitment.</p>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="subblock-title" data-i18n="workflowHeading">6-Phase Delivery Workflow</h3>
+      <ol class="phase-grid">
+        <li class="phase-item">
+          <span class="badge" data-i18n="phase1Tag">Phase 1</span>
+          <h3 data-i18n="phase1Title">Field &amp; Friction Audit</h3>
+          <p data-i18n="phase1Desc">Shadow real arrivals, support tickets, and table swap patterns.</p>
+        </li>
+        <li class="phase-item">
+          <span class="badge" data-i18n="phase2Tag">Phase 2</span>
+          <h3 data-i18n="phase2Title">Anxiety-to-Proof Matrix</h3>
+          <p data-i18n="phase2Desc">Bind each buyer hesitation to a concrete visual or geometric proof.</p>
+        </li>
+        <li class="phase-item">
+          <span class="badge" data-i18n="phase3Tag">Phase 3</span>
+          <h3 data-i18n="phase3Title">Spatial Object Grammar</h3>
+          <p data-i18n="phase3Desc">Design Hairline architectural coordinates, zones, and direct hits.</p>
+        </li>
+        <li class="phase-item">
+          <span class="badge" data-i18n="phase4Tag">Phase 4</span>
+          <h3 data-i18n="phase4Title">Ergonomic Constraint Engine</h3>
+          <p data-i18n="phase4Desc">Model real centimeter collision checks and one-tap smart fixes.</p>
+        </li>
+        <li class="phase-item">
+          <span class="badge" data-i18n="phase5Tag">Phase 5</span>
+          <h3 data-i18n="phase5Title">Living Horizon Calibration</h3>
+          <p data-i18n="phase5Desc">Sync seat-specific pan offsets, acoustic badges, and 5 daylight states.</p>
+        </li>
+        <li class="phase-item">
+          <span class="badge" data-i18n="phase6Tag">Phase 6</span>
+          <h3 data-i18n="phase6Title">Handoff &amp; Browser Gate</h3>
+          <p data-i18n="phase6Desc">Verify Host Prep Brief precision across desktop, mobile, and keyboard.</p>
+        </li>
+      </ol>
+
+      <h3 class="subblock-title" data-i18n="galleryHeading">Verified SORA Rooftop States</h3>
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <img class="gallery-img" src="assets/preview-hall.png" width="1440" height="900" alt="SORA Rooftop Hall view showing twilight skyline horizon above an isometric floorplan with five dining zones" onerror="this.dataset.error='1'" />
+          <figcaption class="gallery-caption">
+            <span class="badge" data-i18n="gal1Tag">Hall View · 19:30 Twilight</span>
+            <p data-i18n="gal1Desc">Living Horizon at 19:30 Twilight paired with 19 tables across Skyline Window, Main Dining, Chef Pass, Wine Lounge, and Terrace.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card">
+          <img class="gallery-img" src="assets/preview-seats-clash.png" width="1440" height="900" alt="Table M1 ergonomic seating studio detecting a booth legroom clash for a 192 cm guest and suggesting Move to open ends" onerror="this.dataset.error='1'" />
+          <figcaption class="gallery-caption">
+            <span class="badge" data-i18n="gal2Tag">Table Seats · Booth Clash Detection</span>
+            <p data-i18n="gal2Desc">Table M1 flags a legroom clash for a 192 cm / 118 kg guest against the fixed banquette and surfaces Move to open ends.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card">
+          <img class="gallery-img" src="assets/preview-seats-round.png" width="1440" height="900" alt="Round table M5 showing six balanced chairs arranged radially with comfortable shoulder clearance" onerror="this.dataset.error='1'" />
+          <figcaption class="gallery-caption">
+            <span class="badge" data-i18n="gal3Tag">Table Seats · Radial Clearance</span>
+            <p data-i18n="gal3Desc">Round table M5 (145 × 145 cm) recalculates radial chord spacing automatically as guests scale from 6 to 7 chairs.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card">
+          <img class="gallery-img" src="assets/preview-lounge.png" width="1440" height="900" alt="Full View point of view inside the SORA Wine Lounge with walnut cellar lighting, decibel chip, and mini-HUD table switcher" onerror="this.dataset.error='1'" />
+          <figcaption class="gallery-caption">
+            <span class="badge" data-i18n="gal4Tag">Full View · Wine Lounge POV</span>
+            <p data-i18n="gal4Desc">Wine Lounge L1 opens the backlit walnut cellar view, Warm · 52 dB acoustic readout, and live mini-HUD switcher.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="demos" class="section">
+      <h2 data-i18n="demosTitle">One Live System and Four Industry Blueprints</h2>
+      <p class="section-intro" data-i18n="demosIntro">Inspect the live F&amp;B prototype directly in your browser or explore cross-industry specifications built on the same spatial CX architecture.</p>
+
+      <article class="demo-featured">
+        <span class="badge" data-i18n="liveDemoTag">Live Interactive Prototype · F&amp;B</span>
+        <h3 data-i18n="liveDemoTitle">SORA Rooftop Dining (Floor 28)</h3>
+        <p data-i18n="liveDemoDesc">Full Hall floorplan, ergonomic Table Seats studio with wheelchair and tall/broad presets, 5-time horizon relighting, and Host Prep Brief confirmation.</p>
+        <a href="./" class="btn-primary">
+          <span data-i18n="liveDemoBtn">Open Live Prototype</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <div class="blueprint-grid">
+        <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/demos/hotel-room-preview/README.md" class="blueprint-card" target="_blank" rel="noopener noreferrer">
+          <span class="badge" data-i18n="bp1Tag">Hospitality · 01</span>
+          <h3 data-i18n="bp1Title">Hotel Room Preview</h3>
+          <p data-i18n="bp1Desc">Verify morning or sunset window orientation, street noise floor, balcony obstruction, and crib or rollaway path clearance before booking.</p>
+          <span class="blueprint-cta">
+            <span data-i18n="bpOpenDoc">View blueprint spec</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+
+        <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/demos/aviation-seat-experience/README.md" class="blueprint-card" target="_blank" rel="noopener noreferrer">
+          <span class="badge" data-i18n="bp2Tag">Aviation · 02</span>
+          <h3 data-i18n="bp2Title">Aviation Seat Experience</h3>
+          <p data-i18n="bp2Desc">Calibrate knee pitch to real traveler height, detect misaligned window frames, map bulkhead legroom, and preview galley or lavatory distance.</p>
+          <span class="blueprint-cta">
+            <span data-i18n="bpOpenDoc">View blueprint spec</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+
+        <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/demos/healthcare-clinic-journey/README.md" class="blueprint-card" target="_blank" rel="noopener noreferrer">
+          <span class="badge" data-i18n="bp3Tag">Healthcare · 03</span>
+          <h3 data-i18n="bp3Title">Healthcare Clinic Journey</h3>
+          <p data-i18n="bp3Desc">Lower patient pre-visit stress with parking-to-suite wayfinding, mobility-aid corridor clearance, quiet recovery bays, and intake prep notes.</p>
+          <span class="blueprint-cta">
+            <span data-i18n="bpOpenDoc">View blueprint spec</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+
+        <a href="https://github.com/jangtrinh/cx-driven-design/blob/main/demos/theater-events-sightline/README.md" class="blueprint-card" target="_blank" rel="noopener noreferrer">
+          <span class="badge" data-i18n="bp4Tag">Stage &amp; Venue · 04</span>
+          <h3 data-i18n="bp4Title">Theater &amp; Events Sightline</h3>
+          <p data-i18n="bp4Desc">Render true stage perspective from the exact row and seat, flag balcony overhangs, check companion wheelchair bays, and trace exit times.</p>
+          <span class="blueprint-cta">
+            <span data-i18n="bpOpenDoc">View blueprint spec</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section id="agent-skill" class="section">
+      <h2 data-i18n="skillTitle">Installable Agent Skill &amp; Quickstart</h2>
+      <p class="section-intro" data-i18n="skillIntro">The repository ships skills/cx-driven-ui so AI coding assistants audit buyer anxieties, model physical geometry, and generate verifiable spatial prototypes instead of generic forms.</p>
+
+      <div class="skill-grid">
+        <div class="skill-block">
+          <span class="badge" data-i18n="skillCloneLabel">1 · Clone &amp; Inspect Skill</span>
+          <pre class="code-box"><code id="cli-snippet">git clone https://github.com/jangtrinh/cx-driven-design.git
+cd cx-driven-design
+ls skills/cx-driven-ui</code></pre>
+          <button type="button" class="btn-primary" id="copy-cli-btn" data-i18n="copyBtn">Copy clone commands</button>
+          <a href="https://github.com/jangtrinh/cx-driven-design/tree/main/skills/cx-driven-ui" class="btn-secondary" target="_blank" rel="noopener noreferrer" data-i18n="skillBrowseBtn">Inspect skill folder</a>
+          <p class="sr-only" id="copy-status" aria-live="polite"></p>
+        </div>
+
+        <div class="skill-block">
+          <span class="badge" data-i18n="skillPromptLabel">2 · Agent Invocation Prompt</span>
+          <pre class="code-box"><code data-i18n="skillPromptText">Read skills/cx-driven-ui/SKILL.md and audit our booking flow across the 5 CX layers. Replace abstract seat codes with spatial wayfinding, real dimension checks, time-of-day proof, and an operations handoff brief.</code></pre>
+        </div>
+      </div>
+
+      <h3 class="subblock-title" data-i18n="faqHeading">Frequently Asked Questions</h3>
+      <div class="faq-stack">
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span data-i18n="faq1Q">How is CX-Driven Design different from standard UI/UX component design?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 6.75L9 11.25L13.5 6.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <p class="faq-answer" data-i18n="faq1A">Standard UI/UX often starts from visual layout templates, token palettes, and abstract form inputs such as table numbers or seat dropdowns. CX-Driven Design starts by auditing the buyer’s physical and emotional anxieties, including legroom clearance, sunset glare, ambient noise, and arrival uncertainty, then encodes spatial proof and staff handoff directly into the interface.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span data-i18n="faq2Q">Can CX-Driven Spatial UI ship without WebGL or heavy 3D game engines?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 6.75L9 11.25L13.5 6.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <p class="faq-answer" data-i18n="faq2A">Yes. The SORA Rooftop reference prototype ships as a self-contained HTML application combining vector Hairline isometric floorplans with calibrated real photographs across five times of day. Separating crisp interactive geometry from photographic horizon proof keeps load times low and interactions responsive across mobile and desktop screens.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span data-i18n="faq3Q">How do coding agents apply the skills/cx-driven-ui skill?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 6.75L9 11.25L13.5 6.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <p class="faq-answer" data-i18n="faq3A">After cloning the repository, point your coding agent to skills/cx-driven-ui/SKILL.md before generating booking or configurator interfaces. The skill guides the agent through the 5-layer audit, requires real physical dimensions and constraint checks in code, and produces an actionable operations handoff brief at confirmation.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="badge muted" data-i18n="footerMeta">CX-Driven Design · MIT License</span>
+    <div class="footer-links">
+      <a href="./" class="footer-link" data-i18n="footerDemo">SORA Rooftop Demo</a>
+      <a href="./llms.txt" class="footer-link">llms.txt</a>
+      <a href="./sitemap.xml" class="footer-link">sitemap.xml</a>
+      <a href="https://github.com/jangtrinh/cx-driven-design" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const COPY = {
+        en: {
+          title: "CX-Driven Design — Methodology & Spatial UI Framework",
+          skip: "Skip to content",
+          navWhy: "Why CX",
+          navFramework: "Framework",
+          navDemos: "Demos",
+          navSkill: "Agent Skill",
+          navCta: "Launch Live Demo",
+          heroEyebrow: "Methodology · Live System",
+          heroTitle: "Design from customer anxiety, not component libraries",
+          heroLede: "Visually polished booking interfaces still lose conversion when they ask guests to pick abstract codes like Table 14 while hiding physical comfort, real lighting across hours, and spatial context. CX-Driven Design resolves buyer hesitation with live horizon proof, ergonomic constraints, and operations handoff.",
+          heroPrimaryCta: "Launch SORA Rooftop Demo",
+          heroSecondaryCta: "Read Documentation",
+          videoCaption: "SORA Rooftop end-to-end flow: isometric hall wayfinding, on-object ergonomic clash resolution, and 5-time Living Horizon relighting.",
+          videoMeta: "Floor 28 · 19 Tables · 5 Zones",
+          whyTitle: "Why CX precedes UI/UX: Four failure gaps",
+          whyIntro: "Design tokens and card grids organize screen hierarchy, yet guests abandon checkout when they cannot verify view angles, body comfort, or arrival certainty.",
+          colGap: "Customer Failure Gap",
+          colConventional: "Conventional Abstract UI",
+          colCx: "CX-Driven Spatial UI",
+          gap1Num: "Gap 1 · Expectation Gap",
+          gap1Title: "Living Horizon & 5-Time Relighting",
+          gap1Bad: "One static daylight stock photo represents every booking slot, masking sunset glare or night visibility.",
+          gap1Good: "Switch between 08:30 Morning, 12:30 Noon, 17:30 Sunset, 19:30 Twilight, and 21:00 Night directly above the active floorplan.",
+          gap2Num: "Gap 2 · Spatial Anxiety",
+          gap2Title: "Architectural Wayfinding & Sightline",
+          gap2Bad: "Flat dropdowns like Table 14 conceal entrance drafts, kitchen noise, restroom paths, and column sightlines.",
+          gap2Good: "Hairline isometric architecture labels entrance, host stand, acoustic dB zone, and lets guests pan real seat perspective.",
+          gap3Num: "Gap 3 · Ergonomic Blindness",
+          gap3Title: "Direct Body-Space Comfort Check",
+          gap3Bad: "Seat counts treat every body equally, leading to cramped banquettes, tight shoulders, or missing wheelchair clearance.",
+          gap3Good: "Real body dimensions flag booth legroom clashes immediately and offer one-click smart fixes like Move to open ends or Merge M1 + M2.",
+          gap4Num: "Gap 4 · Operational Amnesia",
+          gap4Title: "Host Prep Brief",
+          gap4Bad: "Guest setup requests disappear into unstructured comment boxes that floor teams rarely read ahead of arrival.",
+          gap4Good: "Confirmation generates an exact Host Prep Brief detailing chair count, table footprint in centimeters, merge state, and guest clearance.",
+          fwTitle: "The 5-Layer Framework & 6-Phase Workflow",
+          fwIntro: "Each layer translates human hesitation into verifiable interface physics before a single visual token is styled.",
+          layer1Num: "Layer 1",
+          layer1Title: "1. Anxiety & Expectation Audit",
+          layer1Desc: "Catalog every silent fear before checkout: obstructed view, tight legroom, excessive noise, awkward seating splits, or host surprises.",
+          layer2Num: "Layer 2",
+          layer2Title: "2. Sensory & Temporal Proof",
+          layer2Desc: "Pair the booking surface with authentic seat-height photography, decibel expectations, and time-of-day relighting from morning to night.",
+          layer3Num: "Layer 3",
+          layer3Title: "3. Direct On-Object Manipulation",
+          layer3Desc: "Let guests click tables, move guests across floor circles, add chairs, or merge adjacent tables directly on the spatial plan.",
+          layer4Num: "Layer 4",
+          layer4Title: "4. Physical & Ergonomic Constraints",
+          layer4Desc: "Compute shoulder span, booth knee depth, radial chord width, and wheelchair bay clearance in centimeters with instant remediation.",
+          layer5Num: "Layer 5",
+          layer5Title: "5. Operations Handoff Brief",
+          layer5Desc: "Emit a deterministic preparation spec for staff so the arranged chairs, table dimensions, and aisle seats match the digital commitment.",
+          workflowHeading: "6-Phase Delivery Workflow",
+          phase1Tag: "Phase 1",
+          phase1Title: "Field & Friction Audit",
+          phase1Desc: "Shadow real arrivals, support tickets, and table swap patterns.",
+          phase2Tag: "Phase 2",
+          phase2Title: "Anxiety-to-Proof Matrix",
+          phase2Desc: "Bind each buyer hesitation to a concrete visual or geometric proof.",
+          phase3Tag: "Phase 3",
+          phase3Title: "Spatial Object Grammar",
+          phase3Desc: "Design Hairline architectural coordinates, zones, and direct hits.",
+          phase4Tag: "Phase 4",
+          phase4Title: "Ergonomic Constraint Engine",
+          phase4Desc: "Model real centimeter collision checks and one-tap smart fixes.",
+          phase5Tag: "Phase 5",
+          phase5Title: "Living Horizon Calibration",
+          phase5Desc: "Sync seat-specific pan offsets, acoustic badges, and 5 daylight states.",
+          phase6Tag: "Phase 6",
+          phase6Title: "Handoff & Browser Gate",
+          phase6Desc: "Verify Host Prep Brief precision across desktop, mobile, and keyboard.",
+          galleryHeading: "Verified SORA Rooftop States",
+          gal1Tag: "Hall View · 19:30 Twilight",
+          gal1Desc: "Living Horizon at 19:30 Twilight paired with 19 tables across Skyline Window, Main Dining, Chef Pass, Wine Lounge, and Terrace.",
+          gal2Tag: "Table Seats · Booth Clash Detection",
+          gal2Desc: "Table M1 flags a legroom clash for a 192 cm / 118 kg guest against the fixed banquette and surfaces Move to open ends.",
+          gal3Tag: "Table Seats · Radial Clearance",
+          gal3Desc: "Round table M5 (145 × 145 cm) recalculates radial chord spacing automatically as guests scale from 6 to 7 chairs.",
+          gal4Tag: "Full View · Wine Lounge POV",
+          gal4Desc: "Wine Lounge L1 opens the backlit walnut cellar view, Warm · 52 dB acoustic readout, and live mini-HUD switcher.",
+          demosTitle: "One Live System and Four Industry Blueprints",
+          demosIntro: "Inspect the live F&B prototype directly in your browser or explore cross-industry specifications built on the same spatial CX architecture.",
+          liveDemoTag: "Live Interactive Prototype · F&B",
+          liveDemoTitle: "SORA Rooftop Dining (Floor 28)",
+          liveDemoDesc: "Full Hall floorplan, ergonomic Table Seats studio with wheelchair and tall/broad presets, 5-time horizon relighting, and Host Prep Brief confirmation.",
+          liveDemoBtn: "Open Live Prototype",
+          bpOpenDoc: "View blueprint spec",
+          bp1Tag: "Hospitality · 01",
+          bp1Title: "Hotel Room Preview",
+          bp1Desc: "Verify morning or sunset window orientation, street noise floor, balcony obstruction, and crib or rollaway path clearance before booking.",
+          bp2Tag: "Aviation · 02",
+          bp2Title: "Aviation Seat Experience",
+          bp2Desc: "Calibrate knee pitch to real traveler height, detect misaligned window frames, map bulkhead legroom, and preview galley or lavatory distance.",
+          bp3Tag: "Healthcare · 03",
+          bp3Title: "Healthcare Clinic Journey",
+          bp3Desc: "Lower patient pre-visit stress with parking-to-suite wayfinding, mobility-aid corridor clearance, quiet recovery bays, and intake prep notes.",
+          bp4Tag: "Stage & Venue · 04",
+          bp4Title: "Theater & Events Sightline",
+          bp4Desc: "Render true stage perspective from the exact row and seat, flag balcony overhangs, check companion wheelchair bays, and trace exit times.",
+          skillTitle: "Installable Agent Skill & Quickstart",
+          skillIntro: "The repository ships skills/cx-driven-ui so AI coding assistants audit buyer anxieties, model physical geometry, and generate verifiable spatial prototypes instead of generic forms.",
+          skillCloneLabel: "1 · Clone & Inspect Skill",
+          copyBtn: "Copy clone commands",
+          copiedLabel: "Copied clone commands",
+          skillBrowseBtn: "Inspect skill folder",
+          skillPromptLabel: "2 · Agent Invocation Prompt",
+          skillPromptText: "Read skills/cx-driven-ui/SKILL.md and audit our booking flow across the 5 CX layers. Replace abstract seat codes with spatial wayfinding, real dimension checks, time-of-day proof, and an operations handoff brief.",
+          faqHeading: "Frequently Asked Questions",
+          faq1Q: "How is CX-Driven Design different from standard UI/UX component design?",
+          faq1A: "Standard UI/UX often starts from visual layout templates, token palettes, and abstract form inputs such as table numbers or seat dropdowns. CX-Driven Design starts by auditing the buyer’s physical and emotional anxieties, including legroom clearance, sunset glare, ambient noise, and arrival uncertainty, then encodes spatial proof and staff handoff directly into the interface.",
+          faq2Q: "Can CX-Driven Spatial UI ship without WebGL or heavy 3D game engines?",
+          faq2A: "Yes. The SORA Rooftop reference prototype ships as a self-contained HTML application combining vector Hairline isometric floorplans with calibrated real photographs across five times of day. Separating crisp interactive geometry from photographic horizon proof keeps load times low and interactions responsive across mobile and desktop screens.",
+          faq3Q: "How do coding agents apply the skills/cx-driven-ui skill?",
+          faq3A: "After cloning the repository, point your coding agent to skills/cx-driven-ui/SKILL.md before generating booking or configurator interfaces. The skill guides the agent through the 5-layer audit, requires real physical dimensions and constraint checks in code, and produces an actionable operations handoff brief at confirmation.",
+          footerMeta: "CX-Driven Design · MIT License",
+          footerDemo: "SORA Rooftop Demo"
+        },
+        vi: {
+          title: "CX-Driven Design — Phương Pháp & Hệ Thống Giao Diện Không Gian",
+          skip: "Chuyển tới nội dung chính",
+          navWhy: "Vì sao chọn CX",
+          navFramework: "Khung 5 lớp",
+          navDemos: "Bản mẫu",
+          navSkill: "Kỹ năng AI",
+          navCta: "Mở Demo Thực Tế",
+          heroEyebrow: "Phương pháp · Hệ thống thực tế",
+          heroTitle: "Thiết kế từ nỗi lo của khách hàng, không phải từ thư viện UI",
+          heroLede: "Nhiều giao diện đặt chỗ trông rất chỉn chu nhưng vẫn rớt chuyển đổi vì ép khách chọn những mã trừu tượng như Bàn 14, trong khi giấu đi cảm giác ngồi thực tế, ánh sáng theo từng giờ và bối cảnh không gian. CX-Driven Design hóa giải sự do dự bằng khung cảnh thật theo giờ, kiểm tra công thái học và phiếu bàn giao cho đội vận hành.",
+          heroPrimaryCta: "Mở Demo SORA Rooftop",
+          heroSecondaryCta: "Đọc Tài Liệu",
+          videoCaption: "Luồng SORA Rooftop hoàn chỉnh: định hướng mặt bằng isometric, phát hiện kẹt chân theo vóc dáng và đổi ánh sáng 5 khung giờ.",
+          videoMeta: "Tầng 28 · 19 Bàn · 5 Khu vực",
+          whyTitle: "Vì sao CX đi trước UI/UX: Bốn khoảng trống thường gặp",
+          whyIntro: "Hệ thống token và lưới thẻ giúp bố cục màn hình gọn gàng, nhưng khách vẫn chần chừ thanh toán nếu không kiểm chứng được tầm nhìn, độ thoải mái hay lúc nhận bàn.",
+          colGap: "Khoảng Trống Trải Nghiệm",
+          colConventional: "UI Trừu Tượng Truyền Thống",
+          colCx: "CX-Driven Spatial UI",
+          gap1Num: "Khoảng trống 1 · Kỳ vọng sai lệch",
+          gap1Title: "Living Horizon & Ánh Sáng 5 Khung Giờ",
+          gap1Bad: "Một bức ảnh tiếp thị cố định đại diện cho mọi khung giờ đặt bàn, che lấp nắng gắt buổi chiều hoặc tầm nhìn ban đêm.",
+          gap1Good: "Chuyển đổi tức thì giữa 08:30 Sáng, 12:30 Trưa, 17:30 Hoàng hôn, 19:30 Chạng vạng và 21:00 Đêm ngay phía trên sơ đồ bàn.",
+          gap2Num: "Khoảng trống 2 · Lo âu không gian",
+          gap2Title: "Định Hướng Kiến Trúc & Tầm Nhìn Thật",
+          gap2Bad: "Danh sách thả xuống kiểu Bàn 14 giấu nhẹm luồng gió cửa ra vào, độ ồn bếp mở, lối đi nhà vệ sinh và cột chắn tầm nhìn.",
+          gap2Good: "Bản vẽ Hairline isometric ghi rõ lối vào, quầy lễ tân, độ ồn dB từng khu và cho phép xoay góc nhìn thực tế từ đúng vị trí ngồi.",
+          gap3Num: "Khoảng trống 3 · Mù công thái học",
+          gap3Title: "Kiểm Tra Độ Vừa Vặn Theo Cơ Thể",
+          gap3Bad: "Số ghế mặc định xem mọi vị khách như nhau, dẫn tới kẹt đầu gối ở ghế băng cố định, chật vai hoặc thiếu khoảng xoay xe lăn.",
+          gap3Good: "Số đo chiều cao và cân nặng thực tế cảnh báo ngay vị trí chật và đề xuất xử lý một chạm như Đưa ra đầu bàn hoặc Ghép M1 + M2.",
+          gap4Num: "Khoảng trống 4 · Đứt gãy vận hành",
+          gap4Title: "Phiếu Chuẩn Bị Cho Lễ Tân",
+          gap4Bad: "Yêu cầu sắp xếp riêng bị chôn vùi trong ô ghi chú văn bản mà nhân viên phục vụ hiếm khi kịp đọc trước giờ khách tới.",
+          gap4Good: "Xác nhận đặt bàn xuất ra phiếu Host Prep Brief ghi rõ số ghế, kích thước bàn theo centimet, trạng thái ghép bàn và khoảng hở từng khách.",
+          fwTitle: "Khung 5 Lớp & Quy Trình 6 Pha",
+          fwIntro: "Mỗi lớp chuyển hóa một nỗi băn khoăn của người mua thành quy luật vật lý kiểm chứng được trước khi tinh chỉnh lớp giao diện.",
+          layer1Num: "Lớp 1",
+          layer1Title: "1. Kiểm Toán Nỗi Lo & Kỳ Vọng",
+          layer1Desc: "Liệt kê mọi ngập ngừng trước khi thanh toán: khuất tầm nhìn, chật chỗ để chân, quá ồn, chia chỗ ngồi bất tiện hoặc lệch thực tế khi tới nơi.",
+          layer2Num: "Lớp 2",
+          layer2Title: "2. Bằng Chứng Giác Quan & Thời Gian",
+          layer2Desc: "Gắn bề mặt đặt chỗ với ảnh chụp đúng cao độ ghế ngồi, chỉ số âm thanh dB và ánh sáng thật từ sáng tới đêm.",
+          layer3Num: "Lớp 3",
+          layer3Title: "3. Thao Tác Trực Tiếp Trên Vật Thể",
+          layer3Desc: "Cho phép chạm thẳng vào bàn, kéo xoay tầm nhìn, đổi vị trí khách sang vòng tròn trống, thêm ghế hoặc ghép bàn ngay trên mặt bằng.",
+          layer4Num: "Lớp 4",
+          layer4Title: "4. Ràng Buộc Vật Lý & Công Thái Học",
+          layer4Desc: "Tính toán bề ngang vai, độ sâu gầm ghế băng, cung tròn quanh bàn và khoảng trống xe lăn theo centimet kèm gợi ý sửa lỗi tức thì.",
+          layer5Num: "Lớp 5",
+          layer5Title: "5. Phiếu Bàn Giao Vận Hành",
+          layer5Desc: "Xuất thông số chuẩn hóa để đội ngũ lễ tân kê đúng số ghế, đúng bàn ghép và đúng vị trí thoáng lối đi như khách đã chọn.",
+          workflowHeading: "Quy Trình Triển Khai 6 Pha",
+          phase1Tag: "Pha 1",
+          phase1Title: "Khảo Sát Ma Sát Thực Địa",
+          phase1Desc: "Quan sát quy trình đón khách thật, lý do đổi bàn và các câu hỏi hỗ trợ.",
+          phase2Tag: "Pha 2",
+          phase2Title: "Ma Trận Nỗi Lo – Bằng Chứng",
+          phase2Desc: "Gắn từng băn khoăn của khách với một bằng chứng không gian hoặc hình học.",
+          phase3Tag: "Pha 3",
+          phase3Title: "Ngữ Pháp Vật Thể Không Gian",
+          phase3Desc: "Thiết kế hệ tọa độ Hairline isometric, phân khu và vùng chạm trực tiếp.",
+          phase4Tag: "Pha 4",
+          phase4Title: "Động Cơ Ràng Buộc Vật Lý",
+          phase4Desc: "Lập trình kiểm tra va chạm theo centimet và nút xử lý nhanh một chạm.",
+          phase5Tag: "Pha 5",
+          phase5Title: "Hiệu Chỉnh Living Horizon",
+          phase5Desc: "Đồng bộ góc nhìn theo từng bàn, nhãn độ ồn và 5 trạng thái ánh sáng.",
+          phase6Tag: "Pha 6",
+          phase6Title: "Bàn Giao & Kiểm Định Trình Duyệt",
+          phase6Desc: "Kiểm thử độ chính xác của phiếu lễ tân trên desktop, di động và bàn phím.",
+          galleryHeading: "Trạng Thái Đã Kiểm Chứng Tại SORA Rooftop",
+          gal1Tag: "Toàn Cảnh Sảnh · 19:30 Chạng vạng",
+          gal1Desc: "Khung trời Living Horizon lúc 19:30 Chạng vạng kết hợp 19 bàn thuộc 5 khu: Cửa sổ, Sảnh chính, Bếp mở, Hầm rượu và Sân vườn.",
+          gal2Tag: "Sắp Ghế · Cảnh Báo Kẹt Ghế Băng",
+          gal2Desc: "Bàn M1 phát hiện xung đột khoảng để chân cho khách cao 192 cm / 118 kg ở dãy ghế băng cố định và gợi ý Đưa ra đầu bàn.",
+          gal3Tag: "Sắp Ghế · Khoảng Hở Bàn Tròn",
+          gal3Desc: "Bàn tròn M5 (145 × 145 cm) tự tính lại khoảng cách cung tròn khi số lượng ghế tăng từ 6 lên 7.",
+          gal4Tag: "Toàn Phần · Góc Nhìn Wine Lounge",
+          gal4Desc: "Khu Wine Lounge L1 mở góc nhìn hầm rượu gỗ óc chó, nhãn âm thanh Ấm · 52 dB và bản đồ mini chuyển bàn trực tiếp.",
+          demosTitle: "Một Hệ Thống Chạy Thật và Bốn Bản Thiết Kế Ngành",
+          demosIntro: "Trải nghiệm trực tiếp nguyên mẫu F&B trên trình duyệt hoặc xem đặc tả đa ngành xây dựng trên cùng kiến trúc CX không gian.",
+          liveDemoTag: "Nguyên Mẫu Tương Tác Trực Tiếp · F&B",
+          liveDemoTitle: "SORA Rooftop Dining (Tầng 28)",
+          liveDemoDesc: "Đầy đủ mặt bằng Hall, studio sắp ghế với cấu hình người cao/đô và xe lăn, ánh sáng 5 khung giờ và phiếu bàn giao Host Prep Brief.",
+          liveDemoBtn: "Mở Nguyên Mẫu Trực Tiếp",
+          bpOpenDoc: "Xem đặc tả bản thiết kế",
+          bp1Tag: "Khách sạn · 01",
+          bp1Title: "Hotel Room Preview",
+          bp1Desc: "Kiểm tra hướng nắng sáng hoặc hoàng hôn, mức ồn mặt đường, vật cản ban công và lối đi cho nôi em bé hoặc giường phụ trước khi đặt phòng.",
+          bp2Tag: "Hàng không · 02",
+          bp2Title: "Aviation Seat Experience",
+          bp2Desc: "Căn chỉnh khoảng duỗi gối theo chiều cao hành khách, phát hiện ghế lệch cửa sổ, đo vách ngăn và khoảng cách tới khu bếp hoặc phòng vệ sinh.",
+          bp3Tag: "Y tế · 03",
+          bp3Title: "Healthcare Clinic Journey",
+          bp3Desc: "Giảm căng thẳng trước buổi khám bằng chỉ đường từ bãi xe tới phòng khám, độ rộng hành lang cho xe đẩy và khu chờ yên tĩnh.",
+          bp4Tag: "Sân khấu & Sự kiện · 04",
+          bp4Title: "Theater & Events Sightline",
+          bp4Desc: "Hiển thị góc nhìn sân khấu thật từ đúng hàng và số ghế, cảnh báo mái ban công che tầm nhìn và lối thoát hiểm gần nhất.",
+          skillTitle: "Cài Đặt Agent Skill & Khởi Chạy Nhanh",
+          skillIntro: "Kho mã nguồn đi kèm thư mục skills/cx-driven-ui giúp các agent AI kiểm toán nỗi lo người mua, mô hình hóa kích thước thật và tạo giao diện không gian kiểm chứng được.",
+          skillCloneLabel: "1 · Tải Mã Nguồn & Kiểm Tra Skill",
+          copyBtn: "Sao chép lệnh tải",
+          copiedLabel: "Đã sao chép lệnh tải",
+          skillBrowseBtn: "Xem thư mục skill",
+          skillPromptLabel: "2 · Câu Lệnh Gọi Kỹ Năng",
+          skillPromptText: "Read skills/cx-driven-ui/SKILL.md and audit our booking flow across the 5 CX layers. Replace abstract seat codes with spatial wayfinding, real dimension checks, time-of-day proof, and an operations handoff brief.",
+          faqHeading: "Câu Hỏi Thường Gặp",
+          faq1Q: "CX-Driven Design khác gì so với thiết kế UI/UX theo thư viện component?",
+          faq1A: "UI/UX thông thường hay bắt đầu từ bố cục mẫu, bảng màu token và ô chọn trừu tượng như mã bàn hay danh sách số ghế. CX-Driven Design bắt đầu từ việc rà soát các nỗi lo thể chất và cảm xúc của khách hàng như độ chật đầu gối, nắng gắt hoàng hôn, độ ồn hay sự bỡ ngỡ lúc tới nơi, rồi mã hóa bằng chứng không gian và phiếu bàn giao trực tiếp vào giao diện.",
+          faq2Q: "Giao diện không gian CX-Driven có cần WebGL hay game engine 3D nặng không?",
+          faq2A: "Không. Nguyên mẫu SORA Rooftop chạy trong một tệp HTML tự chứa duy nhất, kết hợp mặt bằng vector Hairline isometric với ảnh thật hiệu chỉnh theo năm khung giờ trong ngày. Tách riêng hình học tương tác sắc nét khỏi lớp ảnh bối cảnh giúp trang tải nhanh và phản hồi mượt trên cả điện thoại lẫn máy tính.",
+          faq3Q: "Các agent lập trình AI sử dụng skill skills/cx-driven-ui như thế nào?",
+          faq3A: "Sau khi clone kho mã nguồn, bạn chỉ cần trỏ agent tới tệp skills/cx-driven-ui/SKILL.md trước khi xây dựng luồng đặt chỗ hoặc cấu hình. Kỹ năng sẽ dẫn agent đi qua kiểm toán 5 lớp, buộc tính toán kích thước thật theo centimet, tạo nút sửa xung đột một chạm và xuất phiếu bàn giao cho đội vận hành.",
+          footerMeta: "CX-Driven Design · Giấy phép MIT",
+          footerDemo: "Demo SORA Rooftop"
+        }
+      };
+
+      const langEnBtn = document.getElementById("lang-en");
+      const langViBtn = document.getElementById("lang-vi");
+      const copyCliBtn = document.getElementById("copy-cli-btn");
+      const cliSnippet = document.getElementById("cli-snippet");
+      const copyStatus = document.getElementById("copy-status");
+      let currentLang = "en";
+
+      function applyLanguage(lang, syncUrl) {
+        const nextLang = lang === "vi" ? "vi" : "en";
+        currentLang = nextLang;
+        const dict = COPY[nextLang];
+        document.documentElement.lang = nextLang;
+        document.title = dict.title;
+
+        langEnBtn.setAttribute("aria-pressed", String(nextLang === "en"));
+        langViBtn.setAttribute("aria-pressed", String(nextLang === "vi"));
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.dataset.i18n;
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        if (syncUrl && window.history && window.history.replaceState) {
+          const url = new URL(window.location.href);
+          if (nextLang === "vi") url.searchParams.set("lang", "vi");
+          else url.searchParams.delete("lang");
+          window.history.replaceState(null, "", url.toString());
+        }
+      }
+
+      langEnBtn.addEventListener("click", () => applyLanguage("en", true));
+      langViBtn.addEventListener("click", () => applyLanguage("vi", true));
+
+      copyCliBtn.addEventListener("click", async () => {
+        const text = cliSnippet.textContent.trim();
+        let copied = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          }
+        } catch (err) {
+          copied = false;
+        }
+        if (!copied) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.className = "sr-only";
+          document.body.appendChild(ta);
+          ta.select();
+          try { copied = document.execCommand("copy"); } catch (e) { copied = false; }
+          document.body.removeChild(ta);
+        }
+        if (copied) {
+          const doneText = COPY[currentLang].copiedLabel;
+          copyCliBtn.textContent = doneText;
+          copyStatus.textContent = doneText;
+          setTimeout(() => {
+            copyCliBtn.textContent = COPY[currentLang].copyBtn;
+          }, 1800);
+        } else {
+          copyStatus.textContent = text;
+        }
+      });
+
+      const initialLang = new URLSearchParams(window.location.search).get("lang") === "vi" ? "vi" : "en";
+      applyLanguage(initialLang, false);
+    })();
+  </script>
+</body>
+</html>

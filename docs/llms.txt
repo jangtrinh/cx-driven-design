@@ -1,0 +1,43 @@
+# CX-Driven Design
+
+> Design from customer anxiety, not component libraries. `jangtrinh/cx-driven-design` is an open-source methodology, 5-layer spatial UI framework, 6-phase workflow, installable AI agent skill, and live F&B booking prototype (SORA Rooftop).
+
+CX-Driven Design replaces abstract reservation codes (`Table 14`, `Seat 22A`) with spatial wayfinding, real time-of-day photographic horizon proof, centimeter-level ergonomic fit checks, one-click conflict fixes, and deterministic staff handoff briefs.
+
+## Live Surfaces
+
+- [SORA Rooftop Live Prototype](https://jangtrinh.github.io/cx-driven-design/): Interactive Hairline isometric floorplan (19 tables across 5 zones), Table Seats ergonomic studio (`150-205 cm`, `45-150 kg`, wheelchair bay), 5-time Living Horizon relighting (`08:30`, `12:30`, `17:30`, `19:30`, `21:00`), and Host Prep Brief confirmation.
+- [CX-Driven Design Framework Showcase](https://jangtrinh.github.io/cx-driven-design/framework.html): Bilingual (`EN` / `VI`) methodology guide detailing the 4 failure gaps, 5-layer framework, 6-phase workflow, verified states, and agent skill quickstart.
+- [GitHub Repository](https://github.com/jangtrinh/cx-driven-design): Source code, knowledge base, workflow playbooks, and installable skill.
+
+## 5-Layer Framework
+
+1. **Anxiety & Expectation Audit**: Map physical, sensory, and operational uncertainties before checkout.
+2. **Sensory & Temporal Proof**: Pair seat-level perspective photography and acoustic decibel chips with time-of-day relighting.
+3. **Direct On-Object Manipulation**: Enable table selection, seat assignment, chair additions, table merging, and sightline panning directly on the spatial plan.
+4. **Physical & Ergonomic Constraints**: Compute shoulder width, booth knee clearance, radial chord spacing, and wheelchair bays in centimeters with instant remediation (`Move to open ends`, `Merge M1 + M2`).
+5. **Operations Handoff Brief**: Generate an explicit Host Prep Brief listing exact chair count, footprint dimensions, and accessibility notes at confirmation.
+
+## 6-Phase Workflow
+
+1. **Phase 01 · Field & Friction Audit**: Shadow arrivals, table-swap friction, and pre-booking support questions.
+2. **Phase 02 · Anxiety-to-Proof Matrix**: Bind each buyer hesitation to concrete visual or geometric proof.
+3. **Phase 03 · Spatial Object Grammar**: Define Hairline architectural coordinates, zones, and direct manipulation hits.
+4. **Phase 04 · Ergonomic Constraint Engine**: Enforce centimeter collision math and one-tap fixes.
+5. **Phase 05 · Living Horizon Calibration**: Calibrate perspective pan offsets, acoustic badges, and 5 daylight states.
+6. **Phase 06 · Handoff & Browser Gate**: Verify Host Prep Brief accuracy across desktop, mobile, and keyboard navigation.
+
+## Knowledge & Agent Skill
+
+- [Framework Docs](https://github.com/jangtrinh/cx-driven-design/tree/main/framework): Core principles contrasting component-first UI with CX-first spatial interfaces.
+- [Knowledge Corpus](https://github.com/jangtrinh/cx-driven-design/tree/main/knowledge): Ergonomic heuristics, sensory cues, and failure-gap patterns.
+- [Workflows](https://github.com/jangtrinh/cx-driven-design/tree/main/workflows): Step-by-step execution checklists for teams and coding agents.
+- [Agent Skill (`skills/cx-driven-ui`)](https://github.com/jangtrinh/cx-driven-design/tree/main/skills/cx-driven-ui): Installable skill instructing coding agents to audit buyer anxiety and emit verifiable spatial UI.
+
+## Industry Demos & Blueprints
+
+- [F&B · SORA Rooftop Dining (Live)](https://jangtrinh.github.io/cx-driven-design/): Live 5-zone rooftop restaurant booking prototype.
+- [Hospitality · Hotel Room Preview](https://github.com/jangtrinh/cx-driven-design/blob/main/demos/hotel-room-preview/README.md): Sunlight orientation by check-in hour, balcony sightline, street noise floor, and crib clearance.
+- [Aviation · Seat Experience](https://github.com/jangtrinh/cx-driven-design/blob/main/demos/aviation-seat-experience/README.md): Passenger-calibrated knee pitch, window alignment, bulkhead legroom, and galley proximity.
+- [Healthcare · Clinic Journey](https://github.com/jangtrinh/cx-driven-design/blob/main/demos/healthcare-clinic-journey/README.md): Parking-to-suite wayfinding, mobility-aid corridor clearance, quiet recovery bays, and intake brief.
+- [Theater & Events · Sightline](https://github.com/jangtrinh/cx-driven-design/blob/main/demos/theater-events-sightline/README.md): True stage frustum from exact row and seat, overhang obstruction checks, and companion accessibility bays.

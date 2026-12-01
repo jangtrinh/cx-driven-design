@@ -1,0 +1,2567 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SORA Rooftop Dining unified Hairline seating arrangement and live skyline time-of-day booking experience — a CX-Driven UI/UX reference prototype." />
+  <link rel="canonical" href="https://jangtrinh.github.io/cx-driven-design/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SORA Rooftop — CX-Driven Table, Seating &amp; Horizon Booking" />
+  <meta property="og:description" content="Choose exact tables across 5 zones, test ergonomic seating fit by height and weight, and preview real morning-to-night skyline and interior views before reserving." />
+  <meta property="og:url" content="https://jangtrinh.github.io/cx-driven-design/" />
+  <meta property="og:image" content="https://jangtrinh.github.io/cx-driven-design/assets/preview-hall.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>SORA Rooftop — Table, Seating &amp; Horizon Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%230a0a0d' stroke='%23e8b86d' stroke-width='2'/></svg>" />
+  <style>
+    :root {
+      --bg: #0a0a0d;
+      --surface: rgba(16, 16, 22, 0.9);
+      --surface-solid: #14141a;
+      --ink: #f2f2f5;
+      --ink-muted: #a8a8b3;
+      --hairline: rgba(242, 242, 245, 0.12);
+      --accent: #e8b86d;
+      --accent-soft: rgba(232, 184, 109, 0.16);
+      --good: #6ee7b7;
+      --good-soft: rgba(110, 231, 183, 0.14);
+      --bad: #fca5a5;
+      --bad-soft: rgba(252, 165, 165, 0.16);
+      --shadow-float: 0 0 0 1px rgba(242, 242, 245, 0.12), 0 16px 36px rgba(6, 8, 16, 0.44);
+      --shadow-ring: 0 0 0 1px rgba(242, 242, 245, 0.12);
+      --r-sm: 10px;
+      --r-lg: 20px;
+      --r-pill: 9999px;
+      --fs-xs: 12px;
+      --fs-sm: 14px;
+      --fs-base: 16px;
+      --fs-lg: 20px;
+      --font: "Be Vietnam Pro", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    svg text { font-family: var(--font); }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: var(--fs-base);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      accent-color: var(--accent);
+      caret-color: var(--accent);
+    }
+
+    ::selection { background: rgba(232, 184, 109, 0.28); color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .skip-link {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+      z-index: 40;
+    }
+
+    .skip-link:focus {
+      width: auto;
+      height: auto;
+      margin: 0;
+      clip: auto;
+      top: 12px;
+      left: 12px;
+      padding: 10px 16px;
+      border-radius: var(--r-pill);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .app {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: clip;
+      background: var(--bg);
+    }
+
+    /* Hairline theme integration */
+    [data-hairline] {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto !important;
+      --hairline-plate: #0a0a0d;
+      --hairline-hi: #e8b86d;
+      --hairline-edge: #7b808c;
+      --hairline-mid: #434650;
+      --hairline-lo: #25272e;
+      --hairline-stroke: 1.1;
+    }
+
+    [data-hairline] svg path.clash,
+    [data-hairline] svg path.sil.clash { stroke: #f87171 !important; }
+    [data-hairline] svg path.ok { stroke: #6ee7b7 !important; }
+    [data-hairline] svg text.hl-zone-label { font-weight: 600; letter-spacing: 0.08em; fill: #7b808c; }
+    [data-hairline] svg text.hl-way-label { font-weight: 700; letter-spacing: 0.07em; fill: #e8b86d; }
+    [data-hairline] svg text.hl-tid-label { font-weight: 650; fill: #f2f2f5; }
+    [data-hairline] svg text.hl-tid-label.lo { fill: #434650; }
+    [data-hairline] svg text.hl-tid-label.hi { fill: #e8b86d; }
+
+    /* Passive Top-Left Brand Identity (Zero controls at top!) */
+    .brand-mark {
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 16px 36px 20px 20px;
+      z-index: 30;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      background: radial-gradient(ellipse at 18% 18%, rgba(10, 10, 13, 0.72) 0%, rgba(10, 10, 13, 0) 74%);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--fs-lg);
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .caption-text {
+      font-size: var(--fs-xs);
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Living Horizon Layer (GPU clip-path transition, zero layout thrash) */
+    .horizon-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      overflow: clip;
+      clip-path: inset(0 0 68% 0);
+      transition: clip-path 560ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .app.mode-arrange .horizon-layer { clip-path: inset(0 0 78% 0); }
+    .app.mode-preview .horizon-layer { clip-path: inset(0 0 0% 0); cursor: grab; touch-action: none; }
+    .app.mode-preview .horizon-layer:active { cursor: grabbing; }
+
+    .horizon-pan {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+      transform: translate3d(0px, -31%, 0) scale(1.06);
+      transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .horizon-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      display: block;
+      pointer-events: none;
+      transition: filter 320ms ease;
+    }
+
+    .app.mode-preview .horizon-photo { object-position: center 48%; }
+
+    .horizon-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(10, 10, 13, 0.42) 0%,
+        rgba(10, 10, 13, 0.08) 12%,
+        rgba(10, 10, 13, 0.78) 27%,
+        #0a0a0d 32%
+      );
+      transition: opacity 420ms ease;
+    }
+
+    .app.mode-arrange .horizon-scrim {
+      background: linear-gradient(
+        to bottom,
+        rgba(10, 10, 13, 0.48) 0%,
+        rgba(10, 10, 13, 0.14) 10%,
+        rgba(10, 10, 13, 0.84) 19%,
+        #0a0a0d 22%
+      );
+    }
+
+    .app.mode-preview .horizon-scrim {
+      background: linear-gradient(
+        to bottom,
+        rgba(10, 10, 13, 0.56) 0%,
+        rgba(10, 10, 13, 0) 24%,
+        rgba(10, 10, 13, 0.24) 72%,
+        rgba(10, 10, 13, 0.88) 100%
+      );
+    }
+
+    .horizon-mullions {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 18%;
+      opacity: 0.75;
+      transition: opacity 280ms ease;
+    }
+
+    .horizon-mullions.hidden { opacity: 0; }
+    .mullion { width: 5px; height: 100%; background: rgba(10, 10, 14, 0.78); }
+
+    .horizon-actions {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .horizon-pill {
+      padding: 8px 14px;
+      min-width: 44px;
+      min-height: 44px;
+      justify-content: center;
+      border-radius: var(--r-pill);
+      background: rgba(14, 14, 18, 0.76);
+      box-shadow: var(--shadow-ring);
+      backdrop-filter: blur(12px);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .horizon-pill.playbook-link { color: var(--accent); }
+    .app.mode-preview .horizon-pill.expand-btn { display: none; }
+
+    /* Foreground Seated Table Rim in Full View */
+    .pov-foreground {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 72px;
+      height: 160px;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 380ms ease;
+    }
+
+    .app.mode-preview .pov-foreground { opacity: 1; }
+    .pov-foreground svg { width: min(820px, 100%); height: 160px; overflow: visible; }
+
+    /* Main Spatial Stage Host */
+    main.stage-host {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .stage {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: opacity 340ms ease, transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Mode 1: Hall (Hairline Isometric Floorplan aligned beneath Living Horizon) */
+    .floorplan-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 28dvh 20px 84px;
+      opacity: 0;
+    }
+
+    .app.mode-floorplan .floorplan-stage {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .hl-plate-wrap {
+      position: relative;
+      width: min(820px, 100%);
+      height: min(440px, calc(100dvh - 30dvh - 130px));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .floorplan-stage .hl-plate-wrap {
+      width: min(1260px, 96vw);
+      height: min(510px, calc(100dvh - 30dvh - 108px));
+    }
+
+    .floor-hint-row {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: var(--fs-xs);
+      color: var(--ink-muted);
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .swatch.avail { background: #7b808c; }
+    .swatch.expand { background: #f2f2f5; box-shadow: 0 0 0 2px rgba(242, 242, 245, 0.25); }
+    .swatch.reserved { background: #2c2e36; }
+    .swatch.selected { background: var(--accent); }
+
+    /* Mode 2: Table Seats (Hairline Isometric Ergonomics Studio) */
+    .arrange-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18dvh 20px 92px;
+      opacity: 0;
+    }
+
+    .app.mode-arrange .arrange-stage {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .arrange-head {
+      width: min(1100px, 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .arrange-title {
+      font-size: var(--fs-lg);
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .arrange-desc {
+      font-size: var(--fs-base);
+      color: var(--ink-muted);
+    }
+
+    .fit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      font-size: var(--fs-xs);
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .fit-pill.good { display: none; }
+    .fit-pill.warn { background: var(--accent-soft); color: var(--accent); }
+    .fit-pill.bad { background: var(--bad-soft); color: var(--bad); }
+    .fit-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+    .blueprint-stage {
+      position: relative;
+      flex: 1;
+      width: min(1100px, 100%);
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .blueprint-stage .hl-plate-wrap {
+      height: min(400px, calc(100dvh - 34dvh));
+    }
+
+    .app.popover-open .hl-arrange-shift { transform: translateX(-140px); }
+
+    .stage-readout {
+      position: absolute;
+      top: 0;
+      right: 8px;
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    /* Single Flat Contextual Seat Popover */
+    .seat-popover {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%) translateX(8px);
+      width: 280px;
+      padding: 16px;
+      border-radius: var(--r-lg);
+      background: var(--surface-solid);
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+
+    .seat-popover.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .pop-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pop-title { font-size: var(--fs-sm); font-weight: 650; color: var(--ink); }
+
+    .pop-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--ink-muted);
+      margin: -8px -8px -8px 0;
+    }
+
+    .preset-seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 8px;
+    }
+
+    .preset-opt {
+      min-height: 44px;
+      padding: 6px 4px;
+      border-radius: var(--r-sm);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .preset-opt.active { background: var(--accent); color: var(--bg); }
+
+    .disclosure-btn {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .custom-dims { display: none; flex-direction: column; gap: 8px; }
+    .custom-dims.open { display: flex; }
+
+    .dim-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: var(--fs-xs);
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dim-val { min-width: 54px; text-align: center; color: var(--ink); font-weight: 600; font-size: var(--fs-sm); }
+
+    .pop-foot {
+      font-size: var(--fs-xs);
+      color: var(--ink-muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* Subtle Contextual Table Action Row (only visible in Table Seats) */
+    .table-quick-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      transition: opacity 150ms ease;
+    }
+
+    .app.time-tray-open .table-quick-bar {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .inline-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 10px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      box-shadow: var(--shadow-ring);
+    }
+
+    .inline-stepper span {
+      padding: 0 6px;
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(242, 242, 245, 0.06);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .tool-btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 16px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      box-shadow: var(--shadow-ring);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .tool-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(232, 184, 109, 0.45);
+    }
+
+    .fix-btn {
+      min-height: 44px;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 0 16px;
+      border-radius: var(--r-pill);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px rgba(232, 184, 109, 0.5);
+      color: var(--accent);
+      font-size: var(--fs-sm);
+      font-weight: 650;
+    }
+
+    .fix-btn.visible { display: inline-flex; }
+
+    /* Mode 3: Full View HUD */
+    .preview-hud-stage {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .app.mode-preview .preview-hud-stage {
+      opacity: 1;
+      pointer-events: none;
+    }
+
+    .sensory-chips {
+      position: absolute;
+      top: 74px;
+      left: 20px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      background: rgba(14, 14, 18, 0.78);
+      box-shadow: var(--shadow-ring);
+      backdrop-filter: blur(14px);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+    .mini-hud {
+      position: absolute;
+      bottom: 92px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 260px;
+      padding: 12px 14px;
+      border-radius: var(--r-sm);
+      background: rgba(14, 14, 18, 0.82);
+      box-shadow: var(--shadow-float);
+      backdrop-filter: blur(18px);
+      pointer-events: auto;
+    }
+
+    .mini-hud-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      font-size: var(--fs-xs);
+      color: var(--ink-muted);
+    }
+
+    .mini-hud-header strong { color: var(--ink); font-weight: 600; }
+    #mini-svg { width: 100%; height: 82px; display: block; }
+
+    /* Time-of-Day Floating Tray (Anchored directly above Time button in Bottom Dock!) */
+    .time-tray {
+      position: absolute;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 8px;
+      border-radius: var(--r-pill);
+      background: var(--surface-solid);
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+
+    .time-tray.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .time-opt {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--r-pill);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-opt.active {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    /* ONE Unified Bottom Command Dock (Zero nested cards!) */
+    .bottom-dock {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1180px, calc(100% - 24px));
+      padding: 8px 10px 8px 12px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      box-shadow: var(--shadow-float);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 30;
+    }
+
+    .dock-who-when {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-right: 10px;
+      border-right: 1px solid var(--hairline);
+      flex-shrink: 0;
+    }
+
+    .dock-guest-text {
+      min-width: 60px;
+      text-align: center;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-trigger {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--r-pill);
+      background: rgba(242, 242, 245, 0.06);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-trigger.open { background: var(--accent-soft); color: var(--accent); }
+
+    .dock-table-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .dock-table-name {
+      font-size: var(--fs-sm);
+      font-weight: 650;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dock-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      align-items: center;
+      padding-right: 6px;
+      border-right: 1px solid var(--hairline);
+    }
+
+    .mode-tab {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--r-pill);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .mode-tab.active {
+      background: rgba(242, 242, 245, 0.14);
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      border-radius: var(--r-pill);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--r-pill);
+      background: rgba(242, 242, 245, 0.08);
+      box-shadow: var(--shadow-ring);
+      color: var(--ink);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+    }
+
+    /* Native Semantic Dialog */
+    dialog.confirm-dialog {
+      margin: auto;
+      width: min(460px, calc(100% - 24px));
+      padding: 22px;
+      border: none;
+      border-radius: var(--r-lg);
+      background: var(--surface-solid);
+      color: var(--ink);
+      box-shadow: var(--shadow-float);
+      z-index: 40;
+    }
+
+    dialog.confirm-dialog::backdrop {
+      background: rgba(6, 8, 16, 0.72);
+      backdrop-filter: blur(10px);
+    }
+
+    .dialog-body { display: flex; flex-direction: column; gap: 14px; }
+    .dialog-title { font-size: var(--fs-lg); font-weight: 700; color: var(--ink); }
+
+    .dialog-rows {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+      padding: 12px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .dialog-cell span { display: block; font-size: var(--fs-xs); color: var(--ink-muted); }
+    .dialog-cell strong { font-size: var(--fs-sm); color: var(--ink); font-weight: 600; }
+    .host-brief { font-size: var(--fs-base); color: var(--good); }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    @media (hover: hover) {
+      .icon-btn:hover:not(:disabled) { background: rgba(242, 242, 245, 0.16); }
+      .time-trigger:hover { background: rgba(242, 242, 245, 0.14); }
+      .time-opt:hover { color: var(--ink); }
+      .horizon-pill:hover { background: rgba(20, 20, 26, 0.88); }
+      .pop-close:hover { background: rgba(242, 242, 245, 0.12); color: var(--ink); }
+      .preset-opt:hover { color: var(--ink); }
+      .disclosure-btn:hover { color: var(--ink); }
+      .tool-btn:hover { background: rgba(242, 242, 245, 0.14); }
+      .fix-btn:hover { background: rgba(232, 184, 109, 0.25); }
+      .mode-tab:hover { color: var(--ink); }
+      .btn-primary:hover { background: #e2e2e8; }
+      .btn-secondary:hover { background: rgba(242, 242, 245, 0.14); }
+    }
+
+    .no-anim *, .no-anim *::before, .no-anim *::after { transition: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .horizon-layer, .stage, .hl-plate-wrap, .seat-popover, .time-tray, .pov-foreground { transition: none !important; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .bottom-dock, .seat-popover, .mini-hud, .time-tray, .horizon-pill {
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: var(--surface-solid);
+      }
+    }
+    @media (prefers-contrast: more) {
+      .bottom-dock, .seat-popover, .mini-hud, .time-tray {
+        box-shadow: 0 0 0 1.5px rgba(242, 242, 245, 0.45), 0 16px 36px rgba(6, 8, 16, 0.48);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .app.popover-open .hl-arrange-shift { transform: none; }
+      .seat-popover {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        top: auto;
+        bottom: 186px;
+        width: auto;
+        transform: translateY(8px);
+      }
+      .seat-popover.open { transform: translateY(0); }
+    }
+
+    @media (max-width: 860px) {
+      .brand-mark { padding: 12px 24px 16px 12px; }
+      .brand-title { font-size: var(--fs-base); }
+      .horizon-actions { top: 10px; right: 12px; gap: 6px; }
+      .horizon-pill { padding: 8px 10px; }
+      .horizon-pill.playbook-link span { display: none; }
+      .horizon-layer { clip-path: inset(0 0 72% 0); }
+      .app.mode-arrange .horizon-layer { clip-path: inset(0 0 82% 0); }
+      .horizon-scrim {
+        background: linear-gradient(
+          to bottom,
+          rgba(10, 10, 13, 0.42) 0%,
+          rgba(10, 10, 13, 0.08) 12%,
+          rgba(10, 10, 13, 0.78) 24%,
+          #0a0a0d 28%
+        );
+      }
+      .floorplan-stage { padding: 22dvh 8px 186px; }
+      .arrange-stage { padding: 16dvh 8px 190px; }
+      .arrange-desc { display: none; }
+      .hl-plate-wrap, .floorplan-stage .hl-plate-wrap { width: 100%; height: min(280px, calc(100dvh - 360px)); }
+      .mini-hud { bottom: 190px; }
+      .time-tray {
+        bottom: 186px;
+        left: 8px;
+        right: 8px;
+        transform: translateY(6px);
+        justify-content: space-between;
+        padding: 6px;
+      }
+      .time-tray.open { transform: translateY(0); }
+      .time-opt { padding: 0 6px; flex: 1; text-align: center; }
+
+      .bottom-dock {
+        bottom: 8px;
+        left: 8px;
+        right: 8px;
+        transform: none;
+        width: auto;
+        padding: 10px;
+        border-radius: var(--r-lg);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+      .dock-who-when {
+        width: 100%;
+        justify-content: space-between;
+        padding-right: 0;
+        border-right: none;
+        gap: 4px;
+      }
+      .dock-guest-text { min-width: 48px; font-size: var(--fs-xs); }
+      .dock-table-meta {
+        justify-content: space-between;
+        padding: 2px 2px;
+      }
+      .dock-right {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .mode-tabs {
+        flex: 1 1 100%;
+        border-right: none;
+        padding-right: 0;
+        justify-content: space-between;
+      }
+      .mode-tab { flex: 1 1 0; min-width: 0; padding: 0 4px; }
+      .btn-primary { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app mode-floorplan" id="app">
+    <a href="#main-stage" class="skip-link">Skip to seating stage</a>
+    <div id="live-status" class="sr-only" aria-live="polite"></div>
+
+    <!-- Passive Top-Left Identity (No interactive buttons scattered at top!) -->
+    <header class="brand-mark">
+      <h1 class="brand-title">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>SORA Rooftop</span>
+      </h1>
+      <div class="caption-text" id="brand-sub">Fri 18 Dec · Floor 28 · 19:30 Twilight</div>
+    </header>
+
+    <!-- Living Horizon Skyline (Always visible above floorplan/seats, full screen in Full View) -->
+    <div class="horizon-layer" id="horizon-layer">
+      <div class="horizon-pan" id="pov-pan-layer">
+        <img
+          class="horizon-photo"
+          id="pov-photo"
+          width="1920"
+          height="1080"
+          src="assets/skyline-twilight.jpg"
+          alt="Manhattan skyline view across the East River from SORA Rooftop"
+          onerror="this.dataset.error='1'"
+        />
+      </div>
+      <div class="horizon-scrim" aria-hidden="true"></div>
+      <div class="horizon-mullions" id="pov-mullions" aria-hidden="true">
+        <div class="mullion"></div>
+        <div class="mullion"></div>
+        <div class="mullion"></div>
+      </div>
+
+      <div class="horizon-actions">
+        <a href="framework.html" class="horizon-pill playbook-link" aria-label="Open CX Framework and Playbook">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 2.5H6.2C7.1 2.5 7.8 3.2 7.8 4.1V11.5C7.3 10.9 6.5 10.6 5.6 10.6H2.5V2.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path d="M11.5 2.5H7.8C6.9 2.5 6.2 3.2 6.2 4.1V11.5C6.7 10.9 7.5 10.6 8.4 10.6H11.5V2.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg>
+          <span>CX Playbook</span>
+        </a>
+        <button type="button" class="horizon-pill expand-btn" id="expand-skyline-btn" aria-label="Expand full city view">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.5 7C3 4.2 5.1 3 7 3C8.9 3 11 4.2 12.5 7C11 9.8 8.9 11 7 11C5.1 11 3 9.8 1.5 7Z" stroke="currentColor" stroke-width="1.4"/><circle cx="7" cy="7" r="1.8" stroke="currentColor" stroke-width="1.4"/></svg>
+          <span id="horizon-pill-text">View from W2</span>
+        </button>
+      </div>
+
+      <div class="pov-foreground" aria-hidden="true">
+        <svg viewBox="0 0 820 160">
+          <path d="M 10 160 Q 410 92 810 160 Z" fill="rgba(12,12,16,0.92)" />
+          <path d="M 10 160 Q 410 92 810 160" fill="none" stroke="rgba(232,184,109,0.28)" stroke-width="1.4" />
+          <path d="M 294 58 L 296 90 Q 310 92 310 58 Z" fill="rgba(255,255,255,0.05)" stroke="rgba(242,242,245,0.36)" stroke-width="1.2" />
+          <path d="M 302 90 L 302 116 M 290 116 L 314 116" stroke="rgba(242,242,245,0.36)" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M 510 58 L 512 90 Q 526 92 526 58 Z" fill="rgba(255,255,255,0.05)" stroke="rgba(242,242,245,0.36)" stroke-width="1.2" />
+          <path d="M 518 90 L 518 116 M 506 116 L 530 116" stroke="rgba(242,242,245,0.36)" stroke-width="1.2" stroke-linecap="round" />
+          <rect x="401" y="84" width="18" height="24" rx="2" fill="rgba(255,245,225,0.06)" stroke="rgba(232,184,109,0.4)" stroke-width="1.2" />
+          <ellipse cx="410" cy="94" rx="2.4" ry="5" fill="#fde6b4" />
+        </svg>
+      </div>
+    </div>
+
+    <main class="stage-host" id="main-stage">
+      <!-- Mode 1: Hall (Hairline Floorplan spatially anchored right below the glass skyline) -->
+      <section class="stage floorplan-stage" id="floorplan-stage" aria-label="Hall floorplan">
+        <div class="hl-plate-wrap">
+          <span class="stage-readout" id="floorplan-readout">W2 · Skyline Window</span>
+          <div id="hl-floorplan-stage" data-hairline="rooftop-floorplan" data-hairline-theme="dark" role="img" aria-label="Isometric Hairline restaurant floorplan"></div>
+        </div>
+        <div class="floor-hint-row">
+          <span class="legend-item"><span class="swatch avail"></span>Available</span>
+          <span class="legend-item"><span class="swatch expand"></span>Expandable or merge</span>
+          <span class="legend-item"><span class="swatch reserved"></span>Reserved</span>
+          <span class="legend-item"><span class="swatch selected"></span>Selected</span>
+        </div>
+      </section>
+
+      <!-- Mode 2: Table Seats (Hairline Table, Chairs & Seated People) -->
+      <section class="stage arrange-stage" id="arrange-stage" aria-label="Arrange table seats">
+        <div class="arrange-head">
+          <div>
+            <h2 class="arrange-title" id="bp-title">Table M1 · 150 × 85 cm</h2>
+            <p class="arrange-desc" id="bp-sub">Click a person to adjust space comfort, or click an open floor circle to move</p>
+          </div>
+          <span class="fit-pill good" id="bp-fit-pill" hidden><span class="fit-dot" aria-hidden="true"></span><span></span></span>
+        </div>
+
+        <div class="blueprint-stage" id="blueprint-stage">
+          <div class="hl-plate-wrap hl-arrange-shift">
+            <span class="stage-readout" id="arrange-readout">G1 · 54 cm</span>
+            <div id="hl-arrange-stage" data-hairline="table-ergonomics" data-hairline-theme="dark" role="img" aria-label="Isometric Hairline table and seated guests"></div>
+          </div>
+
+          <div class="seat-popover" id="seat-popover" role="dialog" aria-label="Seat comfort options">
+            <div class="pop-head">
+              <span class="pop-title" id="pop-title">Guest 1 · Top seat</span>
+              <button type="button" class="pop-close" id="pop-close-btn" aria-label="Close seat options">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+
+            <div class="caption-text" id="pop-sub">54 cm shoulder · 43 cm legroom</div>
+
+            <div class="preset-seg" role="group" aria-label="Space comfort preset">
+              <button type="button" class="preset-opt" data-preset="standard">Standard</button>
+              <button type="button" class="preset-opt" data-preset="extra">Tall / Broad</button>
+              <button type="button" class="preset-opt" data-preset="wheelchair">Wheelchair</button>
+            </div>
+
+            <button type="button" class="disclosure-btn" id="custom-dims-toggle" aria-expanded="false" aria-controls="custom-dims-panel">
+              <span>Custom height / weight</span>
+              <svg id="disclosure-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+
+            <div class="custom-dims" id="custom-dims-panel">
+              <div class="dim-row">
+                <span>Height</span>
+                <button type="button" class="icon-btn" id="h-dec" aria-label="Decrease height">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6H9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
+                <strong class="dim-val" id="val-height">170 cm</strong>
+                <button type="button" class="icon-btn" id="h-inc" aria-label="Increase height">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2.5V9.5M2.5 6H9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+              <div class="dim-row">
+                <span>Weight</span>
+                <button type="button" class="icon-btn" id="w-dec" aria-label="Decrease weight">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6H9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
+                <strong class="dim-val" id="val-weight">68 kg</strong>
+                <button type="button" class="icon-btn" id="w-inc" aria-label="Increase weight">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2.5V9.5M2.5 6H9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="pop-foot" id="pop-foot">Fits comfortably in any standard seat.</div>
+          </div>
+        </div>
+
+        <div class="table-quick-bar">
+          <div class="inline-stepper" aria-label="Chair count control">
+            <button type="button" class="icon-btn" id="chair-rem-btn" aria-label="Remove chair">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <span id="chair-count-label">4 / 6 chairs</span>
+            <button type="button" class="icon-btn" id="chair-add-btn" aria-label="Add chair">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 3V11M3 7H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+
+          <button type="button" class="tool-btn" id="merge-btn">Merge M1 + M2</button>
+
+          <button type="button" class="fix-btn" id="smart-fix-btn">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.5L8.4 5.1L12 6.5L8.4 7.9L7 11.5L5.6 7.9L2 6.5L5.6 5.1L7 1.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <span id="smart-fix-text">Fix layout</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Mode 3: Full View Overlay HUD -->
+      <section class="stage preview-hud-stage" aria-label="Full view sensory context">
+        <div class="sensory-chips" id="sensory-chips"></div>
+        <div class="mini-hud">
+          <div class="mini-hud-header">
+            <span>Switch table</span>
+            <strong id="mini-hud-active">W2 · Window</strong>
+          </div>
+          <svg id="mini-svg" viewBox="0 0 264 88" role="img" aria-label="Mini floorplan selector"></svg>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Time Tray directly above Bottom Dock -->
+    <div class="time-tray" id="time-tray" role="group" aria-label="Select dining time ambience">
+      <button type="button" class="time-opt" data-time="08:30">08:30 Morning</button>
+      <button type="button" class="time-opt" data-time="12:30">12:30 Noon</button>
+      <button type="button" class="time-opt" data-time="17:30">17:30 Sunset</button>
+      <button type="button" class="time-opt" data-time="19:30">19:30 Twilight</button>
+      <button type="button" class="time-opt" data-time="21:00">21:00 Night</button>
+    </div>
+
+    <!-- ONE Unified Bottom Command Dock -->
+    <footer class="bottom-dock">
+      <div class="dock-who-when">
+        <button type="button" class="icon-btn" id="guests-dec" aria-label="Decrease guests">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <span class="dock-guest-text" id="guests-label">2 guests</span>
+        <button type="button" class="icon-btn" id="guests-inc" aria-label="Increase guests">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 3V11M3 7H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+
+        <button type="button" class="time-trigger" id="time-trigger-btn" aria-expanded="false" aria-controls="time-tray">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.4"/><path d="M7 4V7.2L9.2 8.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span id="time-trigger-label">19:30 Twilight</span>
+        </button>
+      </div>
+
+      <div class="dock-table-meta">
+        <span class="dock-table-name" id="footer-title">Window · W2</span>
+        <span class="fit-pill good" id="footer-badge" hidden><span class="fit-dot" aria-hidden="true"></span><span></span></span>
+      </div>
+
+      <div class="dock-right">
+        <nav class="mode-tabs" role="tablist" aria-label="Booking view">
+          <button type="button" class="mode-tab active" data-mode="floorplan">Hall</button>
+          <button type="button" class="mode-tab" data-mode="arrange">Table Seats</button>
+          <button type="button" class="mode-tab" data-mode="preview">Full View</button>
+        </nav>
+
+        <button type="button" class="btn-primary" id="reserve-btn">Reserve · €30</button>
+      </div>
+    </footer>
+
+    <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="modal-title">
+      <div class="dialog-body">
+        <h2 class="dialog-title" id="modal-title">Reservation &amp; Seating Setup Ready</h2>
+        <div class="dialog-rows" id="modal-grid"></div>
+        <div class="host-brief" id="host-spec"></div>
+        <div class="dialog-actions">
+          <button type="button" class="btn-secondary" id="modal-close-btn">Adjust setup</button>
+          <button type="button" class="btn-primary" id="modal-confirm-btn">Confirm booking</button>
+        </div>
+      </div>
+    </dialog>
+  </div>
+
+  <script src="assets/hairline-kernel.js"></script>
+  <script>
+    (() => {
+      const {
+        Cam, circ, clamp, facing, fit, hull, mk, open, poly, prism, proj, put, reflect,
+        register, ringAt, rings, rrect, solid, tset, tval, tween, unproj
+      } = HL;
+
+      const ZONES = {
+        window: { name: "Skyline Window", short: "Window", rate: 15, noiseLabel: "Quiet · 50 dB", viewChip: "Floor-to-ceiling city view" },
+        terrace: { name: "Garden Terrace", short: "Terrace", rate: 15, noiseLabel: "Breezy · 56 dB", viewChip: "Open-air skyline terrace" },
+        main: { name: "Main Dining", short: "Main", rate: 10, noiseLabel: "Intimate · 58 dB", viewChip: "Velvet banquette · Skyline window" },
+        lounge: { name: "Wine Lounge", short: "Lounge", rate: 15, noiseLabel: "Warm · 52 dB", viewChip: "Backlit walnut wine cellar" },
+        kitchen: { name: "Chef's Counter", short: "Kitchen", rate: 10, noiseLabel: "Lively · 68 dB", viewChip: "Front-row open kitchen pass" }
+      };
+
+      const TABLES = [
+        { id: "W1", zone: "window", shape: "round", baseSeats: 2, maxChairs: 3, lengthCm: 92, depthCm: 92, mergeWith: null, boothSide: "none", wx: -134, wy: -58, x: 118, y: 112, reserved: false, panOffset: -0.45 },
+        { id: "W2", zone: "window", shape: "rect", baseSeats: 2, maxChairs: 3, lengthCm: 95, depthCm: 80, mergeWith: "W3", boothSide: "none", wx: -78, wy: -60, x: 214, y: 108, reserved: false, panOffset: -0.2 },
+        { id: "W3", zone: "window", shape: "rect", baseSeats: 4, maxChairs: 6, lengthCm: 150, depthCm: 85, mergeWith: "W2", boothSide: "none", wx: -18, wy: -60, x: 320, y: 108, reserved: false, panOffset: 0.05 },
+        { id: "W4", zone: "window", shape: "round", baseSeats: 4, maxChairs: 5, lengthCm: 120, depthCm: 120, mergeWith: null, boothSide: "none", wx: 46, wy: -58, x: 432, y: 112, reserved: false, panOffset: 0.25 },
+        { id: "W5", zone: "window", shape: "rect", baseSeats: 2, maxChairs: 3, lengthCm: 95, depthCm: 80, mergeWith: null, boothSide: "none", wx: 100, wy: -60, x: 526, y: 108, reserved: true, panOffset: 0.45 },
+
+        { id: "M1", zone: "main", shape: "rect", baseSeats: 4, maxChairs: 6, lengthCm: 150, depthCm: 85, mergeWith: "M2", boothSide: "top", wx: -84, wy: -4, x: 204, y: 230, reserved: false, panOffset: -0.35 },
+        { id: "M2", zone: "main", shape: "rect", baseSeats: 2, maxChairs: 4, lengthCm: 95, depthCm: 85, mergeWith: "M1", boothSide: "top", wx: -42, wy: -4, x: 278, y: 230, reserved: false, panOffset: -0.1 },
+        { id: "M3", zone: "main", shape: "rect", baseSeats: 4, maxChairs: 6, lengthCm: 150, depthCm: 85, mergeWith: "M6", boothSide: "top", wx: 10, wy: -4, x: 368, y: 230, reserved: false, panOffset: 0.15 },
+        { id: "M4", zone: "main", shape: "rect", baseSeats: 2, maxChairs: 4, lengthCm: 95, depthCm: 85, mergeWith: null, boothSide: "top", wx: 56, wy: -4, x: 450, y: 230, reserved: true, panOffset: 0.35 },
+        { id: "M5", zone: "main", shape: "round", baseSeats: 6, maxChairs: 7, lengthCm: 145, depthCm: 145, mergeWith: null, boothSide: "none", wx: -52, wy: 28, x: 260, y: 312, reserved: false, panOffset: -0.15 },
+        { id: "M6", zone: "main", shape: "rect", baseSeats: 5, maxChairs: 7, lengthCm: 175, depthCm: 90, mergeWith: "M3", boothSide: "none", wx: 26, wy: 28, x: 396, y: 312, reserved: false, panOffset: 0.2 },
+
+        { id: "K1", zone: "kitchen", shape: "rect", baseSeats: 2, maxChairs: 2, lengthCm: 110, depthCm: 60, mergeWith: "K2", boothSide: "none", wx: -92, wy: 56, x: 190, y: 382, reserved: false, panOffset: -0.3 },
+        { id: "K2", zone: "kitchen", shape: "rect", baseSeats: 2, maxChairs: 2, lengthCm: 110, depthCm: 60, mergeWith: "K1", boothSide: "none", wx: -46, wy: 56, x: 270, y: 382, reserved: false, panOffset: 0.0 },
+        { id: "K3", zone: "kitchen", shape: "rect", baseSeats: 2, maxChairs: 2, lengthCm: 110, depthCm: 60, mergeWith: null, boothSide: "none", wx: 0, wy: 56, x: 350, y: 382, reserved: true, panOffset: 0.3 },
+
+        { id: "L1", zone: "lounge", shape: "round", baseSeats: 4, maxChairs: 5, lengthCm: 120, depthCm: 120, mergeWith: null, boothSide: "none", wx: 86, wy: 28, x: 502, y: 312, reserved: false, panOffset: 0.05 },
+        { id: "L2", zone: "lounge", shape: "round", baseSeats: 2, maxChairs: 3, lengthCm: 92, depthCm: 92, mergeWith: null, boothSide: "none", wx: 86, wy: 62, x: 502, y: 386, reserved: false, panOffset: 0.2 },
+
+        { id: "T1", zone: "terrace", shape: "round", baseSeats: 2, maxChairs: 3, lengthCm: 95, depthCm: 95, mergeWith: null, boothSide: "none", wx: 148, wy: -52, x: 616, y: 126, reserved: false, panOffset: -0.25 },
+        { id: "T2", zone: "terrace", shape: "rect", baseSeats: 4, maxChairs: 6, lengthCm: 150, depthCm: 85, mergeWith: "T3", boothSide: "none", wx: 148, wy: -2, x: 616, y: 234, reserved: false, panOffset: 0.05 },
+        { id: "T3", zone: "terrace", shape: "rect", baseSeats: 6, maxChairs: 8, lengthCm: 190, depthCm: 90, mergeWith: "T2", boothSide: "none", wx: 148, wy: 50, x: 616, y: 364, reserved: false, panOffset: 0.3 }
+      ];
+
+      const TIMES = {
+        "08:30": { label: "08:30 Morning", chip: "Morning sunrise light", src: "assets/skyline-morning.jpg" },
+        "12:30": { label: "12:30 Noon", chip: "Clear midday daylight", src: "assets/skyline-noon.jpg" },
+        "17:30": { label: "17:30 Sunset", chip: "Golden hour waterfront", src: "assets/skyline-sunset.jpg" },
+        "19:30": { label: "19:30 Twilight", chip: "Blue-hour horizon", src: "assets/skyline-twilight.jpg" },
+        "21:00": { label: "21:00 Night", chip: "Illuminated skyline", src: "assets/skyline-night.jpg" }
+      };
+
+      Object.values(TIMES).forEach((t) => { const im = new Image(); im.src = t.src; });
+      ["assets/kitchen-pass.jpg", "assets/interior-main-dining.jpg", "assets/interior-lounge.jpg"].forEach((s) => {
+        const im = new Image(); im.src = s;
+      });
+
+      const state = {
+        mode: "floorplan",
+        guestsCount: 2,
+        time: "19:30",
+        selectedId: "W2",
+        extraChairs: 0,
+        merged: false,
+        activeGuestIdx: 0,
+        popoverOpen: false,
+        customDimsOpen: false,
+        timeTrayOpen: false,
+        guests: [],
+        slotAssignments: [],
+        isStatic: false,
+        panX: 0,
+        panY: 0,
+        panDragging: false,
+        lastPanX: 0,
+        lastPanY: 0
+      };
+
+      const appEl = document.getElementById("app");
+      const liveStatusEl = document.getElementById("live-status");
+      const brandSubEl = document.getElementById("brand-sub");
+      const guestsLabelEl = document.getElementById("guests-label");
+      const guestsDecEl = document.getElementById("guests-dec");
+      const guestsIncEl = document.getElementById("guests-inc");
+      const timeTriggerBtn = document.getElementById("time-trigger-btn");
+      const timeTriggerLabel = document.getElementById("time-trigger-label");
+      const timeTrayEl = document.getElementById("time-tray");
+      const horizonLayerEl = document.getElementById("horizon-layer");
+      const expandSkylineBtn = document.getElementById("expand-skyline-btn");
+      const horizonPillText = document.getElementById("horizon-pill-text");
+      const povPanLayerEl = document.getElementById("pov-pan-layer");
+      const povPhotoEl = document.getElementById("pov-photo");
+      const povMullionsEl = document.getElementById("pov-mullions");
+      const floorplanReadoutEl = document.getElementById("floorplan-readout");
+      const arrangeReadoutEl = document.getElementById("arrange-readout");
+      const bpTitleEl = document.getElementById("bp-title");
+      const bpSubEl = document.getElementById("bp-sub");
+      const bpFitPillEl = document.getElementById("bp-fit-pill");
+      const seatPopoverEl = document.getElementById("seat-popover");
+      const popTitleEl = document.getElementById("pop-title");
+      const popSubEl = document.getElementById("pop-sub");
+      const popCloseBtn = document.getElementById("pop-close-btn");
+      const customDimsToggle = document.getElementById("custom-dims-toggle");
+      const customDimsPanel = document.getElementById("custom-dims-panel");
+      const disclosureChevron = document.getElementById("disclosure-chevron");
+      const valHeightEl = document.getElementById("val-height");
+      const valWeightEl = document.getElementById("val-weight");
+      const popFootEl = document.getElementById("pop-foot");
+      const chairRemBtn = document.getElementById("chair-rem-btn");
+      const chairAddBtn = document.getElementById("chair-add-btn");
+      const chairCountLabel = document.getElementById("chair-count-label");
+      const mergeBtn = document.getElementById("merge-btn");
+      const smartFixBtn = document.getElementById("smart-fix-btn");
+      const smartFixText = document.getElementById("smart-fix-text");
+      const sensoryChipsEl = document.getElementById("sensory-chips");
+      const miniSvg = document.getElementById("mini-svg");
+      const miniHudActiveEl = document.getElementById("mini-hud-active");
+      const footerTitleEl = document.getElementById("footer-title");
+      const footerBadgeEl = document.getElementById("footer-badge");
+      const reserveBtn = document.getElementById("reserve-btn");
+      const confirmDialog = document.getElementById("confirm-dialog");
+      const modalGrid = document.getElementById("modal-grid");
+      const hostSpecEl = document.getElementById("host-spec");
+      const modalCloseBtn = document.getElementById("modal-close-btn");
+      const modalConfirmBtn = document.getElementById("modal-confirm-btn");
+
+      function createDefaultGuest(idx) {
+        return { id: idx + 1, preset: "standard", heightCm: 170, weightKg: 68 };
+      }
+
+      function computeGuestMetrics(g) {
+        if (g.preset === "wheelchair") return { widthCm: 86, legroomCm: 66, needsAisle: true, label: "Wheelchair bay" };
+        const widthCm = Math.round(Math.max(48, Math.min(90, 50 + Math.max(0, g.weightKg - 60) * 0.44 + Math.max(0, g.heightCm - 170) * 0.26)));
+        const legroomCm = Math.round(40 + Math.max(0, g.heightCm - 165) * 0.65);
+        return {
+          widthCm,
+          legroomCm,
+          needsAisle: legroomCm >= 52 || widthCm >= 74,
+          label: widthCm >= 74 ? "Wide clearance" : legroomCm >= 52 ? "Extra legroom" : "Standard"
+        };
+      }
+
+      function getPartner(tbl) {
+        if (!tbl.mergeWith) return null;
+        const p = TABLES.find((t) => t.id === tbl.mergeWith);
+        return p && !p.reserved ? p : null;
+      }
+
+      function getTableCapabilities(tbl) {
+        const partner = getPartner(tbl);
+        return { partner, singleMax: tbl.maxChairs, mergedMax: partner ? tbl.maxChairs + partner.maxChairs : tbl.maxChairs };
+      }
+
+      function getFitCategory(tbl, gCount) {
+        if (tbl.reserved) return "reserved";
+        const { partner, singleMax, mergedMax } = getTableCapabilities(tbl);
+        if (gCount <= tbl.baseSeats) return "standard";
+        if (gCount <= singleMax) return "expand";
+        if (partner && gCount <= mergedMax) return "merge";
+        return "toosmall";
+      }
+
+      function getSelectedTable() {
+        return TABLES.find((t) => t.id === state.selectedId) || TABLES[1];
+      }
+
+      function getPhysicalDimensions(tbl) {
+        const partner = state.merged ? getPartner(tbl) : null;
+        return {
+          lengthCm: tbl.lengthCm + (partner ? partner.lengthCm : 0),
+          depthCm: tbl.depthCm,
+          maxChairs: tbl.maxChairs + (partner ? partner.maxChairs : 0),
+          baseSeats: tbl.baseSeats + (partner ? partner.baseSeats : 0),
+          partner
+        };
+      }
+
+      function generateSlots(tbl) {
+        const dims = getPhysicalDimensions(tbl);
+        const activeCount = Math.min(dims.maxChairs, Math.max(1, dims.baseSeats + state.extraChairs));
+        const L = dims.lengthCm;
+        const D = dims.depthCm;
+
+        if (tbl.shape === "round" && !state.merged) {
+          const R = L / 2;
+          const slotRadius = R + 34;
+          const chordSpan = Math.round((2 * Math.PI * (R + 22)) / Math.max(activeCount, 2));
+          const slots = [];
+          for (let i = 0; i < activeCount; i++) {
+            const theta = -Math.PI * 0.75 + (i / activeCount) * Math.PI * 2;
+            const c = Math.cos(theta), s = Math.sin(theta);
+            const side = Math.abs(c) >= Math.abs(s) ? (c < 0 ? "left" : "right") : (s < 0 ? "top" : "bottom");
+            slots.push({
+              id: `R${i + 1}`,
+              side,
+              angle: theta,
+              cx: Math.round(slotRadius * c),
+              cy: Math.round(slotRadius * s),
+              spanCm: chordSpan,
+              isBooth: false,
+              maxLegroomCm: 76,
+              active: true
+            });
+          }
+          return { slots, dims, activeChairCount: activeCount };
+        }
+
+        let topN = 0, botN = 0, leftN = 0, rightN = 0;
+        if (tbl.zone === "kitchen") botN = activeCount;
+        else if (activeCount <= 2) { topN = activeCount === 2 ? 1 : 0; botN = 1; }
+        else if (activeCount === 3) { topN = 1; botN = 1; leftN = 1; }
+        else if (activeCount === 4) { topN = 2; botN = 2; }
+        else if (activeCount === 5) { topN = 2; botN = 2; leftN = 1; }
+        else if (activeCount === 6) {
+          if (L >= 220) { topN = 3; botN = 3; }
+          else { topN = 2; botN = 2; leftN = 1; rightN = 1; }
+        } else if (activeCount === 7) {
+          if (L >= 220) { topN = 3; botN = 3; leftN = 1; }
+          else { topN = 3; botN = 2; leftN = 1; rightN = 1; }
+        } else {
+          topN = Math.ceil((activeCount - 2) / 2);
+          botN = Math.floor((activeCount - 2) / 2);
+          leftN = 1; rightN = 1;
+        }
+
+        const slots = [];
+        const addSide = (side, count, isBooth) => {
+          if (!count) return;
+          const span = L / count;
+          for (let i = 0; i < count; i++) {
+            slots.push({
+              id: `${side[0].toUpperCase()}${i + 1}`,
+              side,
+              cx: -L / 2 + span * (i + 0.5),
+              cy: side === "top" ? -D / 2 - 34 : D / 2 + 34,
+              spanCm: span,
+              isBooth,
+              maxLegroomCm: isBooth ? 44 : 74,
+              active: true
+            });
+          }
+        };
+
+        addSide("top", topN, tbl.boothSide === "top");
+        addSide("bottom", botN, false);
+
+        if (tbl.zone !== "kitchen") {
+          slots.push({ id: "L1", side: "left", cx: -L / 2 - 34, cy: 0, spanCm: D + 8, isBooth: false, maxLegroomCm: 76, active: leftN > 0 });
+          slots.push({ id: "R1", side: "right", cx: L / 2 + 34, cy: 0, spanCm: D + 8, isBooth: false, maxLegroomCm: 76, active: rightN > 0 });
+        }
+
+        if (state.slotAssignments.length === slots.length && state.guestsCount === 4 && tbl.id === "M1" && !state.merged) {
+          const lIdx = slots.findIndex((s) => s.side === "left");
+          const rIdx = slots.findIndex((s) => s.side === "right");
+          if ((lIdx >= 0 && state.slotAssignments[lIdx] !== null) || (rIdx >= 0 && state.slotAssignments[rIdx] !== null)) {
+            slots.forEach((s, idx) => { s.active = state.slotAssignments[idx] !== null && state.slotAssignments[idx] !== undefined; });
+          }
+        }
+        return { slots, dims, activeChairCount: slots.filter((s) => s.active).length };
+      }
+
+      function syncGuestArray() {
+        while (state.guests.length < state.guestsCount) state.guests.push(createDefaultGuest(state.guests.length));
+        if (state.guests.length > state.guestsCount) state.guests.length = state.guestsCount;
+        state.guests.forEach((g, i) => { g.id = i + 1; });
+        if (state.activeGuestIdx >= state.guestsCount) state.activeGuestIdx = Math.max(0, state.guestsCount - 1);
+      }
+
+      function assignGuestsToActiveSlots() {
+        const tbl = getSelectedTable();
+        const { slots } = generateSlots(tbl);
+        const activeIndices = slots.map((s, i) => (s.active ? i : -1)).filter((i) => i >= 0);
+        const next = new Array(slots.length).fill(null);
+        const used = new Set();
+
+        state.slotAssignments.forEach((gIdx, sIdx) => {
+          if (gIdx !== null && gIdx < state.guestsCount && slots[sIdx] && slots[sIdx].active && !used.has(gIdx)) {
+            next[sIdx] = gIdx; used.add(gIdx);
+          }
+        });
+        let ptr = 0;
+        for (const sIdx of activeIndices) {
+          if (next[sIdx] !== null) continue;
+          while (ptr < state.guestsCount && used.has(ptr)) ptr++;
+          if (ptr < state.guestsCount) { next[sIdx] = ptr; used.add(ptr); ptr++; }
+        }
+        state.slotAssignments = next;
+      }
+
+      function evaluateFit() {
+        const tbl = getSelectedTable();
+        const { slots, dims, activeChairCount } = generateSlots(tbl);
+        const isRound = tbl.shape === "round" && !state.merged;
+        const sideGroups = { top: [], bottom: [], left: [], right: [] };
+        const roundItems = [];
+        slots.forEach((slot, idx) => {
+          const gIdx = state.slotAssignments[idx];
+          if (gIdx !== null && gIdx !== undefined && state.guests[gIdx]) {
+            const entry = { slot, idx, guest: state.guests[gIdx], metrics: computeGuestMetrics(state.guests[gIdx]) };
+            if (isRound) roundItems.push(entry);
+            else sideGroups[slot.side].push(entry);
+          }
+        });
+
+        const slotResults = new Map();
+        let worstMargin = 99;
+        let hasBoothClash = false;
+
+        if (isRound && roundItems.length) {
+          const circumference = Math.PI * (dims.lengthCm + 44);
+          const totalNeeded = roundItems.reduce((sum, it) => sum + it.metrics.widthCm, 0);
+          const ringMargin = (circumference - totalNeeded) / roundItems.length;
+          roundItems.forEach((it) => {
+            const seatMargin = Math.min(ringMargin, it.slot.spanCm - it.metrics.widthCm);
+            const legroomMargin = it.slot.maxLegroomCm - it.metrics.legroomCm;
+            const effectiveMargin = Math.round(seatMargin);
+            if (effectiveMargin < worstMargin) worstMargin = effectiveMargin;
+            const status = effectiveMargin < -4 ? "bad" : effectiveMargin < 6 ? "warn" : "good";
+            slotResults.set(it.idx, { status, widthMargin: Math.round(seatMargin), legroomMargin: Math.round(legroomMargin), boothClash: false, metrics: it.metrics });
+          });
+        }
+
+        Object.entries(sideGroups).forEach(([side, items]) => {
+          if (!items.length) return;
+          const totalAvailable = (side === "left" || side === "right") ? dims.depthCm + 8 : dims.lengthCm;
+          const totalNeeded = items.reduce((sum, it) => sum + it.metrics.widthCm, 0);
+          const groupMargin = (totalAvailable - totalNeeded) / items.length;
+
+          items.forEach((it) => {
+            const seatMargin = Math.min(groupMargin, it.slot.spanCm - it.metrics.widthCm);
+            const legroomMargin = it.slot.maxLegroomCm - it.metrics.legroomCm;
+            const boothClash = it.slot.isBooth && legroomMargin < 0;
+            if (boothClash) hasBoothClash = true;
+            const effectiveMargin = Math.round(Math.min(seatMargin, boothClash ? legroomMargin : 99));
+            if (effectiveMargin < worstMargin) worstMargin = effectiveMargin;
+
+            let status = "good";
+            if (boothClash || effectiveMargin < -4) status = "bad";
+            else if (effectiveMargin < 6) status = "warn";
+
+            slotResults.set(it.idx, { status, widthMargin: Math.round(seatMargin), legroomMargin: Math.round(legroomMargin), boothClash, metrics: it.metrics });
+          });
+        });
+
+        const seatedSet = new Set(state.slotAssignments.filter((v) => v !== null && v !== undefined));
+        const unseated = [];
+        for (let i = 0; i < state.guestsCount; i++) if (!seatedSet.has(i)) unseated.push(i);
+
+        let overall = "good", verdictLabel = "Comfortable";
+        if (unseated.length > 0) { overall = "bad"; verdictLabel = `${unseated.length} Unseated`; }
+        else if (hasBoothClash || worstMargin < -4) { overall = "bad"; verdictLabel = hasBoothClash ? "Booth clash" : "Tight fit"; }
+        else if (worstMargin < 6) { overall = "warn"; verdictLabel = "Snug fit"; }
+
+        return { slots, dims, activeChairCount, slotResults, unseated, worstMargin: worstMargin === 99 ? 20 : worstMargin, hasBoothClash, overall, verdictLabel };
+      }
+
+      function getSmartFixAction() {
+        const tbl = getSelectedTable();
+        const evalRes = evaluateFit();
+        const { partner, singleMax, mergedMax } = getTableCapabilities(tbl);
+
+        if (evalRes.unseated.length > 0) {
+          if (state.guestsCount <= singleMax) {
+            const need = state.guestsCount - evalRes.activeChairCount;
+            return {
+              label: `Add ${need} ${need === 1 ? "chair" : "chairs"}`,
+              run: () => { state.extraChairs = Math.min(singleMax - tbl.baseSeats, state.extraChairs + need); assignGuestsToActiveSlots(); }
+            };
+          }
+          if (partner && !state.merged && state.guestsCount <= mergedMax) {
+            return {
+              label: `Merge ${tbl.id} + ${partner.id}`,
+              run: () => { state.merged = true; state.extraChairs = Math.max(0, state.guestsCount - (tbl.baseSeats + partner.baseSeats)); assignGuestsToActiveSlots(); }
+            };
+          }
+        }
+
+        if (evalRes.overall !== "good") {
+          if (tbl.zone !== "kitchen" && state.guestsCount === 4 && tbl.boothSide === "top" && !state.merged) {
+            const broad = state.guests.map((g, idx) => ({ idx, m: computeGuestMetrics(g) })).sort((a, b) => (b.m.widthCm + b.m.legroomCm) - (a.m.widthCm + a.m.legroomCm));
+            return {
+              label: "Move to open ends",
+              run: () => {
+                const { slots } = generateSlots(tbl);
+                const arr = new Array(slots.length).fill(null);
+                const lIdx = slots.findIndex((s) => s.side === "left"), rIdx = slots.findIndex((s) => s.side === "right");
+                const tIdx = slots.findIndex((s) => s.side === "top"), bIdx = slots.findIndex((s) => s.side === "bottom");
+                if (lIdx >= 0 && rIdx >= 0 && tIdx >= 0 && bIdx >= 0) {
+                  arr[lIdx] = broad[0].idx; arr[rIdx] = broad[1].idx; arr[tIdx] = broad[3].idx; arr[bIdx] = broad[2].idx;
+                  state.slotAssignments = arr;
+                }
+              }
+            };
+          }
+          if (partner && !state.merged) {
+            return {
+              label: `Merge ${tbl.id} + ${partner.id}`,
+              run: () => { state.merged = true; state.extraChairs = Math.max(0, state.guestsCount - (tbl.baseSeats + partner.baseSeats)); assignGuestsToActiveSlots(); }
+            };
+          }
+        }
+        return null;
+      }
+
+      function applyPreset(name) {
+        if (name === "overflow7") {
+          state.selectedId = "M6"; state.guestsCount = 7; state.merged = false; state.extraChairs = 2;
+          state.guests = Array.from({ length: 7 }, (_, i) => createDefaultGuest(i));
+          state.guests[1] = { id: 2, preset: "extra", heightCm: 186, weightKg: 84 };
+          state.activeGuestIdx = 0; state.slotAssignments = [];
+          assignGuestsToActiveSlots();
+        } else if (name === "broad4") {
+          state.selectedId = "M1"; state.guestsCount = 4; state.merged = false; state.extraChairs = 0;
+          state.guests = [
+            { id: 1, preset: "extra", heightCm: 192, weightKg: 118 },
+            { id: 2, preset: "standard", heightCm: 168, weightKg: 62 },
+            { id: 3, preset: "extra", heightCm: 188, weightKg: 108 },
+            { id: 4, preset: "standard", heightCm: 165, weightKg: 58 }
+          ];
+          state.activeGuestIdx = 0; state.slotAssignments = [];
+          assignGuestsToActiveSlots();
+          const { slots } = generateSlots(getSelectedTable());
+          const topS = slots.map((s, i) => (s.side === "top" && s.active ? i : -1)).filter((i) => i >= 0);
+          const botS = slots.map((s, i) => (s.side === "bottom" && s.active ? i : -1)).filter((i) => i >= 0);
+          const arr = new Array(slots.length).fill(null);
+          if (topS.length >= 2 && botS.length >= 2) {
+            arr[topS[0]] = 0; arr[topS[1]] = 1; arr[botS[0]] = 2; arr[botS[1]] = 3;
+            state.slotAssignments = arr;
+          }
+        }
+      }
+
+      /* =====================================================================
+       * HAIRLINE HELPER: 3D AABB Topological Depth Sort (fixes all Z clipping)
+       * ===================================================================== */
+      function topoSortSolids(items) {
+        const n = items.length;
+        const adj = Array.from({ length: n }, () => []);
+        const indeg = new Int32Array(n);
+        const boxBehind = (a, b) => (a[3] <= b[0] + 0.05) || (a[4] <= b[1] + 0.05) || (a[5] <= b[2] + 0.05);
+        const rel = (A, B) => {
+          if (A.box[5] <= B.box[2] + 0.05) return 1;
+          if (B.box[5] <= A.box[2] + 0.05) return -1;
+          if (A.roundTop && !B.roundTop) {
+            const bx = (B.box[0] + B.box[3]) * 0.5, by = (B.box[1] + B.box[4]) * 0.5;
+            return (bx + by >= 0) ? 1 : -1;
+          }
+          if (B.roundTop && !A.roundTop) {
+            const ax = (A.box[0] + A.box[3]) * 0.5, ay = (A.box[1] + A.box[4]) * 0.5;
+            return (ax + ay <= 0) ? 1 : -1;
+          }
+          const ab = boxBehind(A.box, B.box), ba = boxBehind(B.box, A.box);
+          if (ab && !ba) return 1;
+          if (ba && !ab) return -1;
+          return 0;
+        };
+        for (let i = 0; i < n; i++) {
+          for (let j = i + 1; j < n; j++) {
+            const r = rel(items[i], items[j]);
+            if (r > 0) { adj[i].push(j); indeg[j]++; }
+            else if (r < 0) { adj[j].push(i); indeg[i]++; }
+          }
+        }
+        const prios = items.map((it) => {
+          const b = it.box;
+          return ((b[0] + b[3]) + (b[1] + b[4])) * 0.5 + (b[2] + b[5]) * 0.25;
+        });
+        const done = new Uint8Array(n);
+        const ready = [];
+        for (let i = 0; i < n; i++) if (indeg[i] === 0) ready.push(i);
+        const out = [];
+        while (out.length < n) {
+          if (ready.length === 0) {
+            let best = -1, bestP = Infinity;
+            for (let i = 0; i < n; i++) if (!done[i] && prios[i] < bestP) { bestP = prios[i]; best = i; }
+            if (best < 0) break;
+            ready.push(best);
+          }
+          ready.sort((a, b) => prios[a] - prios[b]);
+          const u = ready.shift();
+          if (done[u]) continue;
+          done[u] = 1;
+          out.push(items[u]);
+          for (const v of adj[u]) {
+            indeg[v]--;
+            if (!done[v] && indeg[v] <= 0) ready.push(v);
+          }
+        }
+        return out;
+      }
+
+      /* =====================================================================
+       * HAIRLINE ENGINE 1: Isometric Expanded Hall Floorplan (19 tables + WC + Entrance)
+       * ===================================================================== */
+      HL.inject(document);
+      const fpHost = document.getElementById("hl-floorplan-stage");
+      const fpSvg = mk("svg", { viewBox: "0 0 760 360", "aria-hidden": "true" }, fpHost);
+      const fpC = Cam(32, 0.48, 1.66);
+      fit(fpC, [[-186, -86, 0], [186, 86, 0], [-186, 86, 26], [186, -86, 26]], 380, 184);
+      const fpP = proj(fpC), fpFront = facing(fpC);
+      const fpLiftTweens = new Map();
+      TABLES.forEach((t) => fpLiftTweens.set(t.id, tween(t.id === state.selectedId ? 6 : 0, 700)));
+
+      let fpLoop = null;
+      function drawFloorplanHairline() {
+        fpSvg.innerHTML = "";
+        const rootG = mk("g", {}, fpSvg);
+
+        // Floor perimeter & zone guide lines (z = 0)
+        const floorRing = rrect(-182, -84, 182, 84, 8, 8);
+        mk("path", { d: poly(ringAt(fpP, floorRing, 0)), class: "nf dash lo" }, rootG);
+        mk("path", { d: open([fpP(124, -82, 0), fpP(124, 82, 0)]), class: "nf dash lo" }, rootG);
+        mk("path", { d: open([fpP(-124, -82, 0), fpP(-124, 38, 0)]), class: "nf dash lo" }, rootG);
+
+        // Entrance path & chevron + WC approach path on ground (z = 0)
+        mk("path", { d: open([fpP(-196, 17, 0), fpP(-160, 17, 0)]), class: "nf dash" }, rootG);
+        mk("path", { d: open([fpP(-167, 13, 0), fpP(-160, 17, 0), fpP(-167, 21, 0)]), class: "nf" }, rootG);
+        mk("path", { d: open([fpP(-116, 56, 0), fpP(-134, 56, 0)]), class: "nf dash lo" }, rootG);
+        mk("path", { d: open([fpP(-129, 52, 0), fpP(-134, 56, 0), fpP(-129, 60, 0)]), class: "nf lo" }, rootG);
+
+        const items = [];
+        const pushBoxWall = (x0, y0, x1, y1, z0, z1, r = 2, b = 0.8, cls = null) => {
+          const wR = rings(x0, y0, x1, y1, r, b);
+          items.push({
+            box: [x0, y0, z0, x1, y1, z1],
+            draw: (par) => {
+              const s = solid(par);
+              put(s, prism(fpP, fpFront, wR[0], wR[1], z0, z1));
+              if (cls) s.sil.setAttribute("class", cls);
+            }
+          });
+        };
+
+        // North skyline glass mullions
+        [-162, -110, -58, -6, 46, 98, 124].forEach((mx) => {
+          pushBoxWall(mx - 1.4, -84, mx + 1.4, -81.2, 0, 24, 0.8, 0.35);
+        });
+
+        // West entrance flanking columns + Host Reception desk
+        pushBoxWall(-182, -2, -179, 2, 0, 22, 0.9, 0.35);
+        pushBoxWall(-182, 32, -179, 36, 0, 22, 0.9, 0.35);
+        pushBoxWall(-154, -8, -138, 4, 0, 13, 2.5, 0.9, "sil");
+
+        // South-West WC / Restroom alcove (L-wall + stall divider, non-overlapping doorway gap y:49.5..62)
+        pushBoxWall(-182, 46, -135, 49.5, 0, 16, 1.4, 0.5);
+        pushBoxWall(-136, 62, -132.5, 84, 0, 16, 1.4, 0.5);
+        pushBoxWall(-164, 68, -161.5, 82, 0, 12, 1.0, 0.4, "lo");
+
+        // Main Dining two-bay banquette spine (aisle gap at x: -30..-12)
+        pushBoxWall(-114, -28, -30, -19, 0, 14, 2.8, 1.0);
+        pushBoxWall(-12, -28, 74, -19, 0, 14, 2.8, 1.0);
+
+        // Wine cellar display back-wall (East of Lounge)
+        pushBoxWall(112, 16, 118, 76, 0, 20, 2.0, 0.8);
+
+        // Chef's Pass Kitchen counter along South wall
+        pushBoxWall(-114, 68, 18, 78, 0, 12, 3.0, 1.1);
+
+        // Terrace planters (separate drum & crown boxes for strict Z accuracy)
+        [-58, -6, 46].forEach((py) => {
+          const px = 174;
+          const drum = circ(5.5, 12).map((q) => ({ ...q, u: q.u + px, v: q.v + py }));
+          const drumIn = circ(4.4, 12).map((q) => ({ ...q, u: q.u + px, v: q.v + py }));
+          const crown = circ(6.6, 12).map((q) => ({ ...q, u: q.u + px, v: q.v + py }));
+          const crownIn = circ(5.3, 12).map((q) => ({ ...q, u: q.u + px, v: q.v + py }));
+          items.push({
+            box: [px - 6.8, py - 6.8, 0, px + 6.8, py + 6.8, 10],
+            draw: (par) => put(solid(par), prism(fpP, fpFront, drum, drumIn, 0, 10))
+          });
+          items.push({
+            box: [px - 6.8, py - 6.8, 10.1, px + 6.8, py + 6.8, 16.5],
+            draw: (par) => put(solid(par), prism(fpP, fpFront, crown, crownIn, 10.1, 16.5))
+          });
+        });
+
+        const now = performance.now();
+        TABLES.forEach((tbl) => {
+          const tw = tbl.lengthCm * 0.14;
+          const td = tbl.depthCm * 0.14;
+          const isRound = tbl.shape === "round";
+          const r = tw / 2;
+          const lift = tval(fpLiftTweens.get(tbl.id), now);
+          const cat = getFitCategory(tbl, state.guestsCount);
+          const isSel = tbl.id === state.selectedId;
+
+          const outer = isRound
+            ? circ(r, 16).map((q) => ({ ...q, u: q.u + tbl.wx, v: q.v + tbl.wy }))
+            : rrect(tbl.wx - tw / 2, tbl.wy - td / 2, tbl.wx + tw / 2, tbl.wy + td / 2, 3.0, 6);
+          const inner = isRound
+            ? circ(Math.max(1.5, r - 1.2), 16).map((q) => ({ ...q, u: q.u + tbl.wx, v: q.v + tbl.wy }))
+            : rrect(tbl.wx - tw / 2 + 1.1, tbl.wy - td / 2 + 1.1, tbl.wx + tw / 2 - 1.1, tbl.wy + td / 2 - 1.1, 2.0, 6);
+
+          const pedTopZ = 7.9 + lift * 0.45;
+          items.push({
+            box: [tbl.wx - 3.2, tbl.wy - 3.2, 0, tbl.wx + 3.2, tbl.wy + 3.2, pedTopZ],
+            draw: (par) => {
+              if (isSel) reflect(fpSvg, par, fpP, fpFront, outer, 0, 9);
+              const ped = rrect(tbl.wx - 3.0, tbl.wy - 3.0, tbl.wx + 3.0, tbl.wy + 3.0, 1.5, 5);
+              const pedIn = rrect(tbl.wx - 2.1, tbl.wy - 2.1, tbl.wx + 2.1, tbl.wy + 2.1, 0.9, 5);
+              const baseS = solid(par);
+              put(baseS, prism(fpP, fpFront, ped, pedIn, 0, pedTopZ));
+              if (cat === "reserved" || cat === "toosmall") baseS.sil.setAttribute("class", "lo");
+            }
+          });
+
+          const topZ0 = 8.05 + lift;
+          const topZ1 = 11.5 + lift;
+          items.push({
+            box: [tbl.wx - tw / 2, tbl.wy - td / 2, topZ0, tbl.wx + tw / 2, tbl.wy + td / 2, topZ1],
+            draw: (par) => {
+              const topS = solid(par);
+              put(topS, prism(fpP, fpFront, outer, inner, topZ0, topZ1));
+              if (isSel) topS.sil.setAttribute("class", "sil hi");
+              else if (cat === "reserved" || cat === "toosmall") topS.sil.setAttribute("class", "lo");
+              else if (cat === "expand" || cat === "merge") {
+                topS.sil.setAttribute("class", "sil");
+                const dotP = fpP(tbl.wx, tbl.wy, topZ1 + 0.5);
+                mk("circle", { cx: dotP[0], cy: dotP[1], r: 1.6, class: "dot" }, par);
+              }
+            }
+          });
+        });
+
+        topoSortSolids(items).forEach((it) => it.draw(rootG));
+
+        // Clean Architectural Wayfinding & Table Tag Overlay (always above wireframe)
+        const labelG = mk("g", {}, rootG);
+        const addTxt = (wx, wy, wz, str, cls, fsz = 9) => {
+          const pt = fpP(wx, wy, wz);
+          const el = mk("text", { x: pt[0], y: pt[1], "text-anchor": "middle", "font-size": fsz, class: cls }, labelG);
+          el.textContent = str;
+        };
+
+        addTxt(-192, 10, 0, "ENTRANCE", "hl-way-label", 9.5);
+        addTxt(-146, -2, 18, "HOST", "hl-zone-label", 9);
+        addTxt(-156, 62, 6, "WC", "hl-way-label", 9.5);
+        addTxt(-156, 86, 0, "RESTROOMS", "hl-zone-label", 8.5);
+
+        addTxt(20, -96, 26, "SKYLINE WINDOW", "hl-zone-label", 9.5);
+        addTxt(-12, 24, 0, "MAIN DINING", "hl-zone-label", 9.5);
+        addTxt(-54, 96, 0, "CHEF PASS", "hl-zone-label", 9.5);
+        addTxt(86, 90, 0, "WINE LOUNGE", "hl-zone-label", 9.5);
+        addTxt(154, -90, 0, "TERRACE", "hl-zone-label", 9.5);
+
+        TABLES.forEach((tbl) => {
+          const cat = getFitCategory(tbl, state.guestsCount);
+          const isSel = tbl.id === state.selectedId;
+          const lift = tval(fpLiftTweens.get(tbl.id), now);
+          const cls = isSel ? "hl-tid-label hi" : (cat === "reserved" || cat === "toosmall") ? "hl-tid-label lo" : "hl-tid-label";
+          addTxt(tbl.wx, tbl.wy, 13.8 + lift, tbl.id, cls, 9);
+        });
+      }
+
+      fpLoop = register(fpHost, (dt, now) => {
+        let moving = false;
+        fpLiftTweens.forEach((tw) => {
+          if (Math.abs(tw.to - tval(tw, now)) > 0.01) moving = true;
+        });
+        drawFloorplanHairline();
+        return moving;
+      });
+
+      let fpDragging = false;
+      fpHost.addEventListener("pointerdown", (ev) => {
+        fpDragging = true;
+        const rect = fpSvg.getBoundingClientRect();
+        const sx = ((ev.clientX - rect.left) / rect.width) * 760;
+        const sy = ((ev.clientY - rect.top) / rect.height) * 360;
+        const [wx, wy] = unproj(fpC, sx, sy, 10);
+        let best = null, minD = Infinity;
+        TABLES.forEach((t) => {
+          const cat = getFitCategory(t, state.guestsCount);
+          if (cat === "reserved" || cat === "toosmall") return;
+          const d = Math.hypot(t.wx - wx, t.wy - wy);
+          if (d < minD) { minD = d; best = t; }
+        });
+        if (best && minD < 26) selectTable(best.id);
+      });
+      fpHost.addEventListener("pointermove", (ev) => {
+        if (!fpDragging) return;
+        const rect = fpSvg.getBoundingClientRect();
+        const sx = ((ev.clientX - rect.left) / rect.width) * 760;
+        const sy = ((ev.clientY - rect.top) / rect.height) * 360;
+        const [wx, wy] = unproj(fpC, sx, sy, 10);
+        let best = null, minD = Infinity;
+        TABLES.forEach((t) => {
+          const cat = getFitCategory(t, state.guestsCount);
+          if (cat === "reserved" || cat === "toosmall") return;
+          const d = Math.hypot(t.wx - wx, t.wy - wy);
+          if (d < minD) { minD = d; best = t; }
+        });
+        if (best && best.id !== state.selectedId && minD < 26) selectTable(best.id);
+      });
+      window.addEventListener("pointerup", () => { fpDragging = false; });
+
+      /* =====================================================================
+       * HAIRLINE ENGINE 2: Isometric Table, Chairs & Seated People
+       * ===================================================================== */
+      const arHost = document.getElementById("hl-arrange-stage");
+      const arSvg = mk("svg", { viewBox: "0 0 400 320", "aria-hidden": "true" }, arHost);
+      let arCam = null;
+      let arHitTargets = [];
+
+      function drawArrangeHairline() {
+        arSvg.innerHTML = "";
+        const tbl = getSelectedTable();
+        const evalRes = evaluateFit();
+        const { slots, dims, slotResults, unseated } = evalRes;
+        const isRoundTable = tbl.shape === "round" && !state.merged;
+
+        const L = dims.lengthCm / 2.5;
+        const D = dims.depthCm / 2.5;
+        const R = L / 2;
+        const boxPts = isRoundTable
+          ? [[-R - 26, -R - 26, 0], [R + 26, R + 26, 0], [-R - 26, R + 26, 34], [R + 26, -R - 26, 34]]
+          : [[-L / 2 - 26, -D / 2 - 32, 0], [L / 2 + 26, D / 2 + 28, 0], [-L / 2 - 26, D / 2 + 28, 34], [L / 2 + 26, -D / 2 - 32, 34]];
+        const scaleS = clamp(320 / ((isRoundTable ? L : L) + 56), 1.45, 2.35);
+        arCam = Cam(45, 0.5, scaleS);
+        fit(arCam, boxPts, 200, 174);
+        const P = proj(arCam), front = facing(arCam);
+
+        const rootG = mk("g", {}, arSvg);
+        arHitTargets = [];
+
+        const clearRing = isRoundTable
+          ? circ(R + 22, 32)
+          : rrect(-L / 2 - 22, -D / 2 - 22, L / 2 + 22, D / 2 + 22, 6, 8);
+        mk("path", { d: poly(ringAt(P, clearRing, 0)), class: "nf dash lo" }, rootG);
+
+        const solidsList = [];
+
+        if (tbl.boothSide === "top" && !isRoundTable) {
+          const bSeat = rings(-L / 2 - 6, -D / 2 - 23.5, L / 2 + 6, -D / 2 - 12, 3, 1.2);
+          const bBack = rings(-L / 2 - 6, -D / 2 - 31, L / 2 + 6, -D / 2 - 24, 2.5, 1.0);
+          solidsList.push({
+            box: [-L / 2 - 6, -D / 2 - 31, 0, L / 2 + 6, -D / 2 - 24, 22],
+            draw: (par) => {
+              const s2 = solid(par);
+              put(s2, prism(P, front, bBack[0], bBack[1], 0, 22));
+              if (evalRes.hasBoothClash) s2.sil.setAttribute("class", "sil clash");
+            }
+          });
+          solidsList.push({
+            box: [-L / 2 - 6, -D / 2 - 23.5, 0, L / 2 + 6, -D / 2 - 12, 8],
+            draw: (par) => {
+              const s1 = solid(par);
+              put(s1, prism(P, front, bSeat[0], bSeat[1], 0, 8));
+              if (evalRes.hasBoothClash) s1.sil.setAttribute("class", "sil clash");
+            }
+          });
+        }
+
+        const legOffsets = isRoundTable
+          ? [[-R * 0.42, -R * 0.42], [R * 0.42, -R * 0.42], [-R * 0.42, R * 0.42], [R * 0.42, R * 0.42]]
+          : [[-L / 2 + 5, -D / 2 + 5], [L / 2 - 5, -D / 2 + 5], [-L / 2 + 5, D / 2 - 5], [L / 2 - 5, D / 2 - 5]];
+        legOffsets.forEach(([lx, ly]) => {
+          const lr = circ(1.8, 10).map((q) => ({ ...q, u: q.u + lx, v: q.v + ly }));
+          const lrin = circ(1.2, 10).map((q) => ({ ...q, u: q.u + lx, v: q.v + ly }));
+          solidsList.push({
+            box: [lx - 1.8, ly - 1.8, 0, lx + 1.8, ly + 1.8, 14.0],
+            draw: (par) => put(solid(par), prism(P, front, lr, lrin, 0, 14.0))
+          });
+        });
+
+        solidsList.push({
+          box: isRoundTable ? [-R, -R, 14.05, R, R, 17.5] : [-L / 2, -D / 2, 14.05, L / 2, D / 2, 17.5],
+          roundTop: isRoundTable,
+          draw: (par) => {
+            if (isRoundTable) {
+              const rOut = circ(R, 36);
+              const rIn = circ(Math.max(2, R - 1.6), 36);
+              reflect(arSvg, par, P, front, rOut, 0, 10);
+              put(solid(par), prism(P, front, rOut, rIn, 14.05, 17.5));
+            } else if (state.merged && dims.partner) {
+              const w1 = tbl.lengthCm / 2.5;
+              const xMid = -L / 2 + w1;
+              const t1 = rings(-L / 2, -D / 2, xMid - 0.6, D / 2, 4, 1.6);
+              const t2 = rings(xMid + 0.6, -D / 2, L / 2, D / 2, 4, 1.6);
+              reflect(arSvg, par, P, front, t1[0], 0, 10);
+              reflect(arSvg, par, P, front, t2[0], 0, 10);
+              const s1 = solid(par); put(s1, prism(P, front, t1[0], t1[1], 14.05, 17.5)); s1.sil.setAttribute("class", "sil hi");
+              const s2 = solid(par); put(s2, prism(P, front, t2[0], t2[1], 14.05, 17.5)); s2.sil.setAttribute("class", "sil hi");
+            } else {
+              const tR = rings(-L / 2, -D / 2, L / 2, D / 2, 4.5, 1.6);
+              reflect(arSvg, par, P, front, tR[0], 0, 10);
+              put(solid(par), prism(P, front, tR[0], tR[1], 14.05, 17.5));
+            }
+          }
+        });
+
+        solidsList.push({
+          box: [-2.0, -2.0, 17.55, 2.0, 2.0, 22],
+          draw: (par) => {
+            const cOut = circ(2.0, 12), cIn = circ(1.2, 12);
+            const candleS = solid(par);
+            put(candleS, prism(P, front, cOut, cIn, 17.55, 22));
+            candleS.sil.setAttribute("class", "sil hi");
+          }
+        });
+
+        slots.forEach((slot, sIdx) => {
+          const sx = slot.cx / 2.5;
+          const sy = slot.cy / 2.5;
+          const gIdx = state.slotAssignments[sIdx];
+          const hasGuest = gIdx !== null && gIdx !== undefined && state.guests[gIdx];
+
+          arHitTargets.push({ sIdx, gIdx: hasGuest ? gIdx : null, wx: sx, wy: sy, active: slot.active });
+
+          if (!slot.active && !hasGuest) {
+            const ghostR = circ(7, 14).map((q) => ({ ...q, u: q.u + sx, v: q.v + sy }));
+            mk("path", { d: poly(ringAt(P, ghostR, 0)), class: "nf dash lo" }, rootG);
+            return;
+          }
+
+          if (!hasGuest) {
+            const chR = rings(sx - 6, sy - 6, sx + 6, sy + 6, 2.5, 1.0);
+            solidsList.push({
+              box: [sx - 6, sy - 6, 0, sx + 6, sy + 6, 9],
+              draw: (par) => put(solid(par), prism(P, front, chR[0], chR[1], 0, 9))
+            });
+            return;
+          }
+
+          const guest = state.guests[gIdx];
+          const sr = slotResults.get(sIdx);
+          const isSelected = gIdx === state.activeGuestIdx;
+          const isSideEnd = slot.side === "left" || slot.side === "right";
+          const shoulderWorld = Math.min(sr.metrics.widthCm / 2.5, 26);
+          const torsoW = isRoundTable ? shoulderWorld * 0.72 : (isSideEnd ? 9.5 : shoulderWorld * 0.9);
+          const torsoD = isRoundTable ? shoulderWorld * 0.72 : (isSideEnd ? shoulderWorld * 0.9 : 9.5);
+          const liftZ = isSelected ? 2 : 0;
+          const strokeCls = sr.status === "bad" ? "sil clash" : isSelected ? "sil hi" : sr.status === "warn" ? "sil hi" : "sil ok";
+          const baseW = Math.max(12, torsoW + 3), baseD = Math.max(12, torsoD + 3);
+
+          if (!slot.isBooth) {
+            solidsList.push({
+              box: [sx - baseW / 2, sy - baseD / 2, 0, sx + baseW / 2, sy + baseD / 2, 8.5 + liftZ],
+              draw: (par) => {
+                const seatR = rings(sx - baseW / 2, sy - baseD / 2, sx + baseW / 2, sy + baseD / 2, 3.2, 1.1);
+                if (isSelected) reflect(arSvg, par, P, front, seatR[0], 0, 8);
+                const chairS = solid(par);
+                put(chairS, prism(P, front, seatR[0], seatR[1], 0, 8.5 + liftZ));
+                if (sr.status === "bad") chairS.sil.setAttribute("class", "sil clash");
+                else if (isSelected) chairS.sil.setAttribute("class", "sil hi");
+              }
+            });
+          } else {
+            solidsList.push({
+              box: [sx - torsoW / 2 - 1, sy - 4.8, 8.1, sx + torsoW / 2 + 1, sy + 4.8, 9.0 + liftZ],
+              draw: (par) => {
+                const padR = rings(sx - torsoW / 2 - 1, sy - 4.8, sx + torsoW / 2 + 1, sy + 4.8, 2.2, 0.8);
+                const padS = solid(par);
+                put(padS, prism(P, front, padR[0], padR[1], 8.1, 9.0 + liftZ));
+                if (sr.status === "bad") padS.sil.setAttribute("class", "sil clash");
+                else if (isSelected) padS.sil.setAttribute("class", "sil hi");
+              }
+            });
+          }
+
+          if (guest.preset === "wheelchair") {
+            const off = isSideEnd ? [0, baseD / 2 + 2] : [baseW / 2 + 2, 0];
+            [-1, 1].forEach((sgn) => {
+              const wx0 = sx + off[0] * sgn - (isSideEnd ? 6 : 1.2);
+              const wy0 = sy + off[1] * sgn - (isSideEnd ? 1.2 : 6);
+              const wx1 = sx + off[0] * sgn + (isSideEnd ? 6 : 1.2);
+              const wy1 = sy + off[1] * sgn + (isSideEnd ? 1.2 : 6);
+              solidsList.push({
+                box: [wx0, wy0, 1, wx1, wy1, 15],
+                draw: (par) => {
+                  const wh = rings(wx0, wy0, wx1, wy1, 1, 0.4);
+                  const ws = solid(par);
+                  put(ws, prism(P, front, wh[0], wh[1], 1, 15));
+                  ws.sil.setAttribute("class", strokeCls);
+                }
+              });
+            });
+          }
+
+          solidsList.push({
+            box: [sx - torsoW / 2, sy - torsoD / 2, 9.1 + liftZ, sx + torsoW / 2, sy + torsoD / 2, 22 + liftZ],
+            draw: (par) => {
+              const bodyR = rings(sx - torsoW / 2, sy - torsoD / 2, sx + torsoW / 2, sy + torsoD / 2, 4.2, 1.4);
+              const bodyS = solid(par);
+              put(bodyS, prism(P, front, bodyR[0], bodyR[1], 9.1 + liftZ, 22 + liftZ));
+              bodyS.sil.setAttribute("class", strokeCls);
+            }
+          });
+
+          solidsList.push({
+            box: [sx - 3.6, sy - 3.6, 22.3 + liftZ, sx + 3.6, sy + 3.6, 29.5 + liftZ],
+            draw: (par) => {
+              const headOut = circ(3.6, 14).map((q) => ({ ...q, u: q.u + sx, v: q.v + sy }));
+              const headIn = circ(2.4, 14).map((q) => ({ ...q, u: q.u + sx, v: q.v + sy }));
+              const headS = solid(par);
+              put(headS, prism(P, front, headOut, headIn, 22.3 + liftZ, 29.5 + liftZ));
+              headS.sil.setAttribute("class", strokeCls);
+            }
+          });
+        });
+
+        topoSortSolids(solidsList).forEach((s) => s.draw(rootG));
+
+        const partner = getPartner(tbl);
+        bpTitleEl.textContent = state.merged && partner
+          ? `Merged ${tbl.id} + ${partner.id} · ${dims.lengthCm} × ${dims.depthCm} cm`
+          : `Table ${tbl.id} · ${dims.lengthCm} × ${dims.depthCm} cm`;
+
+        bpSubEl.textContent = unseated.length > 0
+          ? `${unseated.length} ${unseated.length === 1 ? "person" : "people"} unseated — add chairs or merge adjacent table`
+          : "Click any person to adjust space, or click an open floor circle to move";
+
+        bpFitPillEl.hidden = evalRes.overall === "good";
+        bpFitPillEl.className = `fit-pill ${evalRes.overall}`;
+        bpFitPillEl.innerHTML = evalRes.overall === "good" ? "" : `<span class="fit-dot" aria-hidden="true"></span><span>${evalRes.verdictLabel}</span>`;
+
+        const totalChairs = evalRes.activeChairCount;
+        chairCountLabel.textContent = `${totalChairs} / ${dims.maxChairs} chairs`;
+        chairRemBtn.disabled = totalChairs <= 1;
+        chairAddBtn.disabled = totalChairs >= dims.maxChairs;
+
+        if (partner) {
+          mergeBtn.style.display = "inline-flex";
+          mergeBtn.textContent = state.merged ? `Unmerge ${tbl.id} + ${partner.id}` : `Merge ${tbl.id} + ${partner.id}`;
+          mergeBtn.classList.toggle("active", state.merged);
+        } else {
+          mergeBtn.style.display = "none";
+        }
+
+        const fix = getSmartFixAction();
+        if (fix) { smartFixText.textContent = fix.label; smartFixBtn.classList.add("visible"); }
+        else { smartFixBtn.classList.remove("visible"); }
+
+        const ag = state.guests[state.activeGuestIdx] || state.guests[0];
+        const am = computeGuestMetrics(ag);
+        const agSlotIdx = state.slotAssignments.indexOf(state.activeGuestIdx);
+        const agSlot = agSlotIdx >= 0 ? slots[agSlotIdx] : null;
+        const agSr = agSlotIdx >= 0 ? slotResults.get(agSlotIdx) : null;
+
+        arrangeReadoutEl.textContent = `G${ag.id} · ${am.widthCm} cm${agSr && agSr.boothClash ? " · Booth tight" : agSr && agSr.status === "bad" ? " · Tight" : ""}`;
+        popTitleEl.textContent = `Guest ${ag.id} · ${agSlot ? agSlot.side[0].toUpperCase() + agSlot.side.slice(1) + " seat" : "Unseated"}`;
+        popSubEl.textContent = `${am.widthCm} cm shoulder · ${am.legroomCm} cm legroom`;
+
+        document.querySelectorAll(".preset-opt").forEach((btn) => btn.classList.toggle("active", btn.dataset.preset === ag.preset));
+        customDimsToggle.setAttribute("aria-expanded", String(state.customDimsOpen));
+        customDimsPanel.classList.toggle("open", state.customDimsOpen);
+        disclosureChevron.style.transform = state.customDimsOpen ? "rotate(180deg)" : "rotate(0deg)";
+        valHeightEl.textContent = `${ag.heightCm} cm`;
+        valWeightEl.textContent = `${ag.weightKg} kg`;
+        popFootEl.textContent = am.needsAisle ? "Best placed on an open aisle side or table end." : "Fits comfortably in any standard seat.";
+
+        const showPop = state.mode === "arrange" && state.popoverOpen;
+        seatPopoverEl.classList.toggle("open", showPop);
+        appEl.classList.toggle("popover-open", showPop);
+      }
+
+      arHost.addEventListener("pointerdown", (ev) => {
+        if (!arCam || state.mode !== "arrange") return;
+        const rect = arSvg.getBoundingClientRect();
+        const sx = ((ev.clientX - rect.left) / rect.width) * 400;
+        const sy = ((ev.clientY - rect.top) / rect.height) * 320;
+        const [wx, wy] = unproj(arCam, sx, sy, 14);
+        let hit = null, minD = Infinity;
+        arHitTargets.forEach((t) => {
+          const d = Math.hypot(t.wx - wx, t.wy - wy);
+          if (d < minD) { minD = d; hit = t; }
+        });
+        if (hit && minD < 22) {
+          if (hit.gIdx !== null) {
+            state.activeGuestIdx = hit.gIdx;
+            state.popoverOpen = true;
+            updateUI();
+          } else {
+            moveActiveGuestToSlot(hit.sIdx);
+          }
+        } else if (state.popoverOpen) {
+          state.popoverOpen = false;
+          updateUI();
+        }
+      });
+
+      function moveActiveGuestToSlot(targetSlotIdx) {
+        const tbl = getSelectedTable();
+        const { slots } = generateSlots(tbl);
+        const currSlotIdx = state.slotAssignments.indexOf(state.activeGuestIdx);
+        if (currSlotIdx === targetSlotIdx) return;
+        const occ = state.slotAssignments[targetSlotIdx];
+        if (currSlotIdx >= 0) state.slotAssignments[currSlotIdx] = occ !== undefined ? occ : null;
+        state.slotAssignments[targetSlotIdx] = state.activeGuestIdx;
+        if (slots[targetSlotIdx]) slots[targetSlotIdx].active = true;
+        updateUI();
+      }
+
+      function renderMiniHud() {
+        miniSvg.innerHTML = "";
+        const mkM = (tag, attrs) => mk(tag, attrs, miniSvg);
+        mkM("path", { d: "M 14 10 L 204 10 L 252 10 L 252 80 L 14 80 Z", fill: "none", stroke: "rgba(242,242,245,0.16)", "stroke-width": 1 });
+        mkM("line", { x1: 204, y1: 10, x2: 204, y2: 80, stroke: "rgba(242,242,245,0.16)", "stroke-width": 1, "stroke-dasharray": "3 2" });
+        const inLbl = mkM("text", { x: 24, y: 49, "text-anchor": "middle", fill: "#e8b86d", "font-size": 6.5, "font-weight": 700 });
+        inLbl.textContent = "IN";
+        const wcLbl = mkM("text", { x: 24, y: 73, "text-anchor": "middle", fill: "rgba(242,242,245,0.55)", "font-size": 6.5, "font-weight": 650 });
+        wcLbl.textContent = "WC";
+
+        TABLES.forEach((tbl) => {
+          const mx = 22 + ((tbl.x - 80) / 570) * 222;
+          const my = 12 + ((tbl.y - 80) / 340) * 64;
+          const selected = tbl.id === state.selectedId;
+          const cat = getFitCategory(tbl, state.guestsCount);
+          const selectable = cat !== "reserved" && cat !== "toosmall";
+
+          const g = mkM("g", { style: `cursor: ${selectable ? "pointer" : "not-allowed"}` });
+          let fill = selectable ? "rgba(242,242,245,0.28)" : "rgba(242,242,245,0.08)";
+          let stroke = selectable ? "rgba(242,242,245,0.5)" : "rgba(242,242,245,0.12)";
+          if (selected) { fill = "#e8b86d"; stroke = "#f2f2f5"; }
+          mk("circle", { cx: mx, cy: my, r: selected ? 5.5 : 3.6, fill, stroke, "stroke-width": selected ? 1.5 : 1 }, g);
+          if (selectable || selected) {
+            const label = mk("text", { x: mx, y: my - 6.5, "text-anchor": "middle", fill: selected ? "#e8b86d" : "rgba(242,242,245,0.68)", "font-size": 7, "font-weight": 650 }, g);
+            label.textContent = tbl.id;
+          }
+          if (selectable) g.addEventListener("click", (ev) => { ev.stopPropagation(); selectTable(tbl.id); });
+        });
+      }
+
+      function renderHorizonPhoto() {
+        const tbl = getSelectedTable();
+        const zone = tbl.zone;
+        let targetSrc = TIMES[state.time].src;
+        let altText = `Manhattan skyline across East River at ${TIMES[state.time].label}`;
+        let filterCss = "none";
+
+        if (zone === "kitchen") {
+          targetSrc = "assets/kitchen-pass.jpg";
+          altText = "Marble chef counter facing open kitchen pass";
+        } else if (zone === "main") {
+          targetSrc = "assets/interior-main-dining.jpg";
+          altText = "Main Dining interior with velvet banquettes and skyline view";
+          if (state.time === "08:30" || state.time === "12:30") filterCss = "brightness(1.18) saturate(0.95)";
+          else if (state.time === "17:30") filterCss = "sepia(0.14) saturate(1.15) brightness(1.06)";
+          else if (state.time === "21:00") filterCss = "brightness(0.86) contrast(1.08)";
+        } else if (zone === "lounge") {
+          targetSrc = "assets/interior-lounge.jpg";
+          altText = "Intimate Wine Lounge with backlit walnut cellar and leather banquette";
+          if (state.time === "08:30" || state.time === "12:30") filterCss = "brightness(1.14)";
+          else if (state.time === "21:00") filterCss = "brightness(0.88) contrast(1.08)";
+        }
+
+        if (povPhotoEl.getAttribute("src") !== targetSrc) {
+          povPhotoEl.setAttribute("src", targetSrc);
+        }
+        povPhotoEl.setAttribute("alt", altText);
+        povPhotoEl.style.filter = filterCss;
+        povMullionsEl.classList.toggle("hidden", zone !== "window");
+        povPanLayerEl.style.transition = state.panDragging ? "none" : "";
+        if (state.mode === "preview") {
+          povPanLayerEl.style.transform = `translate3d(${state.panX}px, ${state.panY}px, 0) scale(1.16)`;
+        } else if (state.mode === "arrange") {
+          povPanLayerEl.style.transform = "translate3d(0px, -37%, 0) scale(1.06)";
+        } else {
+          povPanLayerEl.style.transform = "translate3d(0px, -31%, 0) scale(1.06)";
+        }
+      }
+
+      function updateUI() {
+        syncGuestArray();
+        assignGuestsToActiveSlots();
+
+        const tbl = getSelectedTable();
+        const zone = ZONES[tbl.zone];
+        const timeInfo = TIMES[state.time];
+        const total = state.guestsCount * zone.rate;
+        const evalRes = evaluateFit();
+        const partner = getPartner(tbl);
+
+        appEl.classList.toggle("mode-floorplan", state.mode === "floorplan");
+        appEl.classList.toggle("mode-arrange", state.mode === "arrange");
+        appEl.classList.toggle("mode-preview", state.mode === "preview");
+        appEl.classList.toggle("time-tray-open", state.timeTrayOpen);
+
+        brandSubEl.textContent = `Fri 18 Dec · Floor 28 · ${timeInfo.label}`;
+        guestsLabelEl.textContent = `${state.guestsCount} ${state.guestsCount === 1 ? "guest" : "guests"}`;
+        guestsDecEl.disabled = state.guestsCount <= 1;
+        guestsIncEl.disabled = state.guestsCount >= 10;
+
+        timeTriggerLabel.textContent = timeInfo.label;
+        timeTriggerBtn.setAttribute("aria-expanded", String(state.timeTrayOpen));
+        timeTriggerBtn.classList.toggle("open", state.timeTrayOpen);
+        timeTrayEl.classList.toggle("open", state.timeTrayOpen);
+        document.querySelectorAll(".time-opt").forEach((b) => b.classList.toggle("active", b.dataset.time === state.time));
+
+        document.querySelectorAll(".mode-tab").forEach((b) => b.classList.toggle("active", b.dataset.mode === state.mode));
+
+        const setupTag = state.merged && partner
+          ? `${tbl.id} + ${partner.id}`
+          : state.extraChairs > 0
+            ? `${tbl.id} (+${state.extraChairs} ${state.extraChairs === 1 ? "chair" : "chairs"})`
+            : `Table ${tbl.id}`;
+
+        horizonPillText.textContent = tbl.zone === "kitchen"
+          ? `Kitchen view · ${tbl.id}`
+          : tbl.zone === "lounge"
+            ? `Lounge view · ${tbl.id}`
+            : tbl.zone === "main"
+              ? `Dining hall · ${tbl.id}`
+              : `View from ${tbl.id}`;
+        floorplanReadoutEl.textContent = `${tbl.id} · ${zone.name} · ${tbl.baseSeats} base`;
+        footerTitleEl.textContent = `${zone.short} · ${setupTag}`;
+        footerBadgeEl.hidden = evalRes.overall === "good";
+        footerBadgeEl.className = `fit-pill ${evalRes.overall}`;
+        footerBadgeEl.innerHTML = evalRes.overall === "good" ? "" : `<span class="fit-dot" aria-hidden="true"></span><span>${evalRes.verdictLabel}</span>`;
+        reserveBtn.textContent = `Reserve · €${total}`;
+        miniHudActiveEl.textContent = `${tbl.id} · ${zone.short}`;
+
+        sensoryChipsEl.innerHTML = [zone.viewChip, zone.noiseLabel, timeInfo.chip]
+          .map((t) => `<span class="chip"><span class="chip-dot" aria-hidden="true"></span>${t}</span>`)
+          .join("");
+
+        liveStatusEl.textContent = `${setupTag}, ${evalRes.verdictLabel}, ${state.guestsCount} guests`;
+
+        const now = performance.now();
+        TABLES.forEach((t) => tset(fpLiftTweens.get(t.id), t.id === state.selectedId ? 6 : 0, now, 0));
+        if (fpLoop) fpLoop.wake();
+        drawFloorplanHairline();
+        drawArrangeHairline();
+        renderMiniHud();
+        renderHorizonPhoto();
+      }
+
+      function selectTable(id) {
+        const tbl = TABLES.find((t) => t.id === id);
+        if (!tbl) return;
+        const cat = getFitCategory(tbl, state.guestsCount);
+        if (cat === "reserved" || cat === "toosmall") return;
+
+        state.selectedId = id;
+        state.popoverOpen = false;
+        state.merged = cat === "merge";
+        const partner = state.merged ? getPartner(tbl) : null;
+        const base = tbl.baseSeats + (partner ? partner.baseSeats : 0);
+        state.extraChairs = Math.max(0, state.guestsCount - base);
+        state.slotAssignments = [];
+        state.panX = tbl.panOffset * -110;
+        state.panY = 0;
+        updateUI();
+      }
+
+      function ensureValidSelection() {
+        const curr = getSelectedTable();
+        const cat = getFitCategory(curr, state.guestsCount);
+        if (cat === "reserved" || cat === "toosmall") {
+          const best = TABLES.find((t) => {
+            const c = getFitCategory(t, state.guestsCount);
+            return c !== "reserved" && c !== "toosmall";
+          });
+          if (best) selectTable(best.id);
+        } else {
+          state.merged = cat === "merge";
+          const partner = state.merged ? getPartner(curr) : null;
+          const base = curr.baseSeats + (partner ? partner.baseSeats : 0);
+          state.extraChairs = Math.max(0, state.guestsCount - base);
+          state.slotAssignments = [];
+        }
+      }
+
+      // Wire Controls
+      expandSkylineBtn.addEventListener("click", () => {
+        state.mode = "preview";
+        state.timeTrayOpen = false;
+        state.popoverOpen = false;
+        state.panX = getSelectedTable().panOffset * -110;
+        state.panY = 0;
+        updateUI();
+      });
+
+      timeTriggerBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        state.timeTrayOpen = !state.timeTrayOpen;
+        updateUI();
+      });
+
+      document.querySelectorAll(".time-opt").forEach((b) => {
+        b.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          state.time = b.dataset.time;
+          state.timeTrayOpen = false;
+          updateUI();
+        });
+      });
+
+      document.addEventListener("click", (ev) => {
+        if (state.timeTrayOpen && !ev.target.closest("#time-tray") && !ev.target.closest("#time-trigger-btn")) {
+          state.timeTrayOpen = false;
+          updateUI();
+        }
+      });
+
+      popCloseBtn.addEventListener("click", () => { state.popoverOpen = false; updateUI(); });
+
+      document.querySelectorAll(".preset-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ag = state.guests[state.activeGuestIdx];
+          if (!ag) return;
+          const p = btn.dataset.preset;
+          ag.preset = p;
+          if (p === "standard") { ag.heightCm = 170; ag.weightKg = 68; }
+          else if (p === "extra") { ag.heightCm = 188; ag.weightKg = 114; }
+          else if (p === "wheelchair") { ag.heightCm = 170; ag.weightKg = 72; }
+          updateUI();
+        });
+      });
+
+      customDimsToggle.addEventListener("click", () => { state.customDimsOpen = !state.customDimsOpen; updateUI(); });
+      document.getElementById("h-dec").addEventListener("click", () => { const ag = state.guests[state.activeGuestIdx]; if (ag) { ag.preset = "custom"; ag.heightCm = Math.max(150, ag.heightCm - 2); updateUI(); } });
+      document.getElementById("h-inc").addEventListener("click", () => { const ag = state.guests[state.activeGuestIdx]; if (ag) { ag.preset = "custom"; ag.heightCm = Math.min(205, ag.heightCm + 2); updateUI(); } });
+      document.getElementById("w-dec").addEventListener("click", () => { const ag = state.guests[state.activeGuestIdx]; if (ag) { ag.preset = "custom"; ag.weightKg = Math.max(45, ag.weightKg - 4); updateUI(); } });
+      document.getElementById("w-inc").addEventListener("click", () => { const ag = state.guests[state.activeGuestIdx]; if (ag) { ag.preset = "custom"; ag.weightKg = Math.min(150, ag.weightKg + 4); updateUI(); } });
+
+      guestsDecEl.addEventListener("click", () => {
+        if (state.guestsCount <= 1) return;
+        state.guestsCount -= 1; state.popoverOpen = false;
+        ensureValidSelection(); updateUI();
+      });
+      guestsIncEl.addEventListener("click", () => {
+        if (state.guestsCount >= 10) return;
+        state.guestsCount += 1; state.popoverOpen = false;
+        ensureValidSelection(); updateUI();
+      });
+
+      document.querySelectorAll(".mode-tab").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.mode = b.dataset.mode;
+          state.timeTrayOpen = false;
+          if (state.mode !== "arrange") state.popoverOpen = false;
+          if (state.mode === "preview") { state.panX = getSelectedTable().panOffset * -110; state.panY = 0; }
+          updateUI();
+        });
+      });
+
+      chairAddBtn.addEventListener("click", () => {
+        const tbl = getSelectedTable(), dims = getPhysicalDimensions(tbl);
+        if (dims.baseSeats + state.extraChairs < dims.maxChairs) { state.extraChairs += 1; assignGuestsToActiveSlots(); updateUI(); }
+      });
+      chairRemBtn.addEventListener("click", () => {
+        const tbl = getSelectedTable(), dims = getPhysicalDimensions(tbl);
+        if (dims.baseSeats + state.extraChairs > 1) { state.extraChairs -= 1; assignGuestsToActiveSlots(); updateUI(); }
+      });
+      mergeBtn.addEventListener("click", () => {
+        state.merged = !state.merged; state.slotAssignments = []; assignGuestsToActiveSlots(); updateUI();
+      });
+      smartFixBtn.addEventListener("click", () => {
+        const fix = getSmartFixAction();
+        if (fix) { fix.run(); updateUI(); }
+      });
+
+      horizonLayerEl.addEventListener("pointerdown", (ev) => {
+        if (state.mode !== "preview") return;
+        state.panDragging = true; state.lastPanX = ev.clientX; state.lastPanY = ev.clientY;
+        horizonLayerEl.setPointerCapture(ev.pointerId);
+      });
+      horizonLayerEl.addEventListener("pointermove", (ev) => {
+        if (!state.panDragging) return;
+        const dx = ev.clientX - state.lastPanX, dy = ev.clientY - state.lastPanY;
+        state.lastPanX = ev.clientX; state.lastPanY = ev.clientY;
+        state.panX = Math.max(-110, Math.min(110, state.panX + dx * 0.45));
+        state.panY = Math.max(-36, Math.min(36, state.panY + dy * 0.3));
+        renderHorizonPhoto();
+      });
+      const stopPan = () => { state.panDragging = false; };
+      horizonLayerEl.addEventListener("pointerup", stopPan);
+      horizonLayerEl.addEventListener("pointercancel", stopPan);
+
+      let lastTrigger = null;
+      reserveBtn.addEventListener("click", () => {
+        lastTrigger = reserveBtn;
+        state.timeTrayOpen = false;
+        const tbl = getSelectedTable(), zone = ZONES[tbl.zone], evalRes = evaluateFit(), partner = getPartner(tbl);
+        const total = state.guestsCount * zone.rate;
+        const special = state.guests.map((g) => ({ g, m: computeGuestMetrics(g) })).filter((x) => x.m.needsAisle);
+        const prep = special.length
+          ? special.map((x) => `Guest ${x.g.id} (${x.m.label}: ${x.m.widthCm}cm / ${x.m.legroomCm}cm legroom)`).join("; ")
+          : "Standard ergonomic spacing.";
+
+        modalGrid.innerHTML = `
+          <div class="dialog-cell"><span>Date &amp; Ambience</span><strong>Fri 18 Dec · ${TIMES[state.time].label}</strong></div>
+          <div class="dialog-cell"><span>Party &amp; Chairs</span><strong>${state.guestsCount} Guests · ${evalRes.activeChairCount} Chairs</strong></div>
+          <div class="dialog-cell"><span>Table Setup</span><strong>${state.merged && partner ? `${tbl.id} + ${partner.id} (Merged)` : `${tbl.id} · ${zone.name}`}</strong></div>
+          <div class="dialog-cell"><span>Space Verdict</span><strong>${evalRes.verdictLabel} (${evalRes.worstMargin >= 0 ? "+" : ""}${evalRes.worstMargin} cm)</strong></div>
+          <div class="dialog-cell"><span>Acoustic Zone</span><strong>${zone.noiseLabel}</strong></div>
+          <div class="dialog-cell"><span>Deposit Credited</span><strong>€${total}.00</strong></div>
+        `;
+        hostSpecEl.textContent = `Host Prep Brief: Arrange ${evalRes.activeChairCount} chairs (${evalRes.dims.lengthCm}×${evalRes.dims.depthCm} cm). ${prep}`;
+        confirmDialog.showModal();
+        modalCloseBtn.focus();
+      });
+
+      modalCloseBtn.addEventListener("click", () => { confirmDialog.close(); if (lastTrigger) lastTrigger.focus(); });
+      modalConfirmBtn.addEventListener("click", () => {
+        modalConfirmBtn.textContent = "Confirmed";
+        setTimeout(() => { confirmDialog.close(); modalConfirmBtn.textContent = "Confirm booking"; if (lastTrigger) lastTrigger.focus(); }, 700);
+      });
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape") {
+          if (state.timeTrayOpen) { state.timeTrayOpen = false; updateUI(); }
+          else if (state.popoverOpen && !confirmDialog.open) { state.popoverOpen = false; updateUI(); }
+        }
+      });
+
+      function syncQueryParams() {
+        const params = new URLSearchParams(window.location.search);
+        const preset = params.get("preset");
+        if (preset === "overflow7" || preset === "broad4") {
+          applyPreset(preset);
+        } else {
+          const g = parseInt(params.get("guests"), 10);
+          if (g >= 1 && g <= 10) state.guestsCount = g;
+          syncGuestArray();
+          const tbl = params.get("table");
+          if (tbl && TABLES.some((item) => item.id === tbl && !item.reserved)) selectTable(tbl);
+          else ensureValidSelection();
+        }
+        const t = params.get("time");
+        if (t && TIMES[t]) state.time = t;
+        const m = params.get("mode");
+        if (m === "floorplan" || m === "arrange" || m === "preview") state.mode = m;
+        if (params.get("popover") === "1") { state.popoverOpen = true; state.customDimsOpen = true; }
+        if (params.get("timetray") === "1") { state.timeTrayOpen = true; }
+        if (params.get("static") === "1") { state.isStatic = true; appEl.classList.add("no-anim"); HL.setReducedMotion(true); }
+        state.panX = getSelectedTable().panOffset * -110;
+      }
+
+      syncQueryParams();
+      updateUI();
+    })();
+  </script>
+</body>
+</html>

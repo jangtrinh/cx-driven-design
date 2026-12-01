@@ -1,0 +1,92 @@
+# Thiết kế UI/UX Dẫn dắt bởi Trải nghiệm Khách hàng (CX-Driven Design)
+
+[English](README.md) | [Tiếng Việt](README.vi.md)
+
+**Prototype Tham chiếu Trực tiếp:** [SORA Rooftop — Đặt bàn, Chỗ ngồi & Khung cảnh](https://jangtrinh.github.io/cx-driven-design/)  
+**Tài liệu Thực hành Đồng hành:** [Khung Phương pháp CX-Driven Design](https://jangtrinh.github.io/cx-driven-design/framework.html)
+
+CX-Driven Design là phương pháp luận kỹ thuật và kho tri thức mã nguồn mở giúp chuyển hóa các điểm nghẽn Trải nghiệm Khách hàng (CX) trong thế giới vật lý thành kiến trúc giao diện (UI) có tính xác định. Thay vì thiết kế giao diện đặt chỗ như một biểu mẫu CRUD khô khan bọc trong bộ thư viện component đẹp mắt, khung phương pháp này suy xuất mọi khung nhìn, thao tác trực tiếp, ràng buộc hình học và biên bản bàn giao vận hành từ chính những lo âu thực tế mà khách hàng gặp phải trước, trong và sau khi đến điểm dịch vụ.
+
+---
+
+## Bằng chứng từ Prototype Thực tế (SORA Rooftop v5)
+
+Bản triển khai tham chiếu tại [`docs/index.html`](docs/index.html) mô phỏng nhà hàng tầng 28 gồm 19 bàn, 5 phân khu âm thanh/tầm nhìn, 5 khung giờ ánh sáng trong ngày và thông số nhân trắc học của từng vị khách.
+
+| Mặt bằng Sảnh & Định hướng Lối đi | Phát hiện Xung đột Công thái học (Ghế băng `M1`) |
+| --- | --- |
+| ![Mặt bằng Sảnh SORA Rooftop](docs/assets/preview-hall.png) | ![Phát hiện Xung đột Khoảng để chân](docs/assets/preview-seats-clash.png) |
+| Mặt bằng isometric Hairline 19 bàn đặt ngay dưới đường chân trời Manhattan thực tế, hiển thị rõ lối vào (`ENTRANCE`), quầy đón (`HOST`) và khu vệ sinh (`WC`). | Thông số khách (`192 cm / 118 kg`) kích hoạt cảnh báo đỏ `Booth clash` do vượt giới hạn khoảng để chân `44 cm` của ghế băng, kèm nút sửa một chạm `Move to open ends`. |
+
+| Phân bổ Chỗ ngồi Bàn tròn (`W4`) | Chuyển Góc nhìn Nội thất theo Khu vực (`Wine Lounge`) |
+| --- | --- |
+| ![Chỗ ngồi Bàn tròn](docs/assets/preview-seats-round.png) | ![Góc nhìn Nội thất Wine Lounge](docs/assets/preview-lounge.png) |
+| Thuật toán chia cung bàn tròn (`120 × 120 cm`) kiểm tra độ rộng vai theo chu vi thực tế và ẩn hoàn toàn nhãn trạng thái thừa khi chỗ ngồi đạt chuẩn. | Chọn bàn `L1` hoặc `L2` tự động chuyển lớp chân trời sang không gian hầm rượu gỗ óc chó (`52 dB`) và giữ HUD thu gọn để đổi bàn nhanh. |
+
+---
+
+## Khung Phương pháp CX-to-UI 5 Tầng
+
+Mọi giao diện dịch vụ vật lý hoặc giao dịch khó đảo ngược đều được cấu trúc qua năm tầng kiểm chứng:
+
+1. **Tầng 1 — Kiểm toán Lo âu & Kỳ vọng (Anxiety & Expectation Audit):** Xác định các quyết định khó sửa, độ nhạy cảm giác quan, sai khác thể trạng và điểm mù định hướng trước khi vẽ wireframe.
+2. **Tầng 2 — Bằng chứng Cảm quan & Thời gian (Sensory & Temporal Proof):** Thay thế thư viện ảnh tĩnh bằng **Living Horizon** đồng bộ theo khung giờ (`08:30` đến `21:00`), góc nhìn theo bàn (`panOffset`), khung kính và nhãn độ ồn (`50 dB` đến `68 dB`).
+3. **Tầng 3 — Thao tác Trực tiếp Trên Vật thể (Direct On-Object Manipulation):** Gom toàn bộ điều khiển vào một Thanh Lệnh Đáy Duy Nhất (Bottom Command Dock) và cho phép chạm trực tiếp lên bàn, ghế, vị trí trống isometric được sắp thứ tự chiều sâu 3D AABB (`topoSortSolids`).
+4. **Tầng 4 — Ràng buộc Vật lý & Công thái học (Physical & Ergonomic Constraints):** Tính toán khoảng trống thực (`widthCm`, `legroomCm`, `boothSide`, ghép bàn) từ chiều cao, cân nặng hoặc nhu cầu xe lăn. Chỉ hiển thị huy hiệu cảnh báo **khi thực sự có lỗi**; tuyệt đối không gắn nhãn thừa như "Thoải mái".
+5. **Tầng 5 — Biên bản Bàn giao Vận hành (Operations Handoff Brief):** Đóng gói mọi lựa chọn không gian thành chỉ dẫn vận hành cụ thể (số ghế, kích thước sau ghép, vị trí đầu bàn/lối đi) gửi thẳng cho lễ tân khi xác nhận đặt chỗ.
+
+Xem đặc tả đầy đủ tại [`framework/cx-to-ui-framework.vi.md`](framework/cx-to-ui-framework.vi.md) và tiêu chí áp dụng tại [`framework/decision-matrix.md`](framework/decision-matrix.md).
+
+---
+
+## Cấu trúc Kho lưu trữ
+
+| Đường dẫn | Mục đích |
+| --- | --- |
+| [`knowledge/01-why-cx-drives-uiux.vi.md`](knowledge/01-why-cx-drives-uiux.vi.md) | Vì sao thư viện component chuẩn vẫn thất bại trước bài toán CX vật lý ([English](knowledge/01-why-cx-drives-uiux.md)) |
+| [`knowledge/02-cx-failure-patterns.vi.md`](knowledge/02-cx-failure-patterns.vi.md) | 6 phản mẫu CX phổ biến và cách khắc phục mang tính xác định ([English](knowledge/02-cx-failure-patterns.md)) |
+| [`framework/cx-to-ui-framework.vi.md`](framework/cx-to-ui-framework.vi.md) | Đặc tả 5 tầng CX-to-UI kèm hợp đồng thiết kế và kiểm thử ([English](framework/cx-to-ui-framework.md)) |
+| [`framework/decision-matrix.md`](framework/decision-matrix.md) | Ma trận song ngữ quyết định khi nào cần UI Không gian/Cảm quan hay biểu mẫu thường |
+| [`workflows/cx-discovery-to-prototype.vi.md`](workflows/cx-discovery-to-prototype.vi.md) | Quy trình 6 pha từ phân tích thực địa đến SORA v1–v5 ([English](workflows/cx-discovery-to-prototype.md)) |
+| [`skills/cx-driven-ui/SKILL.md`](skills/cx-driven-ui/SKILL.md) | Agent Skill di động chứa các quy tắc kiến trúc và bắt buộc chụp ảnh kiểm chứng |
+| [`skills/cx-driven-ui/references/cx-anxiety-checklist.md`](skills/cx-driven-ui/references/cx-anxiety-checklist.md) | Danh mục kiểm toán 20 điểm trước khi lập trình |
+| [`skills/cx-driven-ui/references/industry-blueprints.md`](skills/cx-driven-ui/references/industry-blueprints.md) | Ma trận đối chiếu 5 tầng trên 5 ngành dịch vụ vật lý |
+| [`demos/01-fnb-sora-rooftop.md`](demos/01-fnb-sora-rooftop.md) | Phân tích kỹ thuật chi tiết bản live [`docs/index.html`](docs/index.html) (SORA Rooftop v5) |
+| [`demos/02-hotel-room-preview.md`](demos/02-hotel-room-preview.md) | Bản thiết kế đặt phòng khách sạn: hướng nắng theo giờ, bản đồ ồn, công thái học bàn/giường |
+| [`demos/03-aviation-seat-experience.md`](demos/03-aviation-seat-experience.md) | Bản thiết kế chọn ghế máy bay: khoảng gối/vai, lệch cửa sổ thân tàu, chói nắng, ồn bếp |
+| [`demos/04-healthcare-clinic-journey.md`](demos/04-healthcare-clinic-journey.md) | Bản thiết kế hành trình phòng khám: tiếp cận từ bãi xe, tải cảm giác phòng chờ, phiếu chuẩn bị |
+| [`demos/05-theater-and-events.md`](demos/05-theater-and-events.md) | Bản thiết kế rạp hát & sự kiện: nón tầm nhìn sân khấu, vùng âm học, kiểm tra người cao ngồi trước |
+| [`docs/`](docs/index.html) | Mã nguồn HTML tự chạy, Hairline SVG kernel và bộ ảnh chụp kiểm chứng thực tế |
+
+---
+
+## Khởi chạy nhanh & Cài đặt Agent Skill
+
+### 1. Chạy Prototype trực tiếp trên máy
+
+Phục vụ thư mục `docs/` bằng bất kỳ máy chủ tĩnh nào:
+
+```bash
+git clone https://github.com/jangtrinh/cx-driven-design.git
+cd cx-driven-design
+python3 -m http.server 4173 --directory docs
+```
+
+Mở `http://localhost:4173`. Có thể kiểm tra nhanh các trạng thái qua tham số URL như `?mode=arrange&preset=broad4`, `?mode=arrange&preset=overflow7`, `?table=L1&mode=preview`, hoặc `?static=1`.
+
+### 2. Cài đặt Agent Skill di động
+
+Sao chép `skills/cx-driven-ui` vào thư mục skills của agent trong dự án (ví dụ `.agents/skills/`):
+
+```bash
+mkdir -p .agents/skills
+cp -R skills/cx-driven-ui .agents/skills/cx-driven-ui
+```
+
+Khi agent nạp [`skills/cx-driven-ui/SKILL.md`](skills/cx-driven-ui/SKILL.md), mọi giao diện sinh ra sẽ tuân thủ khung Living Horizon, Bottom Command Dock duy nhất, sắp xếp chiều sâu 3D AABB `topoSortSolids`, ẩn nhãn khi không có lỗi, một font chữ thống nhất, đầu ra bàn giao vận hành và bắt buộc chụp ảnh kiểm chứng.
+
+---
+
+## Giấy phép
+
+Phát hành theo [Giấy phép MIT](LICENSE). Bản quyền (c) 2026 Jang Trinh.
